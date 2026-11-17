@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-10T12:55:57.704Z",
+  "generatedAt": "2026-11-17T13:48:19.957Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
@@ -3151,9 +3151,9 @@
       "teamName": "Sunderland",
       "teamShortName": "SUN",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/135720.png",
+      "imageAvailable": true,
+      "etag": "\"091df895f072390bbd121acfe6a64841\""
     },
     {
       "id": 325,
@@ -6465,8 +6465,8 @@
       "teamName": "Hull City",
       "teamShortName": "HUL",
       "temporaryCode": false,
-      "image": "assets/fpl-players/490094.png",
-      "imageAvailable": true,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
       "etag": "\"d9a998dcc6f73edeba815c48f7bf5a47\""
     },
     {
@@ -10031,9 +10031,9 @@
       "teamName": "Man City",
       "teamShortName": "MCI",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/440993.png",
+      "imageAvailable": true,
+      "etag": "\"dfa5db6d0efef6767c2ccd65e9b31af5\""
     },
     {
       "id": 483,
