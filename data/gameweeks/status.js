@@ -1,7 +1,7 @@
 window.FPL_GAMEWEEK_STATUS = {
   "leagueId": 507749,
-  "gameweek": 10,
+  "gameweek": 11,
   "ready": true,
   "deadlinePassed": true,
-  "message": "Gameweek 10 post-deadline data is ready."
+  "message": "Gameweek 11 post-deadline data is ready."
 };
