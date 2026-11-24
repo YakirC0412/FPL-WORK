@@ -3,103 +3,111 @@ window.FPL_RECAP_SNAPSHOT = {
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-11-09T20:42:23.202Z",
+    "syncedAt": "2026-11-24T17:39:53.775Z",
     "gameweekStatus": {
       "finished": true,
       "dataChecked": true,
-      "deadline": "2026-11-06T18:30:00Z"
+      "deadline": "2026-11-21T11:00:00Z"
     },
     "privacy": "Only aggregated player data and the manager/team names required by the recap graphic are stored. Entry IDs, raw squads and individual transfer histories are not stored."
   },
   "recapData": {
     "league": "FPL Champions League- IL",
-    "gameweek": 10,
+    "gameweek": 11,
     "participants": 60,
-    "average": 63.5,
+    "average": 35.3,
     "topPoints": {
-      "manager": "Lion Zocowitzky",
-      "team": "Lion's Team",
-      "points": 89
+      "manager": "Yakir Manor",
+      "team": "Ctrl Alt De Ligt",
+      "points": 58
     },
     "lowestPoints": {
-      "manager": "Shahar Lugaccy --",
-      "team": "Thunder Road",
-      "points": 36
+      "manager": "oren panski",
+      "team": "panski fc",
+      "points": 24
     },
     "top4": [
       {
         "rank": 1,
         "manager": "Oded Rasiel",
         "team": "Oded's Team",
-        "points": 725
+        "points": 754
       },
       {
         "rank": 2,
-        "manager": "Hadar Hason",
-        "team": "HPT HASON",
-        "points": 706
+        "manager": "Bar Shitrit",
+        "team": "Bar FC",
+        "points": 742
       },
       {
         "rank": 3,
-        "manager": "Bar Shitrit",
-        "team": "Bar FC",
-        "points": 706
+        "manager": "Hadar Hason",
+        "team": "HPT HASON",
+        "points": 741
       },
       {
         "rank": 4,
         "manager": "דדי הינדי",
         "team": "DeDoN",
-        "points": 698
+        "points": 737
       }
     ],
-    "formation": "3-4-3",
+    "formation": "4-4-2",
     "xi": [
       {
         "id": 1,
         "code": 154561,
         "position": "GK",
         "name": "Raya",
-        "own": 50,
-        "points": 6
+        "own": 53.3,
+        "points": 1
       },
       {
         "id": 8,
         "code": 466075,
         "position": "DEF",
         "name": "Calafiori",
-        "own": 93.3,
-        "points": 6
+        "own": 88.3,
+        "points": 1
       },
       {
         "id": 115,
         "code": 465730,
         "position": "DEF",
         "name": "De Cuyper",
-        "own": 68.3,
-        "points": 6
+        "own": 78.3,
+        "points": 1
       },
       {
         "id": 31,
         "code": 199798,
         "position": "DEF",
         "name": "Konsa",
-        "own": 66.7,
-        "points": 8
+        "own": 58.3,
+        "points": 1
+      },
+      {
+        "id": 112,
+        "code": 469142,
+        "position": "DEF",
+        "name": "Van Hecke",
+        "own": 45,
+        "points": 6
       },
       {
         "id": 40,
         "code": 244850,
         "position": "MID",
         "name": "Rogers",
-        "own": 81.7,
-        "points": 2
+        "own": 80,
+        "points": 5
       },
       {
         "id": 154,
         "code": 244851,
         "position": "MID",
         "name": "Palmer",
-        "own": 70,
+        "own": 71.7,
         "points": 2
       },
       {
@@ -108,15 +116,15 @@ window.FPL_RECAP_SNAPSHOT = {
         "position": "MID",
         "name": "Groß",
         "own": 61.7,
-        "points": 10
+        "points": 4
       },
       {
         "id": 68,
         "code": 201658,
         "position": "MID",
         "name": "Tavernier",
-        "own": 40,
-        "points": 3
+        "own": 41.7,
+        "points": 8
       },
       {
         "id": 411,
@@ -131,15 +139,7 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 517052,
         "position": "FWD",
         "name": "N.Jackson",
-        "own": 78.3,
-        "points": 11
-      },
-      {
-        "id": 346,
-        "code": 177815,
-        "position": "FWD",
-        "name": "Calvert-Lewin",
-        "own": 36.7,
+        "own": 85,
         "points": 2
       }
     ],
@@ -149,108 +149,117 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 223094,
         "name": "Haaland",
         "points": 4,
-        "captainPct": 68.3
+        "captainPct": 95
       },
       {
         "id": 379,
         "code": 219168,
         "name": "Isak",
-        "points": 16,
-        "captainPct": 11.7
+        "points": 10,
+        "captainPct": 1.7
       },
       {
-        "id": 8,
-        "code": 466075,
-        "name": "Calafiori",
-        "points": 12,
-        "captainPct": 6.7
+        "id": 154,
+        "code": 244851,
+        "name": "Palmer",
+        "points": 4,
+        "captainPct": 1.7
       }
     ],
     "topPlayers": [
       {
-        "id": 249,
-        "code": 586309,
-        "name": "Barry",
-        "points": 16,
-        "own": 16.7
-      },
-      {
-        "id": 52,
-        "code": 653481,
-        "name": "Alysson",
+        "id": 86,
+        "code": 249231,
+        "name": "Lewis-Potter",
         "points": 16,
         "own": 0
       },
       {
-        "id": 167,
-        "code": 463034,
-        "name": "Delap",
-        "points": 13,
+        "id": 336,
+        "code": 435997,
+        "name": "Okafor",
+        "points": 15,
         "own": 0
+      },
+      {
+        "id": 60,
+        "code": 463981,
+        "name": "Hill",
+        "points": 14,
+        "own": 3.3
       }
     ],
     "aiInsights": [
       {
         "type": "comeback",
         "title": "COMEBACK KID",
-        "manager": "Lion Zocowitzky",
-        "points": 23,
+        "manager": "Shir Cohavi",
+        "points": 10,
         "metricLabel": "PLACES UP",
-        "detail": "Lion's Team · climbed from #42 to #19",
+        "detail": "FCBJ Cohavi · climbed from #24 to #14",
         "color": "#48d891"
       },
       {
         "type": "rank-crasher",
         "title": "RANK CRASHER",
-        "manager": "Shahar Lugaccy --",
-        "points": 16,
+        "manager": "Israel Hamo",
+        "points": 8,
         "metricLabel": "PLACES DOWN",
-        "detail": "Thunder Road · fell from #35 to #51",
+        "detail": "Morning Flori · fell from #26 to #34",
         "color": "#ff7185"
       },
       {
         "type": "transfer-tangle",
         "title": "TRANSFER TANGLE",
-        "manager": "Liad Livneh",
-        "points": 3,
+        "manager": "Avihay Halak",
+        "points": 8,
         "metricLabel": "PTS LOST",
-        "detail": "Hull Of Fame · worst net impact after transfer returns and hit costs",
+        "detail": "Kings Landing · worst net impact after transfer returns and hit costs",
         "color": "#9b7cff"
+      },
+      {
+        "type": "painful-hit",
+        "title": "PAINFUL HIT",
+        "manager": "Avihay Halak",
+        "points": 4,
+        "metricLabel": "HIT COST",
+        "detail": "Kings Landing · transfers returned -4 pts before the hit",
+        "color": "#ff6177"
       },
       {
         "type": "transfer",
         "title": "TRANSFER MASTERSTROKE",
-        "manager": "N.Jackson IN",
-        "points": 9,
+        "manager": "Van Hecke IN",
+        "points": 10,
         "metricLabel": "PTS GAIN",
-        "detail": "Gonzalo out · 3 managers made this move",
+        "detail": "Tarkowski out · 1 manager made this move",
         "color": "#48d891"
       },
       {
         "type": "bench",
         "title": "BENCH PAIN",
-        "manager": "Sivan Avitan",
-        "points": 25,
+        "manager": "Eli Hamo",
+        "points": 27,
         "metricLabel": "BENCH PTS",
-        "detail": "Rice Rice Baby · highest unused bench score in the league",
+        "detail": "Song for Sangare · highest unused bench score in the league",
         "color": "#ff7185"
       },
       {
         "type": "hidden-gem",
         "title": "HIDDEN GEM",
-        "manager": "Vuskovic",
-        "points": 12,
+        "manager": "Wirtz",
+        "points": 14,
         "metricLabel": "PTS",
-        "detail": "6.7% owned · best low-owned return not shown elsewhere in the recap",
+        "detail": "1.7% owned · best low-owned return not shown elsewhere in the recap",
         "color": "#5cc8ff"
       },
       {
         "type": "closest-call",
         "title": "CLOSEST CALL",
-        "manager": "Hadar Hason / Bar Shitrit",
+        "manager": "Liad Livneh / EYAL Karchmer",
         "points": 0,
         "metricLabel": "PTS APART",
-        "detail": "League positions #2 and #3",
+        "detail": "League positions #8 and #9",
         "color": "#aeb9c9"
       }
     ]
