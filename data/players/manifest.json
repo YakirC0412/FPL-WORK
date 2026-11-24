@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-17T13:48:19.957Z",
+  "generatedAt": "2026-11-24T15:13:18.729Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 672,
+  "count": 674,
   "players": [
     {
       "id": 350,
@@ -2043,6 +2043,28 @@
       "image": "assets/fpl-players/111317.png",
       "imageAvailable": true,
       "etag": "\"effe41222c9ae523df0e92c38da31028\""
+    },
+    {
+      "id": 673,
+      "code": 171422,
+      "firstName": "Alan",
+      "secondName": "Browne",
+      "fullName": "Alan Browne",
+      "webName": "Browne",
+      "aliases": [
+        "Browne",
+        "Alan Browne",
+        "Alan",
+        "A Browne",
+        "A.Browne"
+      ],
+      "teamId": 20,
+      "teamName": "Sunderland",
+      "teamShortName": "SUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/171422.png",
+      "imageAvailable": true,
+      "etag": "\"abf6e3b5cff065c8bcf60a1c2d979657\""
     },
     {
       "id": 452,
@@ -5075,7 +5097,7 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/222531.png",
       "imageAvailable": true,
-      "etag": "\"8bf86ab525d2d19d3f61e07d293317be\""
+      "etag": "\"be848545d917785e8e2cf7596db779bd\""
     },
     {
       "id": 282,
@@ -5605,7 +5627,7 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/482609.png",
       "imageAvailable": true,
-      "etag": "\"18d1b49bc5eb400d7de4c1a0a1669673\""
+      "etag": "\"cf0b323647182cb3efe5288c54cd282b\""
     },
     {
       "id": 391,
@@ -6465,8 +6487,8 @@
       "teamName": "Hull City",
       "teamShortName": "HUL",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
+      "image": "assets/fpl-players/490094.png",
+      "imageAvailable": true,
       "etag": "\"d9a998dcc6f73edeba815c48f7bf5a47\""
     },
     {
@@ -7134,6 +7156,28 @@
       "image": "assets/fpl-players/220627.png",
       "imageAvailable": true,
       "etag": "\"2cc3cb6719cf0795c147e566392fac75\""
+    },
+    {
+      "id": 674,
+      "code": 605845,
+      "firstName": "Dino",
+      "secondName": "Kaiser",
+      "fullName": "Dino Kaiser",
+      "webName": "Kaiser",
+      "aliases": [
+        "Kaiser",
+        "Dino Kaiser",
+        "Dino",
+        "D Kaiser",
+        "D.Kaiser"
+      ],
+      "teamId": 10,
+      "teamName": "Fulham",
+      "teamShortName": "FUL",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 493,
@@ -10144,7 +10188,7 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/247632.png",
       "imageAvailable": true,
-      "etag": "\"6b6b0b69b44c5dc3ca7cafa830d721ab\""
+      "etag": "\"59652cdfa2b5fed991723ae1f2dfcde4\""
     },
     {
       "id": 478,
@@ -11470,7 +11514,7 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/499604.png",
       "imageAvailable": true,
-      "etag": "\"f5417173d4cfb9ca3007d47630d61b25\""
+      "etag": "\"f472b18af18273525ec5093ac641b4ba\""
     },
     {
       "id": 270,
