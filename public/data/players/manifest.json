@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-24T15:13:18.729Z",
+  "generatedAt": "2026-12-01T23:04:23.828Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 674,
+  "count": 675,
   "players": [
     {
       "id": 350,
@@ -6489,7 +6489,7 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/490094.png",
       "imageAvailable": true,
-      "etag": "\"d9a998dcc6f73edeba815c48f7bf5a47\""
+      "etag": "\"b04606831a1c6012c21b706373eb6524\""
     },
     {
       "id": 379,
@@ -11403,6 +11403,28 @@
       "image": "assets/fpl-players/98747.png",
       "imageAvailable": true,
       "etag": "\"630f852a8a8a4f637a8e11fedb83a55d\""
+    },
+    {
+      "id": 675,
+      "code": 629583,
+      "firstName": "Tom",
+      "secondName": "Proctor",
+      "fullName": "Tom Proctor",
+      "webName": "Proctor",
+      "aliases": [
+        "Proctor",
+        "Tom Proctor",
+        "Tom",
+        "T Proctor",
+        "T.Proctor"
+      ],
+      "teamId": 20,
+      "teamName": "Sunderland",
+      "teamShortName": "SUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 164,
