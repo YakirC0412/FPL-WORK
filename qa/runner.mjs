@@ -10,6 +10,7 @@ import { promisify } from "node:util";
 import { RULES } from "./rules.mjs";
 import { runStaticChecks } from "./checks/static.mjs";
 import { runBrowserChecks } from "./checks/browser.mjs";
+import { runDesignSystemChecks } from "./checks/design-system.mjs";
 import { runAgents } from "./agents.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -58,6 +59,7 @@ export async function runScan({ useAgents = false, model = "sonnet", emit = () =
   log("Checking files and calculations");
   await runStaticChecks(ROOT, record);
   if (!signal?.aborted) await runBrowserChecks(ROOT, directory, record, log);
+  if (!signal?.aborted) await runDesignSystemChecks(ROOT, record, log);
 
   const manual = await manualResults();
   for (const rule of RULES.filter(item => item.type === "manual")) {

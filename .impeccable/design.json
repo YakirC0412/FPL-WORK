@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: FPL League Graphics Studio",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Champ Gold", "canonical": "#d2b354", "tonalRamp": ["#2a2208","#4f4115","#7a6620","#a28a2e","#bb9c3e","#d2b354","#e1c670","#f3e6b4"] },
+      "bg": { "role": "neutral", "displayName": "Abyss Navy", "canonical": "#0a0e16", "tonalRamp": ["#0a0e16","#0d131e","#111826","#172033","#1e2a42","#27324a","#3a4766","#8693a9"] },
+      "text": { "role": "neutral", "displayName": "Ink", "canonical": "#f2f5fa", "tonalRamp": ["#3a4766","#586784","#8693a9","#a9b4c7","#c5cddb","#dde3ed","#eaeef5","#f2f5fa"] }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "h1, 1.75rem." },
+      "poster": { "displayName": "Poster face", "purpose": "Archivo Black, poster canvas only." }
+    },
+    "posterPalettes": [
+      { "name": "champions", "accent": "#d2b354", "accent2": "#eef2f7", "stops": ["#07162d","#0a101b","#03060b"] },
+      { "name": "plain", "accent": "#9eabbc", "accent2": "#f1f4f8", "stops": ["#101824","#080d14","#030609"] },
+      { "name": "silver", "accent": "#c6ced9", "accent2": "#f5f7fa", "stops": ["#202833","#10161f","#05080d"] },
+      { "name": "ice", "accent": "#58c7f3", "accent2": "#dff7ff", "stops": ["#08273a","#081622","#030a10"] },
+      { "name": "emerald", "accent": "#35da94", "accent2": "#d9ffec", "stops": ["#071e19","#07130f","#020908"] }
+    ],
+    "shadows": [
+      { "name": "raised", "value": "0 1px 2px rgb(0 0 0 / 0.35), 0 6px 16px rgb(0 0 0 / 0.28)", "purpose": "Toasts, poster frame." },
+      { "name": "overlay", "value": "0 4px 8px rgb(0 0 0 / 0.35), 0 24px 56px rgb(0 0 0 / 0.5)", "purpose": "Dialogs, drawers, combobox list." },
+      { "name": "focus-ring", "value": "0 0 0 2px #0a0e16, 0 0 0 4px #d2b354", "purpose": "All focus-visible states." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "All state transitions." },
+      { "name": "duration-fast", "value": "120ms", "purpose": "Hover, press, color changes." },
+      { "name": "duration-base", "value": "200ms", "purpose": "Switch, overlay entrance, progress." }
+    ],
+    "breakpoints": [
+      { "name": "medium", "value": "900px" },
+      { "name": "wide", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "The one main action per screen.",
+      "html": "<button class=\"ds-btn-primary\">Download poster</button>",
+      "css": ".ds-btn-primary{min-height:2.75rem;padding:0 1rem;border:1px solid #d2b354;border-radius:0.75rem;background:#d2b354;color:#15110a;font:600 0.875rem Inter,system-ui,sans-serif;transition:background 120ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:#e1c670;border-color:#e1c670}.ds-btn-primary:active{background:#bb9c3e;transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #0a0e16,0 0 0 4px #d2b354}"
+    },
+    {
+      "name": "Default Button", "kind": "button", "refersTo": "button-default",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn\">Save draft</button>",
+      "css": ".ds-btn{min-height:2.75rem;padding:0 1rem;border:1px solid #3a4766;border-radius:0.75rem;background:#172033;color:#f2f5fa;font:600 0.875rem Inter,system-ui,sans-serif;transition:background 120ms cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#1e2a42}.ds-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #0a0e16,0 0 0 4px #d2b354}"
+    },
+    {
+      "name": "Text Input", "kind": "input", "refersTo": "input",
+      "description": "16 px field with gold focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"League ID\">",
+      "css": ".ds-input{width:100%;min-height:2.75rem;padding:0 0.75rem;border:1px solid #3a4766;border-radius:0.75rem;background:#111826;color:#f2f5fa;font:400 1rem Inter,system-ui,sans-serif}.ds-input::placeholder{color:#8693a9}.ds-input:hover{border-color:#8693a9}.ds-input:focus-visible{outline:none;border-color:#d2b354;box-shadow:0 0 0 2px #0a0e16,0 0 0 4px #d2b354}"
+    },
+    {
+      "name": "Segmented Control", "kind": "chip", "refersTo": "segmented",
+      "description": "Single choice; selected shows gold tint and line.",
+      "html": "<div class=\"ds-seg\"><button>Light</button><button aria-checked=\"true\">Bold</button></div>",
+      "css": ".ds-seg{display:flex;gap:0.25rem;padding:0.25rem;border:1px solid #27324a;border-radius:0.75rem;background:#0d131e}.ds-seg button{flex:1;min-height:2.25rem;border:0;border-radius:0.5rem;background:transparent;color:#a9b4c7;font:600 0.875rem Inter,system-ui,sans-serif}.ds-seg button:hover{background:#172033;color:#f2f5fa}.ds-seg button[aria-checked=true]{background:rgb(210 179 84 / 0.14);color:#d2b354;box-shadow:inset 0 0 0 1px rgb(210 179 84 / 0.55)}"
+    },
+    {
+      "name": "Section Panel", "kind": "card", "refersTo": "section-panel",
+      "description": "Collapsible editor group.",
+      "html": "<div class=\"ds-section\"><div class=\"ds-section-head\"><strong>Captains</strong><small>3 selected</small></div></div>",
+      "css": ".ds-section{border:1px solid #27324a;border-radius:0.75rem;background:#111826;color:#f2f5fa;font-family:Inter,system-ui,sans-serif}.ds-section-head{display:grid;min-height:2.75rem;padding:0.5rem 1rem}.ds-section-head strong{font-weight:650}.ds-section-head small{font-size:0.75rem;color:#8693a9}"
+    },
+    {
+      "name": "Toast", "kind": "custom", "refersTo": "toast",
+      "description": "Top-layer popover confirmation.",
+      "html": "<div class=\"ds-toast\"><span>Poster saved</span></div>",
+      "css": ".ds-toast{display:flex;padding:0.5rem 0.5rem 0.5rem 1rem;border:1px solid #3a4766;border-radius:0.75rem;background:#172033;color:#f2f5fa;font:400 0.875rem Inter,system-ui,sans-serif;box-shadow:0 1px 2px rgb(0 0 0 / 0.35),0 6px 16px rgb(0 0 0 / 0.28)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evening Desk",
+    "overview": "A dark navy workbench for a league admin finishing a weekly poster on a phone or laptop. Gold marks the main action, the current selection and focus only; Inter on a fixed scale; the poster has its own faces and five locked palettes.",
+    "keyCharacteristics": ["Dark only", "One accent with a three-job budget", "One UI family on a fixed scale", "44 px touch targets", "Tonal depth, shadows on overlays", "Motion on state changes only"],
+    "rules": [
+      { "name": "The Three Jobs Rule", "body": "Gold is for the main action, the current selection and focus. A screen has one gold-filled button at most.", "section": "colors" },
+      { "name": "The Locked Palette Rule", "body": "Poster palettes are fixed; the interface never invents a sixth or recolors the poster from interface tokens.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Interface text is Inter at the fixed steps. Archivo Black is for the poster only.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Numeric data uses tabular figures; user content picks its own direction.", "section": "typography" },
+      { "name": "The Top Layer Rule", "body": "Dialogs, drawers, toasts and the player list use the browser top layer, never z-index stacks.", "section": "elevation" }
+    ],
+    "dos": ["Do take every color, size and timing from the tokens.", "Do keep touch targets at 44 px and form text at 16 px on phones.", "Do pair status colors with an icon or words.", "Do keep overlays in the top layer.", "Do honor reduced motion."],
+    "donts": ["Don't use gold for decoration or a second filled button on a screen.", "Don't introduce a second UI typeface or an off-scale size.", "Don't edit or add poster palettes in the interface.", "Don't add a light theme without an owner decision.", "Don't use hard offset shadows or glyph icons."]
+  }
+}

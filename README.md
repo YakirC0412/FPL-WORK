@@ -30,7 +30,7 @@ Open the single official link: [FPL League Graphics Studio Homepage](https://yak
 
 Install Node.js 18 or newer, then run `scripts/start-local.bat` (opens `http://127.0.0.1:4173/`) or `npm start` (`http://localhost:4174/`). Opening the HTML files directly with `file://` is not supported.
 
-`npm run build` assembles the publishable site into `dist/`.
+`npm run build` assembles the publishable site into `dist/`. The first time, run `npm install` (needed for the new interface and the QA checks, not for the current pages).
 
 ## Repository layout
 
@@ -40,6 +40,7 @@ Install Node.js 18 or newer, then run `scripts/start-local.bat` (opens `http://1
 | `core/` | All FPL calculations, used by the website and the sync scripts |
 | `test/` | Calculation rule tests (`npm test`) |
 | `qa/` | Local admin QA panel (`npm run admin`) |
+| `ui/` | New React and TypeScript interface: design system and gallery (`npm run design`) |
 | `public/` | `assets/`, `data/`, `config/`, `templates/`, served at the same URLs |
 | `legacy/` | V1 editors, old redirects and archive |
 | `worker/` | Cloudflare proxy |
@@ -52,6 +53,9 @@ Drafts and uploaded images are stored in the current browser through Local Stora
 
 ## Project documentation
 
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — tokens, components and rules for the new interface.
+- [`docs/EXPORT_TRIAL.md`](docs/EXPORT_TRIAL.md) — which library should export the posters.
+- [`PRODUCT.md`](PRODUCT.md) and [`DESIGN.md`](DESIGN.md) — product and visual decisions.
 - [`docs/QA_PANEL.md`](docs/QA_PANEL.md) — the local admin panel that scans for bugs.
 - [`docs/PRODUCT_OVERVIEW.md`](docs/PRODUCT_OVERVIEW.md) — one-page summary for product and development.
 - [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) — architecture, folder map and product behavior.

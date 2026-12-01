@@ -10,7 +10,7 @@ Any owner of a public FPL classic league (up to 1,000 managers) can turn their l
 | --- | --- | --- | --- |
 | Gameweek Data | After the gameweek deadline | League XI, captains, transfers, chips, effective ownership, Data Stories | `app/gameweek-data-v2.html` |
 | Gameweek Summary | After the gameweek is final | Podium, scores, League XI, captain returns, Spicy Stats | `app/gameweek-recap-v2.html` |
-| Top 3 Differentials | Any time | Three hand-written low-ownership picks | `app/top-3-differentials.html` (not linked from the public flow yet) |
+| Top 3 Differentials | Any time | Three hand-written low-ownership picks | `app/top-3-differentials.html` (not linked from the public flow yet; rebuilt in React) |
 
 ## User flow
 
@@ -39,6 +39,7 @@ GitHub Actions --> saved snapshots for league 507749 -->  website on GitHub Page
 | `core/` | All FPL calculations (website and sync scripts) |
 | `test/` | Rule tests, run with `npm test` |
 | `qa/` | Local admin QA panel (`npm run admin`) |
+| `ui/` | New interface: design system and gallery (not yet live) |
 | `public/` | Files served as they are: images, data snapshots, configuration, shared scripts |
 | `legacy/` | Old V1 editors, old redirects and archive; not maintained |
 | `worker/` | Cloudflare proxy |
@@ -48,4 +49,4 @@ GitHub Actions --> saved snapshots for league 507749 -->  website on GitHub Page
 ## Known limits
 
 - Calculation rules are tested before every deploy; layout, drafts and export are checked by the local QA panel (see `QA_PANEL.md`).
-- Each tool is still one large HTML file; a component-based redesign is planned.
+- Each tool is still one large HTML file. The design system for the rebuild exists (`docs/DESIGN_SYSTEM.md`); the pages themselves have not moved over yet.

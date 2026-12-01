@@ -16,10 +16,11 @@ The three historical `*_Mockup_v1.html` files in the repository root are compati
 
 | Path | Purpose |
 | --- | --- |
-| `web/` | Active pages: `index.html` and `app/` (Gameweek Data V2, Summary V2, Top 3). |
+| `web/` | Active pages: `index.html` and `app/` (Gameweek Data V2, Summary V2). Top 3 now lives in `ui/`. |
 | `core/` | All FPL calculations; published as `assets/fpl-live-*.js` and used by the sync scripts. |
 | `test/` | Calculation rule tests (`npm test`). |
 | `qa/` | Local admin QA panel and its rules; never published. See `QA_PANEL.md`. |
+| `ui/` | New React and TypeScript interface. Today: the design system (`ui/src/components`, `ui/src/styles`) and its gallery. Top 3 Differentials is rebuilt here and published (`ui/app/`, `ui/src/pages/top3/`); other pages follow. `npm run build:ui` compiles it to `dist-ui/`, and the site build copies the rebuilt pages into `app/`. |
 | `public/assets/` | Brand, player images, shared browser scripts, synchronized FPL player cache. |
 | `public/data/` | Aggregated gameweek and recap snapshots and the player manifest. |
 | `public/config/` | FPL league, Firebase and proxy settings. |
@@ -79,7 +80,7 @@ The image synchronizer reads every current FPL player, discovers the image base 
 
 ### Top 3 Differentials
 
-File: `app/top-3-differentials.html`
+Source: `ui/src/pages/top3/` (entry `ui/app/top-3-differentials.html`, published at `app/top-3-differentials.html`). The previous single-file page is kept in `legacy/archive/top-3-differentials-previous.html`.
 
 Three equal-height recommendation cards with player image, club crest, ownership, price, free editorial copy and four last-gameweek metrics. The editorial paragraph supports automatic Hebrew direction.
 

@@ -29,6 +29,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install packages
+        run: npm ci
+
+      - name: Check TypeScript and build the new interface
+        run: |
+          npm run typecheck
+          npm run build:ui
+
       - name: Test the calculation rules
         run: npm test
 

@@ -1,0 +1,37 @@
+/* Top 3 page: only what the design system does not already provide. Colours and sizes come from tokens. */
+.t3e { display: grid; gap: var(--space-2); align-content: start; }
+.t3e__head { margin-bottom: var(--space-2); }
+.t3e__head h2 { font-size: var(--text-lg); }
+.t3e__head p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-sm); }
+.t3e__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.t3e__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.t3e__group { display: grid; gap: var(--space-2); }
+.t3e__logo, .t3e__thumb { flex: none; border-radius: var(--radius-sm); border: 1px solid var(--color-line-strong); background: var(--color-surface-raised); object-fit: cover; }
+.t3e__thumb { object-fit: contain; object-position: center bottom; }
+.t3e__thumb--empty { display: inline-block; width: 48px; height: 48px; border-style: dashed; }
+.t3e__stats { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); min-width: 0; }
+.t3e__stats legend { padding: 0 var(--space-2); font-size: var(--text-sm); font-weight: 600; }
+.t3e__stat { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-line); }
+.t3e__foot { position: sticky; bottom: calc(-1 * var(--space-4)); display: grid; gap: var(--space-2); margin-top: var(--space-2); padding: var(--space-3) 0 var(--space-1); background: var(--color-chrome); border-top: 1px solid var(--color-line); }
+.t3e__status { color: var(--color-text-muted); font-size: var(--text-sm); }
+.t3e__foot-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.t3p { display: grid; gap: var(--space-4); max-width: 46rem; margin-inline: auto; }
+.t3p__head h1 { font-size: var(--text-xl); }
+.t3p__head p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.t3d__note { margin-bottom: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+.t3d__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.t3d__item { display: flex; align-items: center; gap: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); padding-inline-end: var(--space-2); }
+.t3d__item[data-current] { border-color: var(--color-accent-line); background: var(--color-accent-soft); }
+.t3d__open { flex: 1; display: grid; gap: 2px; min-height: var(--control-height); padding: var(--space-3) var(--space-4); border: 0; background: transparent; text-align: start; border-radius: var(--radius-md); }
+.t3d__open:hover { background: var(--color-surface-raised); }
+.t3d__open span { color: var(--color-text-muted); font-size: var(--text-xs); }
+.t3d__problems { display: grid; gap: var(--space-2); margin: 0; padding-inline-start: var(--space-5); color: var(--color-text); }
+
+.t3-banner { position: fixed; inset: auto var(--space-4) var(--space-4) var(--space-4); z-index: 8; max-width: 32rem; }
+
+@media (max-width: 899px) {
+  .t3e__foot { bottom: 0; }
+  .t3e__foot-actions .fs-button { flex: 1; }
+}

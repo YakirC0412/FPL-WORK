@@ -92,7 +92,17 @@ export async function launchBrowser() {
       await waitFor(`location.href.startsWith(${JSON.stringify(url.split("?")[0])}) && document.readyState === "complete"`, url);
     };
     const screenshot = async file => fs.writeFile(file, Buffer.from((await call("Page.captureScreenshot", { format: "png" })).data, "base64"));
-    return { evaluate, waitFor, goto, resize, screenshot, problems };
+    // Real key presses, for keyboard checks. Names follow KeyboardEvent.key ("Tab", "Enter", "Escape", "ArrowDown").
+    const press = async (key, { shift = false } = {}) => {
+      const codes = { Tab: 9, Enter: 13, Escape: 27, ArrowDown: 40, ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39 };
+      const base = { key, code: key, windowsVirtualKeyCode: codes[key] || 0, modifiers: shift ? 8 : 0 };
+      await call("Input.dispatchKeyEvent", { type: "keyDown", ...base, text: key === "Enter" ? "\r" : undefined});
+      await call("Input.dispatchKeyEvent", { type: "keyUp", ...base });
+    };
+    const type = text => call("Input.insertText", { text });
+    // PNG (base64) of a page region, rendered by the browser itself; used as the reference picture.
+    const capture = async clip => (await call("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true })).data;
+    return { evaluate, waitFor, goto, resize, screenshot, press, type, capture, problems };
   }
 
   async function close() {

@@ -34,3 +34,5 @@ tmp/
 
 # Local QA reports
 qa/reports/
+
+dist-ui/

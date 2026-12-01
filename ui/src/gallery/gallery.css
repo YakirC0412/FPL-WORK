@@ -1,0 +1,27 @@
+.gx-tabs { display: flex; gap: var(--space-1); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--color-line); overflow-x: auto; }
+.gx-tabs a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--color-text-muted); font-weight: 600; text-decoration: none; text-transform: capitalize; }
+.gx-tabs a[aria-current="page"] { color: var(--color-accent); background: var(--color-accent-soft); }
+.gx-page { max-width: 72rem; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-8); }
+.gx-section { margin-bottom: var(--space-7); }
+.gx-section h2 { margin-bottom: var(--space-4); font-size: var(--text-lg); }
+.gx-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.gx-row > .fs-button, .gx-row > .fs-icon-button { align-self: center; }
+.gx-col { display: grid; gap: var(--space-4); flex: 1 1 20rem; min-width: 0; max-width: 28rem; align-content: start; }
+.gx-boxed { padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); }
+.gx-swatch { display: grid; gap: var(--space-1); width: 9rem; font-size: var(--text-xs); }
+.gx-swatch span { height: 3rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm); }
+.gx-type { display: grid; gap: var(--space-2); }
+.gx-space { display: grid; gap: var(--space-1); justify-items: start; font-size: var(--text-xs); }
+.gx-space span { display: block; background: var(--color-accent); }
+.gx-radius { display: grid; place-items: center; width: 6rem; height: 4rem; border: 1px solid var(--color-line-strong); background: var(--color-surface-raised); font-size: var(--text-xs); }
+.gx-poster { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+@media (max-width: 899px) { .gx-poster { grid-template-columns: 1fr; } }
+
+/* A stand-in poster used to try the frame, the fitting text and export. */
+.gx-sample { padding: 72px 64px; }
+.gx-sample__rows { display: grid; gap: 22px; margin-top: 40px; }
+.gx-sample__row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 220px; align-items: center; gap: 24px; padding: 20px 28px; border-radius: 22px; background: rgb(255 255 255 / 0.06); }
+.gx-sample__rank { font-size: 52px; color: var(--poster-accent); }
+.gx-sample__name { min-width: 0; font-family: var(--font-ui); font-weight: 800; }
+.gx-sample__pts { text-align: right; font-size: 56px; color: var(--poster-accent-2); }
+.gx-sample__pts small { font-size: 26px; opacity: 0.7; }

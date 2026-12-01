@@ -13,6 +13,7 @@ export const RULES = [
   rule("AG-06", "auto", "medium", "No generated PNGs or workbooks are committed", "README.md"),
   rule("AG-07", "auto", "high", "Inline page scripts have no syntax errors", "AGENTS.md"),
   rule("AG-08", "auto", "medium", "Browser storage keys are unchanged (saved drafts stay readable)", "AGENTS.md"),
+  rule("AG-09", "auto", "high", "React and TypeScript code compiles", "PRODUCT.md"),
   rule("SEC-01", "auto", "critical", "No private keys or tokens in the repository", "docs/LIVE_LEAGUE_API.md"),
   rule("SEC-02", "auto", "high", "Local server listens on this computer only by default", "docs/LIVE_LEAGUE_API.md"),
   rule("CALC-01", "auto", "critical", "Published snapshots store no manager IDs or raw squads", "docs/FPL_DATA_SYNC.md"),
@@ -32,6 +33,14 @@ export const RULES = [
   rule("UI-02", "browser", "high", "Visible buttons and fields are not covered by other elements", "docs/PRODUCT_OVERVIEW.md"),
   rule("UI-03", "browser", "low", "Interface text is at least 10 px", "docs/PRODUCT_OVERVIEW.md"),
   rule("UI-04", "browser", "medium", "Long names are not cut off on posters", "docs/PRODUCT_OVERVIEW.md"),
+  rule("DS-01", "browser", "high", "Design system text colours reach 4.5:1 and the gallery has no errors", "PRODUCT.md"),
+  rule("DS-02", "browser", "high", "Interface text is at least 12px, inputs 16px, buttons 44px tall", "PRODUCT.md"),
+  rule("DS-03", "browser", "high", "Player search works with the keyboard and opens above everything", "PRODUCT.md"),
+  rule("DS-04", "browser", "high", "Dialogs trap focus, close with Escape and toasts stay visible", "PRODUCT.md"),
+  rule("DS-05", "browser", "medium", "Poster text shrinks, wraps, then reports when it cannot fit", "docs/PRODUCT_OVERVIEW.md"),
+  rule("DS-06", "browser", "high", "Design system poster export is 3240 x 4050", "docs/PROJECT_GUIDE.md"),
+  rule("DS-07", "browser", "high", "Editor layout is right at phone, tablet, laptop and wide widths", "docs/PRODUCT_OVERVIEW.md"),
+  rule("RB-01", "browser", "high", "Top 3 Differentials (rebuilt): edits update the poster and survive reload, drafts save, export is 3240 x 4050, no sideways scroll", "docs/PRODUCT_OVERVIEW.md"),
 
   // Judged by agents
   rule("CALC-10", "agent", "high", "Calculations match the documented rules, including edge cases", "docs/FPL_DATA_SYNC.md, docs/FPL_RECAP_SYNC.md", { agent: "calculations" }),

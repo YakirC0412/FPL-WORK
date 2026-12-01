@@ -18,6 +18,7 @@ Without the panel, `npm run qa` runs the free checks in the terminal.
 | --- | --- | --- |
 | File checks | free | calculation tests, build and public URLs, broken links, legacy files unchanged, secrets, privacy of snapshots |
 | Browser checks | free | league loading, drafts, PNG size, unfinished-gameweek message, covered buttons, narrow screens, long names |
+| Design system checks | free | TypeScript, text contrast, text sizes, keyboard use, dialogs, text fitting, export size, layout at each width (needs `npm install`) |
 | Claude agents (optional) | your plan limits | Calculations, UX and posters, Security and privacy, Docs and release, then a lead writes the fix plan |
 | Manual rules | your time | Google sign-in, real iPhone and Android, PNG against preview |
 

@@ -9,6 +9,11 @@ export const MOUNTS = [
   { dir: "legacy/redirects", url: "" }     // old bookmark redirects at the root
 ];
 
+// Pages rebuilt in React (ui/app/*.html) are compiled by `npm run build:ui` into dist-ui/.
+// The website build copies each of those pages, and only the files it links to, into app/.
+// The design gallery (dist-ui/index.html) is never published.
+export const REBUILT = { dir: "dist-ui", pages: "app", assets: "assets" };
+
 // Every one of these URLs must exist in a build, or the build fails.
 export const REQUIRED_URLS = [
   "index.html",

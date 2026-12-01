@@ -6,7 +6,7 @@ import path from "node:path";
 import { createFakeFpl, manager } from "../../test/fake-fpl.mjs";
 import { launchBrowser } from "./chrome.mjs";
 
-const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
 
 // Deliberately long and non-Latin names, to catch clipping.
 const NAMES = ["Maximilian Featherstonehaugh", "Aleksandrina Vandersteenhoven", "אביחי בן-אברהם הלוי", "Bartholomew Montgomery-Smythe"];
@@ -16,7 +16,7 @@ const managers = Array.from({ length: 12 }, (_, index) => manager(index + 1, {
   captain: [31, 32, 33, 17, 18, 19, 20][index % 7], transfers: [[5, 10]]
 }));
 
-async function startSite(dist) {
+export async function startSite(dist) {
   let unfinished = false;
   const server = http.createServer(async (request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");

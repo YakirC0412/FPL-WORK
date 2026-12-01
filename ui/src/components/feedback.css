@@ -1,0 +1,33 @@
+.fs-progress { display: grid; gap: var(--space-2); }
+.fs-progress__head { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+.fs-progress__track { height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-surface-raised); overflow: hidden; }
+.fs-progress__bar { height: 100%; border-radius: inherit; background: var(--color-accent); transition: width var(--duration-base) var(--ease-out); }
+.fs-progress__bar[data-indeterminate] { width: 40%; animation: fs-slide 1.2s var(--ease-out) infinite; }
+@keyframes fs-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+.fs-skeleton { display: grid; gap: var(--space-2); }
+.fs-skeleton span {
+  display: block; border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-surface-raised) 25%, var(--color-surface-hover) 50%, var(--color-surface-raised) 75%);
+  background-size: 200% 100%; animation: fs-shimmer 1.4s linear infinite;
+}
+@keyframes fs-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.fs-empty { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-6) var(--space-4); text-align: center; color: var(--color-text-muted); }
+.fs-empty h3 { color: var(--color-text); font-size: var(--text-md); }
+.fs-empty p { max-width: 36ch; font-size: var(--text-sm); }
+.fs-empty .fs-button { margin-top: var(--space-2); }
+.fs-empty--error svg { color: var(--color-danger); }
+
+.fs-banner {
+  display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--tone-line); border-radius: var(--radius-md); background: var(--tone-soft); font-size: var(--text-sm);
+}
+.fs-banner > svg { flex: none; margin-top: 1px; color: var(--tone); }
+.fs-banner__body { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.fs-banner__body strong { font-weight: 600; }
+.fs-banner__body span { color: var(--color-text-muted); }
+.fs-banner--info { --tone: var(--color-info); --tone-soft: var(--color-info-soft); --tone-line: rgb(116 185 255 / 0.35); }
+.fs-banner--success { --tone: var(--color-success); --tone-soft: var(--color-success-soft); --tone-line: rgb(61 220 151 / 0.35); }
+.fs-banner--warning { --tone: var(--color-warning); --tone-soft: var(--color-warning-soft); --tone-line: rgb(255 180 84 / 0.4); }
+.fs-banner--danger { --tone: var(--color-danger); --tone-soft: var(--color-danger-soft); --tone-line: rgb(255 122 138 / 0.4); }

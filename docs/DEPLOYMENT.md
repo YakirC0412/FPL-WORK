@@ -11,7 +11,7 @@ The local server serves the source folders directly, so edits appear on refresh 
 
 The website is assembled into `dist/` by `npm run build` and published by `.github/workflows/deploy-pages.yml`.
 
-- A push to `main` deploys the site.
+- A push to `main` deploys the site. The deploy installs packages, runs the tests and the TypeScript check, builds the design system to prove it compiles, then publishes. The design system itself is not published yet.
 - The data and image sync workflows start the same deploy after they save new files.
 - The repository setting **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**.
 

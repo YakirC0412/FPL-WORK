@@ -39,7 +39,11 @@ export async function runStaticChecks(root, report) {
       catch (error) { return fail(String(error.stdout || error.message).split("\n").filter(line => /✖|not ok|Error/.test(line))); }
     },
     "AG-02": async () => {
-      try { return pass((await run(process.execPath, ["scripts/build/build-site.mjs"], { cwd: root })).stdout.trim()); }
+      try {
+        // Rebuilt pages are compiled first; the website build copies them from dist-ui/.
+        await run(process.execPath, ["node_modules/vite/bin/vite.js", "build"], { cwd: root, maxBuffer: 20e6 });
+        return pass((await run(process.execPath, ["scripts/build/build-site.mjs"], { cwd: root })).stdout.trim());
+      }
       catch (error) { return fail(String(error.stderr || error.message).split("\n").filter(Boolean)); }
     },
     "AG-03": async () => outcome(await lines(code, /[A-Za-z]:\\\\?Users\\|["'(]\/FPL-WORK\//)),
@@ -69,7 +73,7 @@ export async function runStaticChecks(root, report) {
     },
     "AG-08": async () => {
       const keys = new Set();
-      for (const page of pages) for (const [key] of (await read(page)).matchAll(/["'`]fpl-[a-z0-9-]+(?:-v\d+|-drafts|-active)[a-z0-9-]*["'`]/g)) keys.add(key.slice(1, -1));
+      for (const page of [...pages, ...existing.filter(file => file.startsWith("ui/src/pages/") && /[.]tsx?$/.test(file))]) for (const [key] of (await read(page)).matchAll(/["'`]fpl-[a-z0-9-]+(?:-v\d+|-drafts|-active)[a-z0-9-]*["'`]/g)) keys.add(key.slice(1, -1));
       const expected = JSON.parse(await read("qa/storage-keys.json"));
       return outcome(expected.filter(key => !keys.has(key)).map(key => `Storage key no longer used: ${key}`));
     },

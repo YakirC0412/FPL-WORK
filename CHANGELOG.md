@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the React and TypeScript design system in `ui/`: tokens, 20 accessible components, a responsive editor layout, poster frame with fitting text, and a gallery (`npm run design`). Existing pages are unchanged.
+- Compared poster export libraries; `html-to-image` is closer to the browser's own picture but needs a phone check before it becomes the default (`docs/EXPORT_TRIAL.md`).
+- The QA panel now also checks the design system (rules AG-09, DS-01 to DS-07).
 - Added a local admin QA panel (`npm run admin`): free file and browser checks, optional read-only Claude agents, a live report and a fix plan.
 - One calculation module in `core/` for the website and the sync scripts, with rule tests that run before every deploy.
 - Gameweek Data lists up to five captains plus a sixth `Other` row; Summary lists up to five captains.

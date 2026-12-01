@@ -1,0 +1,90 @@
+/* Design tokens. Every colour, size and timing in the interface comes from here.
+   Dark only: this is used in the evening, often on a phone, around match deadlines. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: a navy-tinted ladder. Chrome (header, drawers, bars) is a touch cooler than content. */
+  --color-bg: #0a0e16;
+  --color-chrome: #0d131e;
+  --color-surface: #111826;
+  --color-surface-raised: #172033;
+  --color-surface-hover: #1e2a42;
+  --color-line: #27324a;
+  --color-line-strong: #3a4766;
+
+  /* Text */
+  --color-text: #f2f5fa;
+  --color-text-muted: #a9b4c7;
+  --color-text-subtle: #8693a9;
+  --color-text-on-accent: #15110a;
+
+  /* Gold is for the main action, the current selection and focus. Nothing else. */
+  --color-accent: #d2b354;
+  --color-accent-hover: #e1c670;
+  --color-accent-press: #bb9c3e;
+  --color-accent-soft: rgb(210 179 84 / 0.14);
+  --color-accent-line: rgb(210 179 84 / 0.55);
+
+  /* Status */
+  --color-success: #3ddc97;
+  --color-warning: #ffb454;
+  --color-danger: #ff7a8a;
+  --color-info: #74b9ff;
+  --color-success-soft: rgb(61 220 151 / 0.12);
+  --color-warning-soft: rgb(255 180 84 / 0.12);
+  --color-danger-soft: rgb(255 122 138 / 0.13);
+  --color-info-soft: rgb(116 185 255 / 0.12);
+  --color-danger-solid: #d63a52;
+
+  /* Space (4 px grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --control-height: 2.75rem;          /* 44 px: comfortable touch target */
+  --control-height-compact: 2.25rem;  /* 36 px: dense desktop rows */
+
+  /* Type: one family, fixed scale (about 1.15 per step). The poster has its own faces. */
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-poster: "Archivo Black", Inter, system-ui, sans-serif;
+  --text-xs: 0.75rem;     /* 12 px, the floor */
+  --text-sm: 0.875rem;    /* 14 px */
+  --text-md: 1rem;        /* 16 px */
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --leading-tight: 1.25;
+  --leading-body: 1.5;
+
+  /* Depth: offset plus soft blur */
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 16px rgb(0 0 0 / 0.28);
+  --shadow-overlay: 0 4px 8px rgb(0 0 0 / 0.35), 0 24px 56px rgb(0 0 0 / 0.5);
+
+  /* Motion: state changes only */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+
+  /* Layout breakpoints (documented here, used by useBreakpoint and in media queries) */
+  --bp-medium: 900px;
+  --bp-wide: 1280px;
+  --editor-width: 25rem;
+  --header-height: 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 1ms; --duration-base: 1ms; }
+}

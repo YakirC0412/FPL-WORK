@@ -1,0 +1,15 @@
+/* The five locked poster palettes, ported unchanged from the current editors
+   (Champ, Plain, Silver, Ice Blue, Emerald). A poster picks one with data-poster-theme. */
+[data-poster-theme] {
+  --poster-accent: #d2b354;
+  --poster-accent-2: #eef2f7;
+  --poster-rgb: 210 179 84;
+  --poster-a: #07162d;
+  --poster-b: #0a101b;
+  --poster-c: #03060b;
+}
+[data-poster-theme="champions"] { --poster-accent: #d2b354; --poster-accent-2: #eef2f7; --poster-rgb: 210 179 84; --poster-a: #07162d; --poster-b: #0a101b; --poster-c: #03060b; }
+[data-poster-theme="plain"]     { --poster-accent: #9eabbc; --poster-accent-2: #f1f4f8; --poster-rgb: 158 171 188; --poster-a: #101824; --poster-b: #080d14; --poster-c: #030609; }
+[data-poster-theme="silver"]    { --poster-accent: #c6ced9; --poster-accent-2: #f5f7fa; --poster-rgb: 198 206 217; --poster-a: #202833; --poster-b: #10161f; --poster-c: #05080d; }
+[data-poster-theme="ice"]       { --poster-accent: #58c7f3; --poster-accent-2: #dff7ff; --poster-rgb: 88 199 243;  --poster-a: #08273a; --poster-b: #081622; --poster-c: #030a10; }
+[data-poster-theme="emerald"]   { --poster-accent: #35da94; --poster-accent-2: #d9ffec; --poster-rgb: 53 218 148;  --poster-a: #071e19; --poster-b: #07130f; --poster-c: #020908; }
