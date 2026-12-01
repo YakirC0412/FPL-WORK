@@ -18,9 +18,9 @@ Read `README.md` and `docs/PROJECT_GUIDE.md` before modifying this repository.
 - Preserve existing user changes and browser-storage compatibility whenever possible.
 - Treat `assets/generated/embedded-assets.js` as generated output; do not manually edit its base64 payload.
 - If an asset path changes, update every active application and test for missing resources.
-- If the Excel schema changes, update the template and `docs/DATA_IMPORT.md` in the same change.
+- V2 loads data from the FPL website only; do not add file-based data import to it.
 - If behavior or folder structure changes, update `README.md` and `docs/PROJECT_GUIDE.md`.
 
 ## Required verification
 
-Serve the repository over HTTP and verify the home page, all navigation, local resources, affected draft saves, affected PNG exports and Excel import when Gameweek Data changes. Report any test that could not be completed; never describe untested behavior as verified.
+Serve the repository over HTTP and verify the home page, all navigation, local resources, affected draft saves, affected PNG exports and live league loading when data handling changes. Report any test that could not be completed; never describe untested behavior as verified.

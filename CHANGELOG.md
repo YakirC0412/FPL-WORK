@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Removed the Excel fallback from the V2 flow; league data now comes only from the FPL website (the legacy V1 editor is unchanged).
+- Fixed the Gameweek Data League XI tie-break in large leagues: most starters wins, owners only break exact ties.
+- Added retries and timeouts for temporary FPL and network failures; the proxy no longer caches error responses.
+- Syncing an older gameweek now writes only its `gw-NN.json` file and leaves `latest.*` and `status.*` unchanged.
+- Data and Summary V2 ask before replacing unsaved changes; Reset demo and New keep the connected league.
+- Download is held while the Data Stories or Spicy Stats panel is still a placeholder.
+- Summary load failures now lead back to the homepage; opening Summary without a League ID explains what is needed.
+- Downloading a PNG no longer asks for folder access (a previously connected folder is still used).
+- Imported draft JSON is sanitised, and restoring never overwrites a newer Summary draft.
+- The local server now listens on this computer only and serves only website folders.
 - Added Firebase Google sign-in and named Guest access to the Gameweek Data V2 welcome flow while keeping drafts local to the browser.
 - Added live Gameweek Data aggregation for public classic-league IDs up to 1,000 managers, with larger global leagues rejected before expensive manager-data requests.
 - Added portable single-draft and all-drafts JSON downloads plus restore support for either JSON format; no draft database is used.

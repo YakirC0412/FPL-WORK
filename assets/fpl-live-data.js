@@ -40,38 +40,44 @@
   }
 
   async function fetchJson(path, attempt = 1) {
-    let response;
-    try {
-      response = await fetch(proxyUrl(path), { headers: { Accept: "application/json" }, cache: "no-store" });
-    } catch (error) {
-      throw new FplLiveDataError(
-        "The live FPL connection is unavailable. Please try again shortly.",
-        "PROXY_UNAVAILABLE"
-      );
-    }
-    if (response.ok) {
-      const type = response.headers.get("content-type") || "";
-      if (!type.includes("application/json")) {
-        throw new FplLiveDataError(
-          "The live FPL service is not configured for this website yet.",
-          "PROXY_NOT_CONFIGURED",
-          response.status
-        );
-      }
-      return response.json();
-    }
-    const responseType = response.headers.get("content-type") || "";
-    if (!responseType.includes("application/json")) {
-      throw new FplLiveDataError(
-        "The live FPL service is not configured for this website yet.",
-        "PROXY_NOT_CONFIGURED",
-        response.status
-      );
-    }
-    if (attempt < 4 && (response.status === 429 || response.status >= 500)) {
+    const retry = async () => {
       await sleep(450 * (2 ** (attempt - 1)));
       return fetchJson(path, attempt + 1);
+    };
+    const canRetry = attempt < 4;
+    const unavailable = () => new FplLiveDataError(
+      "The live FPL connection is unavailable. Please try again shortly.",
+      "PROXY_UNAVAILABLE"
+    );
+    const notConfigured = status => new FplLiveDataError(
+      "The live FPL service is not configured for this website yet.",
+      "PROXY_NOT_CONFIGURED",
+      status
+    );
+    let response;
+    try {
+      response = await fetch(proxyUrl(path), {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout?.(20000)
+      });
+    } catch {
+      if (canRetry) return retry();
+      throw unavailable();
     }
+    const isJson = (response.headers.get("content-type") || "").includes("application/json");
+    if (response.ok) {
+      if (!isJson) throw notConfigured(response.status);
+      try {
+        return await response.json();
+      } catch {
+        if (canRetry) return retry();
+        throw unavailable();
+      }
+    }
+    const temporary = response.status === 429 || response.status >= 500;
+    if (temporary && canRetry) return retry();
+    if (!isJson) throw temporary ? unavailable() : notConfigured(response.status);
     let detail = "";
     try {
       detail = String((await response.json())?.error || "");
@@ -164,13 +170,17 @@
       });
     }
     Object.values(byPosition).forEach(players => players.sort((a, b) => b.started - a.started || b.owners - a.owners || a.name.localeCompare(b.name)));
-    const formation = FORMATIONS.map(candidate => ({
-      ...candidate,
-      score: byPosition.GK.slice(0, 1).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.DEF.slice(0, candidate.DEF).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.MID.slice(0, candidate.MID).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.FWD.slice(0, candidate.FWD).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-    })).sort((a, b) => b.score - a.score)[0];
+    const total = (players, key) => players.reduce((sum, player) => sum + player[key], 0);
+    // Most starters wins; owners only break an exact tie.
+    const formation = FORMATIONS.map(candidate => {
+      const players = [
+        ...byPosition.GK.slice(0, 1),
+        ...byPosition.DEF.slice(0, candidate.DEF),
+        ...byPosition.MID.slice(0, candidate.MID),
+        ...byPosition.FWD.slice(0, candidate.FWD)
+      ];
+      return { ...candidate, started: total(players, "started"), owners: total(players, "owners") };
+    }).sort((a, b) => b.started - a.started || b.owners - a.owners)[0];
     const selected = [
       ...byPosition.GK.slice(0, 1),
       ...byPosition.DEF.slice(0, formation.DEF),

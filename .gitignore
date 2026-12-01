@@ -22,3 +22,6 @@ imports/gameweek-data/*
 *.inspect.ndjson
 Thumbs.db
 .DS_Store
+
+# Cloudflare wrangler local cache (contains account details)
+.wrangler/

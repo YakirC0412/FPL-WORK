@@ -1,4 +1,6 @@
-# Gameweek Data Excel Import
+# Gameweek Data Excel Import (legacy V1 only)
+
+The public V2 editors do not import Excel; they load data from the FPL website. This format applies only to the legacy `app/gameweek-data.html`.
 
 Use `templates/gameweek-data-import-template.xlsx`. Sheet names and column headers are part of the application contract and must not be renamed.
 

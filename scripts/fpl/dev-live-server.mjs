@@ -5,6 +5,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PORT = Number(process.env.PORT || 4174);
+// Only this computer can reach the server. Set HOST=0.0.0.0 to test from a phone on the same network.
+const HOST = process.env.HOST || "127.0.0.1";
+// Only what the website needs is served; .git, imports/, exports/ and the rest stay private.
+const PUBLIC_FOLDERS = new Set(["app", "assets", "config", "data", "templates", "dev"]);
 const FPL_API = "https://fantasy.premierleague.com/api";
 const ALLOWED_PATHS = [
   /^\/bootstrap-static\/$/,
@@ -61,9 +65,17 @@ async function proxyFpl(requestUrl, response) {
 }
 
 async function serveFile(requestUrl, response) {
-  const decoded = decodeURIComponent(requestUrl.pathname === "/" ? "/index.html" : requestUrl.pathname);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(requestUrl.pathname === "/" ? "/index.html" : requestUrl.pathname);
+  } catch {
+    response.writeHead(400).end("Bad request");
+    return;
+  }
   const absolute = path.resolve(ROOT, `.${decoded}`);
-  if (absolute !== ROOT && !absolute.startsWith(`${ROOT}${path.sep}`)) {
+  const segments = path.relative(ROOT, absolute).split(path.sep);
+  const isPublic = segments.length === 1 ? segments[0].endsWith(".html") : PUBLIC_FOLDERS.has(segments[0]);
+  if (!absolute.startsWith(`${ROOT}${path.sep}`) || !isPublic || segments.some(segment => segment.startsWith("."))) {
     response.writeHead(403).end("Forbidden");
     return;
   }
@@ -80,11 +92,17 @@ async function serveFile(requestUrl, response) {
 }
 
 const server = http.createServer(async (request, response) => {
-  const requestUrl = new URL(request.url, `http://${request.headers.host || `localhost:${PORT}`}`);
+  let requestUrl;
+  try {
+    requestUrl = new URL(request.url, `http://localhost:${PORT}`);
+  } catch {
+    response.writeHead(400).end("Bad request");
+    return;
+  }
   if (requestUrl.pathname === "/api/fpl") return proxyFpl(requestUrl, response);
   return serveFile(requestUrl, response);
 });
 
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, HOST, () => {
   console.log(`FPL Graphics Studio: http://localhost:${PORT}/app/gameweek-data-v2.html`);
 });

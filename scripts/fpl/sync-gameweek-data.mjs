@@ -40,12 +40,20 @@ function sleep(ms) {
 
 async function fetchJson(endpoint, attempt = 1) {
   const url = endpoint.startsWith("http") ? endpoint : `${API_BASE}${endpoint}`;
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      "User-Agent": "FPL-Champions-League-Studio/1.0"
-    }
-  });
+  const retry = async () => {
+    await sleep(500 * 2 ** (attempt - 1));
+    return fetchJson(endpoint, attempt + 1);
+  };
+  let response;
+  try {
+    response = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": "FPL-Champions-League-Studio/1.0" },
+      signal: AbortSignal.timeout(20000)
+    });
+  } catch (error) {
+    if (attempt < 4) return retry();
+    throw new Error(`FPL request failed (${error.message}) for ${url}`);
+  }
   if (response.ok) return response.json();
   if (attempt < 4 && (response.status === 429 || response.status >= 500)) {
     await sleep(500 * 2 ** (attempt - 1));
@@ -137,15 +145,17 @@ function chooseLeagueXi(metadata, ownership, starters, participants) {
   }
   Object.values(byPosition).forEach(players => players.sort((a, b) => b.started - a.started || b.owners - a.owners || a.name.localeCompare(b.name)));
 
-  const formation = FORMATIONS
-    .map(candidate => ({
-      ...candidate,
-      score: byPosition.GK.slice(0, 1).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.DEF.slice(0, candidate.DEF).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.MID.slice(0, candidate.MID).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-        + byPosition.FWD.slice(0, candidate.FWD).reduce((sum, player) => sum + player.started * 1000 + player.owners, 0)
-    }))
-    .sort((a, b) => b.score - a.score)[0];
+  const total = (players, key) => players.reduce((sum, player) => sum + player[key], 0);
+  // Most starters wins; owners only break an exact tie.
+  const formation = FORMATIONS.map(candidate => {
+    const players = [
+      ...byPosition.GK.slice(0, 1),
+      ...byPosition.DEF.slice(0, candidate.DEF),
+      ...byPosition.MID.slice(0, candidate.MID),
+      ...byPosition.FWD.slice(0, candidate.FWD)
+    ];
+    return { ...candidate, started: total(players, "started"), owners: total(players, "owners") };
+  }).sort((a, b) => b.started - a.started || b.owners - a.owners)[0];
 
   const selected = [
     ...byPosition.GK.slice(0, 1),
@@ -355,13 +365,19 @@ const latestFile = path.join(outputDirectory, "latest.json");
 const browserFallbackFile = path.join(outputDirectory, "latest.js");
 const serialized = `${JSON.stringify(output, null, 2)}\n`;
 const browserFallback = `window.FPL_GAMEWEEK_SNAPSHOT = ${JSON.stringify(output, null, 2)};\n`;
-const readyStatus = await writeSyncStatus(event, true);
+// A run for an older gameweek only adds its gw-NN.json file.
+let publishedGameweek = 0;
+try {
+  const published = JSON.parse(await fs.readFile(latestFile, "utf8"));
+  if (Number(published.source?.leagueId) === Number(config.leagueId)) publishedGameweek = Number(published.gameweekData?.gameweek) || 0;
+} catch {}
+const isNewest = event.id >= publishedGameweek;
+const readyStatus = isNewest ? await writeSyncStatus(event, true) : null;
 await Promise.all([
   fs.writeFile(gameweekFile, serialized),
-  fs.writeFile(latestFile, serialized),
-  fs.writeFile(browserFallbackFile, browserFallback)
+  ...(isNewest ? [fs.writeFile(latestFile, serialized), fs.writeFile(browserFallbackFile, browserFallback)] : [])
 ]);
 
-console.log(`Saved ${path.relative(PROJECT_ROOT, gameweekFile)}, ${path.relative(PROJECT_ROOT, latestFile)} and ${path.relative(PROJECT_ROOT, browserFallbackFile)}.`);
-console.log(readyStatus.message);
+console.log(`Saved ${path.relative(PROJECT_ROOT, gameweekFile)}.`);
+console.log(readyStatus ? readyStatus.message : `GW${event.id} is older than the published GW${publishedGameweek}; latest and status files were left unchanged.`);
 console.log(`League XI formation: ${xi.formation}. No raw manager data was stored.`);

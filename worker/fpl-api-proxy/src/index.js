@@ -73,14 +73,15 @@ export default {
     try {
       const upstream = await fetch(target.toString(), {
         headers: { Accept: "application/json", "User-Agent": "FPL-Graphics-Studio/2.0" },
-        cf: { cacheEverything: true, cacheTtl: cacheSeconds(target.pathname) }
+        // Cache successful responses only, so a rate limit or outage is never replayed.
+        cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": cacheSeconds(target.pathname), "300-599": -1 } }
       });
       const body = await upstream.arrayBuffer();
       return new Response(body, {
         status: upstream.status,
         headers: {
           "Content-Type": upstream.headers.get("Content-Type") || "application/json; charset=utf-8",
-          "Cache-Control": `public, max-age=${cacheSeconds(target.pathname)}`,
+          "Cache-Control": upstream.ok ? `public, max-age=${cacheSeconds(target.pathname)}` : "no-store",
           ...corsHeaders(origin, env)
         }
       });

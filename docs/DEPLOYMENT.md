@@ -30,7 +30,7 @@ Upload the complete repository while preserving its directory structure. Configu
 - Load a league and open both public V2 tools from the tool chooser.
 - Confirm every public Home/Change Tool action returns to the V2 homepage or tool chooser.
 - Confirm the V1 admin routes are absent from public navigation.
-- Download and import the Excel template.
+- Load a league from live FPL data.
 - Export one PNG from each changed studio.
 - Check the browser console for missing resources.
 - Do not publish the contents of `imports/` or `exports/` unintentionally.

@@ -51,3 +51,11 @@ Cloudflare Workers has a free tier suitable for early testing, subject to Cloudf
 - Picks are unavailable until the gameweek deadline. The interface reports: `Gameweek X has not started yet, league data is not available.`
 - An invalid or private league reports that the League ID could not be found or is not public.
 - FPL rate limits and temporary downtime are retried before the interface reports a connection error.
+
+## Local server access
+
+The local server listens on `127.0.0.1` only and serves the website folders (`app/`, `assets/`, `config/`, `data/`, `templates/`, `dev/`) and root HTML files. To test from a phone on the same trusted network, start it with `HOST=0.0.0.0`; in PowerShell:
+
+```powershell
+$env:HOST="0.0.0.0"; node scripts/fpl/dev-live-server.mjs
+```

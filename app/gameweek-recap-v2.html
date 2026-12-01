@@ -1230,6 +1230,8 @@
       root.querySelector("[data-load-result-overlay]").addEventListener("click", event => { if (event.target.dataset.loadResultOverlay !== undefined) closeModal(); });
     }
 
+    let lastRecapError = null;
+
     async function loadFplRecap(requestedLeagueId = state.leagueId, options = {}) {
       const button = document.getElementById("loadFplRecapButton");
       const status = document.getElementById("recapImportStatus");
@@ -1239,6 +1241,8 @@
         showRecapLoadMessage("error", "League ID required", "Load a public FPL League ID before refreshing the recap.");
         return false;
       }
+      lastRecapError = null;
+      if (!confirmDiscardEdits()) return false;
       button.disabled = true;
       button.textContent = "Loading final recap…";
       status.className = "api-status";
@@ -1256,7 +1260,7 @@
         incoming.xi.forEach(player => { if (xi[player.position]) xi[player.position].push(withPhoto(player)); });
         const manualSpicy = state.aiSpicyActive && Array.isArray(state.manualSpicyBackup) ? clone(state.manualSpicyBackup) : clone(state.spicy);
         const appearance = {logo:state.logo,palette:state.palette,layout:state.layout,logoScale:state.logoScale,titleStyle:state.titleStyle,subtitle:state.subtitle,showChips:state.showChips,showSpicy:state.showSpicy,highlightMode:state.highlightMode,podiumStyle:state.podiumStyle,spicyStyle:state.spicyStyle,spicyStylePreferenceSet:state.spicyStylePreferenceSet,spicy:manualSpicy,spicyGenerated:false,aiSpicyActive:false,manualSpicyBackup:null};
-        state = {...clone(DEFAULT_STATE),...state,...clone(incoming),leagueId,...appearance,fplInsights:clone(incoming.aiInsights || []),xi,captains:incoming.captains.map(withPhoto),topPlayers:incoming.topPlayers.map(withPhoto)};
+        state = {...clone(DEFAULT_STATE),...state,...clone(incoming),leagueId,...appearance,fplInsights:clone(incoming.aiInsights || []),unsavedEdits:false,xi,captains:incoming.captains.map(withPhoto),topPlayers:incoming.topPlayers.map(withPhoto)};
         normalizeCollections(state);
         activeDraftId = "";
         saveWorking();
@@ -1275,6 +1279,7 @@
         return true;
       } catch (error) {
         console.error(error);
+        lastRecapError = error;
         status.className = "api-status error";
         status.textContent = error.message || "The FPL recap could not be loaded.";
         if (!options.silentError) showRecapLoadMessage("error", error.code === "GAMEWEEK_NOT_FINAL" ? "Gameweek is not complete yet" : "Recap load failed", status.textContent);
@@ -1555,6 +1560,7 @@
       target[last] = value;
     }
     function scheduleSave() {
+      state.unsavedEdits = true;
       clearTimeout(saveTimer);
       document.getElementById("saveStatus").textContent = "Unsaved changes";
       saveTimer = setTimeout(saveWorking, 500);
@@ -1568,6 +1574,9 @@
       }
     }
     function update() { renderPoster(); scheduleSave(); }
+    function confirmDiscardEdits() {
+      return !state.unsavedEdits || confirm("You have unsaved changes to this summary. Replace them? Choose Cancel to keep them.");
+    }
 
     function persistDraftsLocally() {
       try {
@@ -1607,6 +1616,7 @@
     }
 
     async function createDraft(name) {
+      state.unsavedEdits = false;
       saveWorking();
       const gameweek = Number(state.gameweek || 1);
       const number = drafts.filter(draft => Number(draft.gameweek) === gameweek).length + 1;
@@ -1635,6 +1645,7 @@
       if (!draft) return openSaveAsModal();
       const previous = clone(draft);
       draft.gameweek = Number(state.gameweek || 1);
+      state.unsavedEdits = false;
       draft.state = clone(state);
       draft.savedAt = new Date().toISOString();
       const button = document.getElementById("saveExistingButton");
@@ -1662,7 +1673,7 @@
         const versions = drafts.filter(draft => Number(draft.gameweek) === gameweek).sort((a,b) => b.number-a.number);
         return `<div class="draft-group"><div class="draft-group-title">Gameweek ${gameweek}</div>${versions.map(draft => {
           const time = new Date(draft.savedAt).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-          return `<button class="draft-item ${draft.id===activeDraftId?"active":""}" data-draft-id="${draft.id}"><span class="draft-icon">GW</span><span><div class="draft-name">${esc(draft.name || `Draft ${draft.number}`)}</div><div class="draft-time">${time}</div></span></button>`;
+          return `<button class="draft-item ${draft.id===activeDraftId?"active":""}" data-draft-id="${esc(draft.id)}"><span class="draft-icon">GW</span><span><div class="draft-name">${esc(draft.name || `Draft ${draft.number}`)}</div><div class="draft-time">${time}</div></span></button>`;
         }).join("")}</div>`;
       }).join("");
       library.querySelectorAll("[data-draft-id]").forEach(button => button.addEventListener("click", () => { loadDraft(button.dataset.draftId); setDraftDrawer(false); }));
@@ -1670,9 +1681,9 @@
 
     function loadDraft(id) {
       const version = drafts.find(draft => draft.id === id);
-      if (!version) return;
+      if (!version || !confirmDiscardEdits()) return;
       activeDraftId = id;
-      state = Object.assign(clone(DEFAULT_STATE), clone(version.state));
+      state = Object.assign(clone(DEFAULT_STATE), clone(version.state), { unsavedEdits: false });
       state.logoScale = Math.max(.9, Math.min(1.5, Number(state.logoScale || 1)));
       normalizeCollections(state);
       saveWorking(); persistDrafts(); renderEditor(); renderPoster(); renderDraftLibrary(); syncSaveButtons();
@@ -1680,9 +1691,10 @@
       toast(`${version.name || `Draft ${version.number}`} loaded`);
     }
 
-    function newRecap() {
+    function newRecap(options = {}) {
+      if (options.confirmed !== true && !confirmDiscardEdits()) return;
       activeDraftId = "";
-      state = clone(DEFAULT_STATE);
+      state = { ...clone(DEFAULT_STATE), leagueId: state.leagueId };
       saveWorking(); persistDrafts(); renderEditor(); renderPoster(); renderDraftLibrary(); syncSaveButtons();
       document.getElementById("saveStatus").textContent = "New unsaved recap";
     }
@@ -1721,6 +1733,9 @@
       toast("Recap draft backup downloaded");
     }
 
+    // Imported files are untrusted: neutralise characters that could become HTML.
+    function sanitizeImported(value){if(typeof value==="string")return value.replace(/</g,"‹").replace(/>/g,"›").replace(/"/g,"”");if(Array.isArray(value))return value.map(sanitizeImported);if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,sanitizeImported(item)]));return value}
+
     async function restoreDraftJson(file) {
       try {
         const payload = JSON.parse(await file.text());
@@ -1731,18 +1746,20 @@
         const merged = new Map(drafts.map(draft => [draft.id,draft]));
         let firstRestoredId = "";
         valid.forEach((item,index) => {
-          const restored = clone(item);
+          const restored = sanitizeImported(item);
           restored.id = restored.id || `restored-${Date.now()}-${index}`;
           restored.savedAt = restored.savedAt || new Date().toISOString();
           restored.gameweek = Number(restored.gameweek || restored.state.gameweek || 1);
+          const existing = merged.get(restored.id);
+          if (existing && (Date.parse(existing.savedAt) || 0) > (Date.parse(restored.savedAt) || 0)) return;
           if (!firstRestoredId) firstRestoredId = restored.id;
           merged.set(restored.id,restored);
         });
         drafts = [...merged.values()];
-        activeDraftId = firstRestoredId || [...merged.keys()].at(-1) || "";
         persistDrafts(); renderDraftLibrary(); syncSaveButtons();
-        if (activeDraftId) loadDraft(activeDraftId);
-        toast(`${valid.length} recap draft${valid.length===1?"":"s"} restored`);
+        if (!firstRestoredId) { toast("Your saved drafts are already newer than this file"); return; }
+        loadDraft(firstRestoredId);
+        toast("Recap drafts restored");
       } catch (error) {
         console.error("Draft restore failed",error);
         showRecapLoadMessage("error","JSON restore failed",error.message || "The selected file could not be restored.");
@@ -1911,6 +1928,10 @@
     }
 
     async function downloadPoster() {
+      if (state.showSpicy && !state.spicyGenerated) {
+        showRecapLoadMessage("error", "Spicy Stats are not ready", "Open Spicy Stats in the editor and pick your stories, or switch that panel off. Then download again.");
+        return;
+      }
       if (location.protocol === "file:") {
         openSafeExportMode();
         return;
@@ -2055,9 +2076,27 @@
       requestAnimationFrame(fitPoster);
     }
 
+    function showLoadFailure(leagueId) {
+      const title = lastRecapError?.code === "GAMEWEEK_NOT_FINAL" ? "Gameweek is not complete yet" : "Summary could not be loaded";
+      showRecapLoadMessage("error", title, lastRecapError?.message || "The gameweek data is not available yet.");
+      // With this league's data already on screen, closing the message is fine.
+      if (Number(state.leagueId) === leagueId) return;
+      const root = document.getElementById("modalRoot");
+      const button = root.querySelector("[data-close-modal]");
+      const goHome = () => { location.href = "gameweek-data-v2.html?tools=1"; };
+      button.textContent = "Back to homepage";
+      button.addEventListener("click", goHome);
+      root.querySelector("[data-load-result-overlay]").addEventListener("click", event => { if (event.target.dataset.loadResultOverlay !== undefined) goHome(); });
+    }
+
     async function loadRequestedLeague(leagueId) {
       closeLeagueGate();
       showEditor();
+      if (state.unsavedEdits && Number(state.leagueId) === leagueId) {
+        document.getElementById("saveStatus").textContent = "Your unsaved changes are back · use Refresh final recap for new data";
+        toast("Resumed your unsaved changes");
+        return;
+      }
       setWorkspaceLoading(0,"Finding the latest completed gameweek…");
       const loaded = await loadFplRecap(leagueId,{silentSuccess:true,silentError:true,onStage:setWorkspaceLoading});
       if (loaded) {
@@ -2068,7 +2107,8 @@
         return;
       }
       hideWorkspaceLoading();
-      showRecapLoadMessage("error","Summary could not be loaded",document.getElementById("recapImportStatus").textContent || "The gameweek data is not available yet.");
+      // No error means the user cancelled to keep their work.
+      if (lastRecapError) showLoadFailure(leagueId);
     }
 
     function setDraftDrawer(open) {
@@ -2124,10 +2164,10 @@
     document.getElementById("openGameweekData").addEventListener("click", () => { location.href = "gameweek-data-v2.html"; });
     document.getElementById("openDifferentials").addEventListener("click", () => { location.href = "top-3-differentials.html"; });
     document.getElementById("homeButton").addEventListener("click", () => { location.href = "gameweek-data-v2.html"; });
-    document.getElementById("newRecapButton").addEventListener("click", newRecap);
+    document.getElementById("newRecapButton").addEventListener("click", () => newRecap());
     document.getElementById("resetButton").addEventListener("click", () => {
       if (!confirm("Reset all fields to the Gameweek 1 demo?")) return;
-      newRecap(); toast("Demo restored");
+      newRecap({ confirmed: true }); toast("Demo restored");
     });
     window.addEventListener("resize", fitPoster);
     if (!drafts.some(draft => draft.id === activeDraftId)) activeDraftId = "";

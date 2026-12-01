@@ -4,7 +4,7 @@ A portable, browser-based studio for creating weekly Fantasy Premier League grap
 
 ## Available studios
 
-- **Gameweek Data** — post-deadline League XI, captaincy, transfers, conditional chip usage and effective ownership. Supports guarded current-gameweek loading, a dedicated selectable Data Stories panel and Excel as a fallback. Non-zero chip usage appears as a compact line beneath Popular Transfers and stays hidden when every chip is unused.
+- **Gameweek Data** — post-deadline League XI, captaincy, transfers, conditional chip usage and effective ownership. Supports guarded current-gameweek loading, and a dedicated selectable Data Stories panel. All data comes from the public FPL website. Non-zero chip usage appears as a compact line beneath Popular Transfers and stays hidden when every chip is unused.
 - **Gameweek Recap** — final-gameweek podium, League XI, captain returns, scorecards and standout stories. Supports synchronized FPL league results while keeping Spicy Stats editorial.
 - **Top 3 Differentials** — three ranked low-owned recommendations, editorial reasoning and last-gameweek statistics.
 
@@ -12,7 +12,7 @@ A portable, browser-based studio for creating weekly Fantasy Premier League grap
 
 V2 is the current public product. The root `index.html` redirects to the V2 homepage at `app/gameweek-data-v2.html`, which handles sign-in, league loading and the choice between Gameweek Data and Gameweek Summary. The former V1 editors remain available only through their direct admin URLs at `app/gameweek-data.html` and `app/gameweek-recap.html`; they are not linked from the public interface and are marked `noindex`. Because this is a static site, those admin routes are hidden rather than password-protected.
 
-The V2 entry flow can load any supported public classic-league ID with up to 1,000 managers through the live read-only proxy, then opens either Gameweek Data or the completed-gameweek Summary editor. Summary V2 accepts FPL's official final flags or independently confirms that every fixture is finished and ranked results are available; this avoids false negatives when FPL updates its event flags late. On desktop, the official Excel workbook remains an explained Gameweek Data fallback; Excel controls are hidden on mobile. Local and Cloudflare deployment instructions for the live loader are in `docs/LIVE_LEAGUE_API.md`.
+The V2 entry flow can load any supported public classic-league ID with up to 1,000 managers through the live read-only proxy, then opens either Gameweek Data or the completed-gameweek Summary editor. Summary V2 accepts FPL's official final flags or independently confirms that every fixture is finished and ranked results are available; this avoids false negatives when FPL updates its event flags late. Local and Cloudflare deployment instructions for the live loader are in `docs/LIVE_LEAGUE_API.md`.
 
 V2 mobile export renders the same 3240 × 4050 PNG as desktop, then offers the phone's native share sheet when file sharing is supported or a standard PNG download when it is not.
 
@@ -30,17 +30,17 @@ Open the single official link: [FPL League Graphics Studio Homepage](https://yak
 
 Run `scripts/start-local.bat`. It starts a small local server at `http://127.0.0.1:4173/` and opens the home page.
 
-Python must be installed and available as `py` or `python`. Opening the HTML files directly with `file://` is not recommended because browser security restrictions can break Excel loading and PNG export.
+Python must be installed and available as `py` or `python`. Opening the HTML files directly with `file://` is not recommended because browser security restrictions can break data loading and PNG export.
 
 ## Important data note
 
-Drafts and uploaded images are stored in the current browser through Local Storage or IndexedDB. They do not automatically move to another browser, device, domain or computer. PNG exports and imported workbooks should be kept separately.
+Drafts and uploaded images are stored in the current browser through Local Storage or IndexedDB. They do not automatically move to another browser, device, domain or computer. PNG exports should be kept separately.
 
 ## Project documentation
 
 - [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) — architecture, folder map and product behavior.
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — user workflow in Hebrew.
-- [`docs/DATA_IMPORT.md`](docs/DATA_IMPORT.md) — Excel workbook schema.
+- [`docs/DATA_IMPORT.md`](docs/DATA_IMPORT.md) — Excel workbook schema for the legacy V1 editor only.
 - [`docs/FPL_DATA_SYNC.md`](docs/FPL_DATA_SYNC.md) — public FPL connection and aggregation rules.
 - [`docs/FPL_RECAP_SYNC.md`](docs/FPL_RECAP_SYNC.md) — final-result recap synchronization and calculation rules.
 - [`docs/FPL_PLAYER_IMAGES.md`](docs/FPL_PLAYER_IMAGES.md) — player-image library, manifest and automatic matching rules.
@@ -51,5 +51,5 @@ Drafts and uploaded images are stored in the current browser through Local Stora
 
 - Keep interface copy in English unless a feature explicitly supports Hebrew input.
 - Use relative file paths so the complete folder can be moved or hosted unchanged.
-- Do not commit generated PNG files or uploaded working workbooks.
+- Do not commit generated PNG files or working workbooks.
 - Do not push changes without the repository owner's explicit approval.

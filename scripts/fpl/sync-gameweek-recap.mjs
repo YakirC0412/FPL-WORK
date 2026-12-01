@@ -35,9 +35,20 @@ function sleep(ms) {
 
 async function fetchJson(endpoint, attempt = 1) {
   const url = endpoint.startsWith("http") ? endpoint : `${API_BASE}${endpoint}`;
-  const response = await fetch(url, {
-    headers: { Accept: "application/json", "User-Agent": "FPL-Champions-League-Studio/1.0" }
-  });
+  const retry = async () => {
+    await sleep(500 * 2 ** (attempt - 1));
+    return fetchJson(endpoint, attempt + 1);
+  };
+  let response;
+  try {
+    response = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": "FPL-Champions-League-Studio/1.0" },
+      signal: AbortSignal.timeout(20000)
+    });
+  } catch (error) {
+    if (attempt < 4) return retry();
+    throw new Error(`FPL request failed (${error.message}) for ${url}`);
+  }
   if (response.ok) return response.json();
   if (attempt < 4 && (response.status === 429 || response.status >= 500)) {
     await sleep(500 * 2 ** (attempt - 1));
@@ -448,13 +459,24 @@ const readyStatus = {
   dataChecked: true,
   message: `Gameweek ${event.id} final recap is ready.`
 };
+// A run for an older gameweek only adds its gw-NN.json file.
+let publishedGameweek = 0;
+try {
+  const published = JSON.parse(await fs.readFile(latestFile, "utf8"));
+  if (Number(published.source?.leagueId) === Number(config.leagueId)) publishedGameweek = Number(published.recapData?.gameweek) || 0;
+} catch {}
+const isNewest = event.id >= publishedGameweek;
 await Promise.all([
   fs.writeFile(gameweekFile, serialized),
-  fs.writeFile(latestFile, serialized),
-  fs.writeFile(browserFallbackFile, browserFallback),
-  fs.writeFile(statusFile, `${JSON.stringify(readyStatus, null, 2)}\n`),
-  fs.writeFile(statusFallbackFile, `window.FPL_RECAP_STATUS = ${JSON.stringify(readyStatus, null, 2)};\n`)
+  ...(isNewest ? [
+    fs.writeFile(latestFile, serialized),
+    fs.writeFile(browserFallbackFile, browserFallback),
+    fs.writeFile(statusFile, `${JSON.stringify(readyStatus, null, 2)}\n`),
+    fs.writeFile(statusFallbackFile, `window.FPL_RECAP_STATUS = ${JSON.stringify(readyStatus, null, 2)};\n`)
+  ] : [])
 ]);
 
-console.log(`Saved ${path.relative(PROJECT_ROOT, gameweekFile)}, ${path.relative(PROJECT_ROOT, latestFile)} and ${path.relative(PROJECT_ROOT, browserFallbackFile)}.`);
+console.log(isNewest
+  ? `Saved ${path.relative(PROJECT_ROOT, gameweekFile)} and updated the latest and status files.`
+  : `Saved ${path.relative(PROJECT_ROOT, gameweekFile)} only; GW${publishedGameweek} stays the published recap.`);
 console.log(`League recap: ${entries.length} managers, ${xi.formation}. No entry IDs or raw squads were stored.`);

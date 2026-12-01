@@ -50,5 +50,9 @@ The top-10 calculations use only aggregate player counts from the ten highest-ra
 - Picks remain private until the gameweek deadline.
 - The FPL endpoints are public but undocumented and may change between seasons.
 - Player rows include the stable FPL player code. Gameweek Data resolves photos automatically through `data/players/manifest.js`, with legacy or manually uploaded images retained only as fallbacks.
-- The Excel import remains available as a fallback and correction path.
+- V2 has no Excel import. Values remain editable in the editor for corrections.
 - Live V2 loading supports public classic leagues with up to 1,000 managers. Larger global leagues are rejected before manager picks and transfers are requested.
+
+## Older gameweeks
+
+Syncing a gameweek older than the published one writes only its `gw-NN.json`; `latest.*` and `status.*` are not changed. The same applies to the recap synchronizer.
