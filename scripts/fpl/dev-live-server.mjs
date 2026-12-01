@@ -9,7 +9,7 @@ const PORT = Number(process.env.PORT || 4174);
 // Only this computer can reach the server. Set HOST=0.0.0.0 to test from a phone on the same network.
 const HOST = process.env.HOST || "127.0.0.1";
 // Only website folders are served (see scripts/lib/site-layout.mjs); .git, imports/, exports/ and the rest stay private.
-const SERVED = [...MOUNTS, { dir: "dev", url: "dev" }];
+const SERVED = MOUNTS;
 const FPL_API = "https://fantasy.premierleague.com/api";
 const ALLOWED_PATHS = [
   /^\/bootstrap-static\/$/,

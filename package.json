@@ -8,6 +8,9 @@
   "scripts": {
     "start": "node scripts/fpl/dev-live-server.mjs",
     "build": "node scripts/build/build-site.mjs",
+    "test": "node --test test/rules.test.mjs",
+    "qa": "node qa/runner.mjs",
+    "admin": "node qa/server.mjs",
     "sync:data": "node scripts/fpl/sync-gameweek-data.mjs",
     "sync:recap": "node scripts/fpl/sync-gameweek-recap.mjs",
     "sync:images": "node scripts/fpl/sync-player-images.mjs"

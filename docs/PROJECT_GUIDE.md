@@ -17,6 +17,9 @@ The three historical `*_Mockup_v1.html` files in the repository root are compati
 | Path | Purpose |
 | --- | --- |
 | `web/` | Active pages: `index.html` and `app/` (Gameweek Data V2, Summary V2, Top 3). |
+| `core/` | All FPL calculations; published as `assets/fpl-live-*.js` and used by the sync scripts. |
+| `test/` | Calculation rule tests (`npm test`). |
+| `qa/` | Local admin QA panel and its rules; never published. See `QA_PANEL.md`. |
 | `public/assets/` | Brand, player images, shared browser scripts, synchronized FPL player cache. |
 | `public/data/` | Aggregated gameweek and recap snapshots and the player manifest. |
 | `public/config/` | FPL league, Firebase and proxy settings. |
@@ -27,7 +30,6 @@ The three historical `*_Mockup_v1.html` files in the repository root are compati
 | `worker/` | Cloudflare read-only FPL proxy. |
 | `scripts/` | `fpl/` syncs and local server, `build/` site build, `lib/` URL layout. |
 | `.github/workflows/` | Scheduled syncs and the website deploy. |
-| `dev/` | Design experiments; not published. |
 | `imports/`, `exports/` | Local user files. Ignored by Git. |
 | `docs/` | Documentation. |
 
@@ -108,7 +110,7 @@ Moving the folder or changing the website address does not migrate drafts. A fut
 
 ## Change checklist
 
-1. Run `npm run build`, then open the root home page through HTTP.
+1. Run `npm test` and `npm run build`, then open the root home page through HTTP.
 2. Open all three studios from the home page.
 3. Confirm every Home button returns to `index.html`.
 4. Check the browser console for missing files or JavaScript errors.

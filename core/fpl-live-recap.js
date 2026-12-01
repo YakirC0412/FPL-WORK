@@ -27,35 +27,11 @@
     return Number(((value / Math.max(1, total)) * 100).toFixed(1));
   }
 
-  function summarizeTransferActivity(transfers, livePoints) {
-    const incoming = new Map();
-    const outgoing = new Map();
-    for (const transfer of transfers || []) {
-      increment(incoming, transfer.element_in);
-      increment(outgoing, transfer.element_out);
-    }
-
-    const playerIds = new Set([...incoming.keys(), ...outgoing.keys()]);
-    const netIncoming = [];
-    const netOutgoing = [];
-    const recycledPlayers = [];
-    for (const playerId of playerIds) {
-      const timesIn = incoming.get(playerId) || 0;
-      const timesOut = outgoing.get(playerId) || 0;
-      const net = timesIn - timesOut;
-      if (timesIn > 0 && timesOut > 0) recycledPlayers.push(playerId);
-      for (let index = 0; index < Math.max(0, net); index += 1) netIncoming.push(playerId);
-      for (let index = 0; index < Math.max(0, -net); index += 1) netOutgoing.push(playerId);
-    }
-
-    const incomingPoints = netIncoming.reduce((sum, playerId) => sum + (livePoints.get(playerId) || 0), 0);
-    const outgoingPoints = netOutgoing.reduce((sum, playerId) => sum + (livePoints.get(playerId) || 0), 0);
-    return {
-      incomingPoints,
-      outgoingPoints,
-      transferGain: incomingPoints - outgoingPoints,
-      recycledPlayerCount: recycledPlayers.length
-    };
+  function summarizeTransferActivity(counted, livePoints) {
+    const total = playerIds => playerIds.reduce((sum, playerId) => sum + (livePoints.get(Number(playerId)) || 0), 0);
+    const incomingPoints = total(counted.incoming);
+    const outgoingPoints = total(counted.outgoing);
+    return { incomingPoints, outgoingPoints, transferGain: incomingPoints - outgoingPoints, recycledPlayerCount: counted.recycled };
   }
 
   function chooseLeagueXi(metadata, ownership, livePoints, participants) {
@@ -106,7 +82,7 @@
   }
 
   async function loadLeagueRecap(leagueId, options = {}) {
-    const { request, readLeague, mapLimited, FplLiveDataError } = core();
+    const { request, readLeague, mapLimited, fetchPicks, countedTransfers, FplLiveDataError } = core();
     const onStage = typeof options.onStage === "function" ? options.onStage : () => {};
     onStage(0, "Finding league and final gameweek…");
     const bootstrap = await request("/bootstrap-static/");
@@ -115,23 +91,14 @@
       ? bootstrap.events.find(item => Number(item.id) === requestedGameweek)
       : currentEvent(bootstrap);
     if (!event) throw new FplLiveDataError("FPL did not return a current gameweek.", "NO_GAMEWEEK");
-    const officiallyFinal = Boolean(event.finished && event.data_checked);
-    let fixturesComplete = false;
-    if (!officiallyFinal) {
-      onStage(0, `Verifying all GW${event.id} fixtures are complete…`);
-      const fixtures = await request(`/fixtures/?event=${event.id}`);
-      fixturesComplete = Array.isArray(fixtures)
-        && fixtures.length > 0
-        && fixtures.every(fixture => fixture.finished === true && fixture.finished_provisional !== false);
-    }
-    const rankedResultsAvailable = Number(event.ranked_count) > 0
-      && Number(event.highest_scoring_entry) > 0
-      && Number(event.top_element) > 0;
-    if (!officiallyFinal && (!fixturesComplete || !rankedResultsAvailable)) {
-      throw new FplLiveDataError(
-        `Gameweek ${event.id} is not complete yet, recap data is not available.`,
-        "GAMEWEEK_NOT_FINAL"
-      );
+    // Wait for FPL's official confirmation before calling a gameweek final.
+    const isFinal = item => Boolean(item.finished && item.data_checked);
+    if (!isFinal(event)) {
+      const error = new FplLiveDataError(`Gameweek ${event.id} is not finished yet.`, "GAMEWEEK_NOT_FINAL");
+      error.gameweek = Number(event.id);
+      const earlier = bootstrap.events.filter(item => isFinal(item) && Number(item.id) < Number(event.id)).map(item => Number(item.id));
+      error.previousGameweek = earlier.length ? Math.max(...earlier) : null;
+      throw error;
     }
 
     const metadata = new Map(bootstrap.elements.map(player => [Number(player.id), player]));
@@ -142,20 +109,30 @@
       completed += 1;
       onStage(1, `Loading manager recaps… ${Math.round((completed / Math.max(1, entries.length)) * 100)}%`);
     };
-    const [records, livePayload] = await Promise.all([
+    const [allRecords, livePayload] = await Promise.all([
       mapLimited(entries, async entry => {
         const [payload, transfers] = await Promise.all([
-          request(`/entry/${entry.entry}/event/${event.id}/picks/`),
+          fetchPicks(entry.entry, event.id),
           request(`/entry/${entry.entry}/transfers/`)
         ]);
-        return {
-          standing: entry,
-          payload,
-          transfers: (transfers || []).filter(transfer => Number(transfer.event) === Number(event.id))
-        };
+        if (!payload) { report(); return null; }
+        return { standing: entry, payload, counted: countedTransfers(transfers, event.id, payload.active_chip) };
       }, report),
       request(`/event/${event.id}/live/`)
     ]);
+    const records = allRecords.filter(Boolean);
+    if (!records.length) throw new FplLiveDataError(`No manager has a team for Gameweek ${event.id}.`, "EMPTY_LEAGUE");
+    const participants = records.length;
+
+    // A league that started after Gameweek 1 counts points from its start only.
+    const startEvent = Number(league?.start_event) || 1;
+    const baseline = new Map();
+    if (!event.is_current && startEvent > 1) {
+      await mapLimited(records, async record => {
+        const before = await fetchPicks(record.standing.entry, startEvent - 1);
+        baseline.set(record.standing.entry, Number(before?.entry_history?.total_points) || 0);
+      });
+    }
 
     onStage(2, "Calculating podium and recap stories…");
     const ownership = new Map();
@@ -172,20 +149,22 @@
     }
 
     const livePoints = new Map((livePayload.elements || []).map(player => [Number(player.id), Number(player.stats?.total_points) || 0]));
-    const xi = chooseLeagueXi(metadata, ownership, livePoints, entries.length);
+    const xi = chooseLeagueXi(metadata, ownership, livePoints, participants);
     const scoreRows = records.map(record => {
-      const transferActivity = summarizeTransferActivity(record.transfers, livePoints);
+      const transferActivity = summarizeTransferActivity(record.counted, livePoints);
       const hitCost = Number(record.payload.entry_history?.event_transfers_cost) || 0;
       return {
         manager: record.standing.player_name || "Manager",
         team: record.standing.entry_name || "Team",
         points: Number(record.payload.entry_history?.points ?? record.standing.event_total) || 0,
-        total: Number(record.standing.total) || 0,
+        total: event.is_current
+          ? Number(record.standing.total) || 0
+          : (Number(record.payload.entry_history?.total_points) || 0) - (baseline.get(record.standing.entry) || 0),
         overallRank: Number(record.standing.rank) || Number.MAX_SAFE_INTEGER,
         previousRank: Number(record.standing.last_rank) || Number(record.standing.rank) || Number.MAX_SAFE_INTEGER,
         benchPoints: Number(record.payload.entry_history?.points_on_bench) || 0,
         activeChip: String(record.payload.active_chip || ""),
-        transferCount: (record.transfers || []).length,
+        transferCount: record.counted.made.length,
         incomingTransferPoints: transferActivity.incomingPoints,
         outgoingTransferPoints: transferActivity.outgoingPoints,
         recycledPlayerCount: transferActivity.recycledPlayerCount,
@@ -194,6 +173,15 @@
         netTransferImpact: transferActivity.transferGain - hitCost
       };
     });
+    // Current standings only describe the current gameweek, so rebuild them for an older one.
+    if (!event.is_current) {
+      const assignRanks = (score, field) => [...scoreRows]
+        .sort((a, b) => score(b) - score(a) || a.manager.localeCompare(b.manager))
+        .forEach((row, index) => { row[field] = index + 1; });
+      assignRanks(row => row.total, "overallRank");
+      if (event.id === startEvent) scoreRows.forEach(row => { row.previousRank = row.overallRank; });
+      else assignRanks(row => row.total - (row.points - row.hitCost), "previousRank");
+    }
     const rankedScores = [...scoreRows].sort((a, b) => b.points - a.points || b.total - a.total || a.manager.localeCompare(b.manager));
     const lowestScores = [...scoreRows].sort((a, b) => a.points - b.points || a.total - b.total || a.manager.localeCompare(b.manager));
     const overallStandings = [...scoreRows].sort((a, b) => a.overallRank - b.overallRank || b.total - a.total || a.manager.localeCompare(b.manager));
@@ -202,32 +190,29 @@
       manager: entry.manager,
       team: entry.team,
       points: entry.total,
-      gameweekPoints: entry.points
+      gameweekPoints: entry.points,
+      hit: entry.hitCost
     }));
     const captainPool = [...captainCounts.entries()]
       .map(([id, count]) => ({ id, count, meta: metadata.get(id), points: livePoints.get(id) || 0 }))
       .filter(item => item.meta)
       .sort((a, b) => b.count - a.count || b.points - a.points || a.meta.web_name.localeCompare(b.meta.web_name));
-    const selectedCaptains = captainPool.length <= 5
-      ? captainPool.slice(0, 5)
-      : [
-          ...captainPool.slice(0, 4),
-          [...captainPool.slice(4)].sort((a, b) => b.points - a.points || b.count - a.count || a.meta.web_name.localeCompare(b.meta.web_name))[0]
-        ];
+    // The five most selected captains, each with real points; no combined "Other" row here.
+    const selectedCaptains = captainPool.slice(0, 5);
     const captainData = selectedCaptains
       .map(item => ({
         id: item.id,
         code: item.meta.code,
         name: item.meta.web_name,
         points: item.points * 2,
-        captainPct: percentage(item.count, entries.length)
+        captainPct: percentage(item.count, participants)
       }));
     const topPlayers = [...metadata.values()]
       .map(player => ({ id: player.id, code: player.code, name: player.web_name, points: livePoints.get(player.id) || 0, owners: ownership.get(player.id) || 0 }))
       .filter(player => player.points > 0)
       .sort((a, b) => b.points - a.points || b.owners - a.owners || a.name.localeCompare(b.name))
       .slice(0, 3)
-      .map(player => ({ id: player.id, code: player.code, name: player.name, points: player.points, own: percentage(player.owners, entries.length) }));
+      .map(player => ({ id: player.id, code: player.code, name: player.name, points: player.points, own: percentage(player.owners, participants) }));
 
     const differentialPool = [...metadata.values()]
       .map(player => ({
@@ -235,15 +220,16 @@
         name: player.web_name,
         points: livePoints.get(player.id) || 0,
         owners: ownership.get(player.id) || 0,
-        own: percentage(ownership.get(player.id) || 0, entries.length)
+        own: percentage(ownership.get(player.id) || 0, participants)
       }))
       .filter(player => player.points > 0 && player.owners > 0 && player.own <= 15 && !topPlayers.some(item => item.name === player.name) && !xi.players.some(item => item.name === player.name) && !captainData.some(item => item.name === player.name))
       .sort((a, b) => b.points - a.points || a.owners - b.owners || a.name.localeCompare(b.name));
     const transferPairs = new Map();
     for (const record of records) {
-      for (const transfer of record.transfers || []) {
+      for (const transfer of record.counted.made) {
         const inId = Number(transfer.element_in);
         const outId = Number(transfer.element_out);
+        if (!record.counted.incoming.includes(inId) || !record.counted.outgoing.includes(outId)) continue;
         if (!metadata.has(inId) || !metadata.has(outId)) continue;
         const key = `${inId}:${outId}`;
         const pair = transferPairs.get(key) || { inId, outId, count: 0 };
@@ -267,7 +253,7 @@
     const comeback = [...scoreRows].map(entry => ({ ...entry, rankRise: entry.previousRank - entry.overallRank })).filter(entry => entry.rankRise > 0).sort((a, b) => b.rankRise - a.rankRise || b.points - a.points || a.manager.localeCompare(b.manager))[0];
     const rankCrasher = [...scoreRows].map(entry => ({ ...entry, rankFall: entry.overallRank - entry.previousRank })).filter(entry => entry.rankFall > 0).sort((a, b) => b.rankFall - a.rankFall || a.points - b.points || a.manager.localeCompare(b.manager))[0];
     const chipUsers = scoreRows.filter(entry => entry.activeChip);
-    const chipUsagePct = percentage(chipUsers.length, entries.length);
+    const chipUsagePct = percentage(chipUsers.length, participants);
     const chipMaster = chipUsagePct > 10 ? [...chipUsers].sort((a, b) => b.points - a.points || a.manager.localeCompare(b.manager))[0] : null;
     const forgotWildcardPool = [...scoreRows]
       .filter(entry => entry.activeChip !== "wildcard" && (entry.hitCost > 12 || entry.recycledPlayerCount > 2))
@@ -286,7 +272,7 @@
     const aiInsights = [];
     if (comeback) aiInsights.push({ type: "comeback", title: "COMEBACK KID", manager: comeback.manager, points: comeback.rankRise, metricLabel: "PLACES UP", detail: `${comeback.team} · climbed from #${comeback.previousRank} to #${comeback.overallRank}`, color: "#48d891" });
     if (rankCrasher) aiInsights.push({ type: "rank-crasher", title: "RANK CRASHER", manager: rankCrasher.manager, points: rankCrasher.rankFall, metricLabel: "PLACES DOWN", detail: `${rankCrasher.team} · fell from #${rankCrasher.previousRank} to #${rankCrasher.overallRank}`, color: "#ff7185" });
-    if (chipMaster) aiInsights.push({ type: "chip-master", title: "CHIP MASTER", manager: chipMaster.manager, points: chipMaster.points, metricLabel: "PTS", detail: `${chipNames[chipMaster.activeChip] || chipMaster.activeChip} · best chip-user score · ${chipUsagePct}% of managers used a chip`, color: "#ff9f45" });
+    if (chipMaster) aiInsights.push({ type: "chip-master", title: "CHIP MASTER", manager: chipMaster.manager, points: chipMaster.points, metricLabel: "PTS", detail: `${chipNames[chipMaster.activeChip] || chipMaster.activeChip}${chipMaster.hitCost ? ` · -${chipMaster.hitCost} hit` : ""} · best chip-user score · ${chipUsagePct}% of managers used a chip`, color: "#ff9f45" });
     if (forgotWildcard) aiInsights.push({ type: "forgot-wildcard", title: "FORGOT TO ACTIVATE", manager: forgotWildcard.manager, points: forgotWildcard.hitCost, metricLabel: "POINT HIT", detail: `${forgotWildcard.team} · ${forgotWildcard.transferCount} transfers · ${forgotWildcard.recycledPlayerCount} players bought and sold again · no Wildcard active`, color: "#9b7cff" });
     if (painfulHit) aiInsights.push({ type: "painful-hit", title: "PAINFUL HIT", manager: painfulHit.manager, points: painfulHit.hitCost, metricLabel: "POINT HIT", detail: `${painfulHit.team} · incoming players scored ${Math.abs(painfulHit.transferGain)} fewer pts than outgoing players`, color: "#ff6177" });
     if (goodHit) aiInsights.push({ type: "good-hit", title: "HIT HERO", manager: goodHit.manager, points: goodHit.hitCost, metricLabel: "POINT HIT", detail: `${goodHit.team} · incoming players outscored outgoing players by ${goodHit.transferGain} pts`, color: "#48d891" });
@@ -304,10 +290,8 @@
         syncedAt: new Date().toISOString(),
         live: true,
         gameweekStatus: {
-          finished: Boolean(event.finished || fixturesComplete),
-          dataChecked: Boolean(event.data_checked),
-          fixturesComplete,
-          officiallyFinal,
+          finished: true,
+          dataChecked: true,
           deadline: event.deadline_time
         },
         privacy: "Aggregated in the browser. Only manager and team names shown in the recap are retained in the editable draft."
@@ -315,10 +299,10 @@
       recapData: {
         league: league?.name || `League ${leagueId}`,
         gameweek: event.id,
-        participants: entries.length,
+        participants,
         average,
-        topPoints: { manager: rankedScores[0].manager, team: rankedScores[0].team, points: rankedScores[0].points },
-        lowestPoints: { manager: lowestScores[0].manager, team: lowestScores[0].team, points: lowestScores[0].points },
+        topPoints: { manager: rankedScores[0].manager, team: rankedScores[0].team, points: rankedScores[0].points, hit: rankedScores[0].hitCost },
+        lowestPoints: { manager: lowestScores[0].manager, team: lowestScores[0].team, points: lowestScores[0].points, hit: lowestScores[0].hitCost },
         top4,
         formation: xi.formation,
         xi: xi.players,

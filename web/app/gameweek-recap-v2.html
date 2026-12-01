@@ -464,6 +464,8 @@
     .rank-score-total { color: inherit; font-family: "Archivo Black"; font-size: inherit; }
     .rank-score-total small,.rank-score-gw { color: #9aa6b6; font-family: Inter,sans-serif; font-size: 8px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
     .rank-score-gw { color: var(--poster-accent); }
+    .hit-tag { color: #ff7185; font-family: Inter,sans-serif; font-weight: 850; white-space: nowrap; }
+    .stat-value .hit-tag { margin-left: 6px; font-size: .45em; }
     .wide-rank:nth-child(2) .rank-ball { color: #d4dae2; }
     .wide-rank:nth-child(3) .rank-ball { color: #d18450; }
     .wide-rank:nth-child(4) .rank-ball { color: #8792a2; }
@@ -1077,6 +1079,9 @@
         || "";
     }
 
+    // "(-4)" after a gameweek score when the manager took a points hit.
+    const hitTag = hit => Number(hit) > 0 ? `<span class="hit-tag">(-${Number(hit)})</span>` : "";
+
     function validateRecapSnapshot(payload) {
       const data = payload?.recapData || payload;
       if (!data || !Number(data.gameweek) || !data.league) throw new Error("The recap snapshot is missing its league or gameweek.");
@@ -1123,7 +1128,7 @@
       if (data.topPoints?.manager) insights.push({
         type:"overachiever", title:"ABOVE THE PACK", manager:data.topPoints.manager,
         points:gap, metricLabel:"ABOVE AVG",
-        detail:`${data.topPoints.team || "Top manager"} · ${data.topPoints.points} gameweek points`, color:"#ff9f45"
+        detail:`${data.topPoints.team || "Top manager"} · ${data.topPoints.points}${Number(data.topPoints.hit) > 0 ? ` (-${Number(data.topPoints.hit)})` : ""} gameweek points`, color:"#ff9f45"
       });
       return insights.slice(0,5);
     }
@@ -1232,6 +1237,15 @@
 
     let lastRecapError = null;
 
+    function showNotFinal(leagueId, error) {
+      const previous = Number(error.previousGameweek) || 0;
+      const root = document.getElementById("modalRoot");
+      root.innerHTML = `<div class="modal-overlay"><div class="modal-card load-result-card error" role="alertdialog" aria-modal="true" aria-labelledby="notFinalTitle"><div class="load-result-icon">!</div><h3 id="notFinalTitle">Gameweek ${Number(error.gameweek)} is not finished yet</h3><p>FPL has not confirmed the final results. The summary will be available once it does.</p>${previous ? `<button class="button primary" data-load-previous>Load Gameweek ${previous}</button>` : ""}<button class="button" data-open-drafts>Open saved drafts</button><button class="button" data-go-home>Back to homepage</button></div></div>`;
+      root.querySelector("[data-load-previous]")?.addEventListener("click", () => { closeModal(); loadRequestedLeague(leagueId, previous); });
+      root.querySelector("[data-open-drafts]").addEventListener("click", () => { closeModal(); setDraftDrawer(true); });
+      root.querySelector("[data-go-home]").addEventListener("click", () => { location.href = "gameweek-data-v2.html?tools=1"; });
+    }
+
     async function loadFplRecap(requestedLeagueId = state.leagueId, options = {}) {
       const button = document.getElementById("loadFplRecapButton");
       const status = document.getElementById("recapImportStatus");
@@ -1282,7 +1296,10 @@
         lastRecapError = error;
         status.className = "api-status error";
         status.textContent = error.message || "The FPL recap could not be loaded.";
-        if (!options.silentError) showRecapLoadMessage("error", error.code === "GAMEWEEK_NOT_FINAL" ? "Gameweek is not complete yet" : "Recap load failed", status.textContent);
+        if (!options.silentError) {
+          if (error.code === "GAMEWEEK_NOT_FINAL") showNotFinal(leagueId, error);
+          else showRecapLoadMessage("error", "Recap load failed", status.textContent);
+        }
         toast("FPL recap load failed");
         return false;
       } finally {
@@ -1426,7 +1443,7 @@
     }
 
     function rankScoreHTML(entry) {
-      return `<span class="rank-score-stack"><span class="rank-score-total">${esc(entry.points ?? 0)} <small>TOTAL</small></span><span class="rank-score-gw">${esc(entry.gameweekPoints ?? 0)} GW POINTS</span></span>`;
+      return `<span class="rank-score-stack"><span class="rank-score-total">${esc(entry.points ?? 0)} <small>TOTAL</small></span><span class="rank-score-gw">${esc(entry.gameweekPoints ?? 0)} ${hitTag(entry.hit)} GW POINTS</span></span>`;
     }
 
     function podiumEntry(entry, ordinal) {
@@ -1492,8 +1509,8 @@
           </section>
           <section class="data-panel">
             <div class="stat-card"><div class="stat-label display">AVERAGE SCORE</div><div class="stat-value">${esc(state.average)}<small>POINTS</small></div><div class="stat-detail"></div></div>
-            <div class="stat-card"><div class="stat-label display">TOP POINTS</div><div class="stat-value">${esc(state.topPoints.points)}<small>POINTS</small></div><div class="stat-detail"><span class="stat-person">${esc(state.topPoints.manager)}</span><span class="stat-team">${esc(state.topPoints.team)}</span></div></div>
-            <div class="stat-card"><div class="stat-label display">LOWEST POINTS</div><div class="stat-value">${esc(state.lowestPoints.points)}<small>POINTS</small></div><div class="stat-detail"><span class="stat-person">${esc(state.lowestPoints.manager)}</span><span class="stat-team">${esc(state.lowestPoints.team)}</span></div></div>
+            <div class="stat-card"><div class="stat-label display">TOP POINTS</div><div class="stat-value">${esc(state.topPoints.points)}${hitTag(state.topPoints.hit)}<small>POINTS</small></div><div class="stat-detail"><span class="stat-person">${esc(state.topPoints.manager)}</span><span class="stat-team">${esc(state.topPoints.team)}</span></div></div>
+            <div class="stat-card"><div class="stat-label display">LOWEST POINTS</div><div class="stat-value">${esc(state.lowestPoints.points)}${hitTag(state.lowestPoints.hit)}<small>POINTS</small></div><div class="stat-detail"><span class="stat-person">${esc(state.lowestPoints.manager)}</span><span class="stat-team">${esc(state.lowestPoints.team)}</span></div></div>
           </section>
           ${state.showChips ? `<section class="panel chips-panel">
             ${performancePanelHTML()}
@@ -1538,10 +1555,10 @@
         </div></details>
         <details data-section="gameweek" ${openSection==="gameweek"?"open":""}><summary>Gameweek data</summary><div class="fields">
           <div class="field-grid">${input("Average score","average",state.average,"number")}</div>
-          <div class="mini-card"><div class="mini-label">Top points</div><div class="field-grid three">${input("Manager","topPoints.manager",state.topPoints.manager)}${input("Team","topPoints.team",state.topPoints.team)}${input("Pts","topPoints.points",state.topPoints.points,"number")}</div></div>
-          <div class="mini-card"><div class="mini-label">Lowest points</div><div class="field-grid three">${input("Manager","lowestPoints.manager",state.lowestPoints.manager)}${input("Team","lowestPoints.team",state.lowestPoints.team)}${input("Pts","lowestPoints.points",state.lowestPoints.points,"number")}</div></div>
+          <div class="mini-card"><div class="mini-label">Top points</div><div class="field-grid three">${input("Manager","topPoints.manager",state.topPoints.manager)}${input("Team","topPoints.team",state.topPoints.team)}${input("Pts","topPoints.points",state.topPoints.points,"number")}${input("Hit","topPoints.hit",state.topPoints.hit || 0,"number",'min="0"')}</div></div>
+          <div class="mini-card"><div class="mini-label">Lowest points</div><div class="field-grid three">${input("Manager","lowestPoints.manager",state.lowestPoints.manager)}${input("Team","lowestPoints.team",state.lowestPoints.team)}${input("Pts","lowestPoints.points",state.lowestPoints.points,"number")}${input("Hit","lowestPoints.hit",state.lowestPoints.hit || 0,"number",'min="0"')}</div></div>
         </div></details>
-        <details data-section="top4" ${openSection==="top4"?"open":""}><summary>The Top 4</summary><div class="fields"><div class="mini-label">Overall standings after the gameweek</div><div class="mini-label">Display style</div><div class="mode-switch" style="margin-top:10px"><button class="mode-choice ${state.podiumStyle!=="scoreboard"?"active":""}" data-podium-style="podium">Classic podium</button><button class="mode-choice ${state.podiumStyle==="scoreboard"?"active":""}" data-podium-style="scoreboard">Stair scoreboard</button></div>${state.top4.map((entry,index) => `<div class="mini-card"><div class="mini-label">Rank ${entry.rank}</div><div class="field-grid">${input("Manager",`top4.${index}.manager`,entry.manager)}${input("Team",`top4.${index}.team`,entry.team)}${input("Total pts",`top4.${index}.points`,entry.points,"number")}${input("GW pts",`top4.${index}.gameweekPoints`,entry.gameweekPoints ?? 0,"number")}</div></div>`).join("")}</div></details>
+        <details data-section="top4" ${openSection==="top4"?"open":""}><summary>The Top 4</summary><div class="fields"><div class="mini-label">Overall standings after the gameweek</div><div class="mini-label">Display style</div><div class="mode-switch" style="margin-top:10px"><button class="mode-choice ${state.podiumStyle!=="scoreboard"?"active":""}" data-podium-style="podium">Classic podium</button><button class="mode-choice ${state.podiumStyle==="scoreboard"?"active":""}" data-podium-style="scoreboard">Stair scoreboard</button></div>${state.top4.map((entry,index) => `<div class="mini-card"><div class="mini-label">Rank ${entry.rank}</div><div class="field-grid">${input("Manager",`top4.${index}.manager`,entry.manager)}${input("Team",`top4.${index}.team`,entry.team)}${input("Total pts",`top4.${index}.points`,entry.points,"number")}${input("GW pts",`top4.${index}.gameweekPoints`,entry.gameweekPoints ?? 0,"number")}${input("Hit",`top4.${index}.hit`,entry.hit || 0,"number",'min="0"')}</div></div>`).join("")}</div></details>
         <details data-section="xi" ${openSection==="xi"?"open":""}><summary>The League XI</summary><div class="fields">
           <div class="field"><label>Formation</label><select data-formation>${Object.keys(FORMATIONS).map(f => `<option ${f===state.formation?"selected":""}>${f}</option>`).join("")}</select></div>
           ${["GK","DEF","MID","FWD"].map(position => { const count=position==="GK"?1:(FORMATIONS[state.formation]||FORMATIONS["3-4-3"])[position]; return (state.xi[position] || []).slice(0,count).map((player,index) => `<div class="mini-card"><div class="mini-label">${position} ${index+1}</div><div class="upload-row"><img src="${esc(resolvedPlayerPhoto(player))}" alt=""><div class="field-grid three" style="flex:1">${playerInput("Name",`xi.${position}.${index}.name`,player)}${input("Owned %",`xi.${position}.${index}.own`,player.own,"number",'step="0.1"')}${input("Pts",`xi.${position}.${index}.points`,player.points,"number")}</div></div><button class="upload-button" style="margin-top:8px" data-player-upload="${position}.${index}">Replace photo</button><input hidden id="playerUpload-${position}-${index}" type="file" accept="image/*"></div>`).join("") }).join("")}
@@ -2077,8 +2094,8 @@
     }
 
     function showLoadFailure(leagueId) {
-      const title = lastRecapError?.code === "GAMEWEEK_NOT_FINAL" ? "Gameweek is not complete yet" : "Summary could not be loaded";
-      showRecapLoadMessage("error", title, lastRecapError?.message || "The gameweek data is not available yet.");
+      if (lastRecapError?.code === "GAMEWEEK_NOT_FINAL") { showNotFinal(leagueId, lastRecapError); return; }
+      showRecapLoadMessage("error", "Summary could not be loaded", lastRecapError?.message || "The gameweek data is not available yet.");
       // With this league's data already on screen, closing the message is fine.
       if (Number(state.leagueId) === leagueId) return;
       const root = document.getElementById("modalRoot");
@@ -2089,16 +2106,16 @@
       root.querySelector("[data-load-result-overlay]").addEventListener("click", event => { if (event.target.dataset.loadResultOverlay !== undefined) goHome(); });
     }
 
-    async function loadRequestedLeague(leagueId) {
+    async function loadRequestedLeague(leagueId, gameweek) {
       closeLeagueGate();
       showEditor();
-      if (state.unsavedEdits && Number(state.leagueId) === leagueId) {
+      if (!gameweek && state.unsavedEdits && Number(state.leagueId) === leagueId) {
         document.getElementById("saveStatus").textContent = "Your unsaved changes are back · use Refresh final recap for new data";
         toast("Resumed your unsaved changes");
         return;
       }
       setWorkspaceLoading(0,"Finding the latest completed gameweek…");
-      const loaded = await loadFplRecap(leagueId,{silentSuccess:true,silentError:true,onStage:setWorkspaceLoading});
+      const loaded = await loadFplRecap(leagueId,{gameweek,silentSuccess:true,silentError:true,onStage:setWorkspaceLoading});
       if (loaded) {
         setWorkspaceLoading(3,`Gameweek ${state.gameweek} is ready`);
         await new Promise(resolve => setTimeout(resolve,250));

@@ -12,7 +12,7 @@ A portable, browser-based studio for creating weekly Fantasy Premier League grap
 
 V2 is the current public product. The root `index.html` redirects to the V2 homepage at `app/gameweek-data-v2.html`, which handles sign-in, league loading and the choice between Gameweek Data and Gameweek Summary. The former V1 editors remain available only through their direct admin URLs at `app/gameweek-data.html` and `app/gameweek-recap.html`; they are not linked from the public interface and are marked `noindex`. Because this is a static site, those admin routes are hidden rather than password-protected.
 
-The V2 entry flow can load any supported public classic-league ID with up to 1,000 managers through the live read-only proxy, then opens either Gameweek Data or the completed-gameweek Summary editor. Summary V2 accepts FPL's official final flags or independently confirms that every fixture is finished and ranked results are available; this avoids false negatives when FPL updates its event flags late. Local and Cloudflare deployment instructions for the live loader are in `docs/LIVE_LEAGUE_API.md`.
+The V2 entry flow can load any supported public classic-league ID with up to 1,000 managers through the live read-only proxy, then opens either Gameweek Data or the completed-gameweek Summary editor. Summary V2 waits for FPL's official final flags; until then it offers the previous gameweek or the saved drafts. Local and Cloudflare deployment instructions for the live loader are in `docs/LIVE_LEAGUE_API.md`.
 
 V2 mobile export renders the same 3240 × 4050 PNG as desktop, then offers the phone's native share sheet when file sharing is supported or a standard PNG download when it is not.
 
@@ -37,6 +37,9 @@ Install Node.js 18 or newer, then run `scripts/start-local.bat` (opens `http://1
 | Folder | Contents |
 | --- | --- |
 | `web/` | Active pages (`index.html`, `app/`) |
+| `core/` | All FPL calculations, used by the website and the sync scripts |
+| `test/` | Calculation rule tests (`npm test`) |
+| `qa/` | Local admin QA panel (`npm run admin`) |
 | `public/` | `assets/`, `data/`, `config/`, `templates/`, served at the same URLs |
 | `legacy/` | V1 editors, old redirects and archive |
 | `worker/` | Cloudflare proxy |
@@ -49,6 +52,7 @@ Drafts and uploaded images are stored in the current browser through Local Stora
 
 ## Project documentation
 
+- [`docs/QA_PANEL.md`](docs/QA_PANEL.md) — the local admin panel that scans for bugs.
 - [`docs/PRODUCT_OVERVIEW.md`](docs/PRODUCT_OVERVIEW.md) — one-page summary for product and development.
 - [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) — architecture, folder map and product behavior.
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — user workflow in Hebrew.

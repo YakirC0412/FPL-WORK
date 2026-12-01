@@ -29,6 +29,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Test the calculation rules
+        run: npm test
+
       - name: Build the website
         run: npm run build
 

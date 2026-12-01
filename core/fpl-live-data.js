@@ -105,6 +105,40 @@
     return results;
   }
 
+  // Which of a manager's transfers count for one gameweek:
+  // - none when Wildcard or Free Hit is active (unlimited moves, and Free Hit is reverted afterwards);
+  // - otherwise the net effect, so a player sold and bought back cancels out.
+  function countedTransfers(transfers, eventId, activeChip) {
+    const made = (transfers || []).filter(transfer => Number(transfer.event) === Number(eventId));
+    if (activeChip === "wildcard" || activeChip === "freehit") return { made: [], incoming: [], outgoing: [], recycled: 0 };
+    const balance = new Map();
+    const bought = new Set();
+    const sold = new Set();
+    for (const transfer of made) {
+      increment(balance, transfer.element_in);
+      increment(balance, transfer.element_out, -1);
+      bought.add(Number(transfer.element_in));
+      sold.add(Number(transfer.element_out));
+    }
+    const incoming = [];
+    const outgoing = [];
+    for (const [playerId, net] of balance) {
+      for (let index = 0; index < net; index += 1) incoming.push(playerId);
+      for (let index = 0; index < -net; index += 1) outgoing.push(playerId);
+    }
+    return { made, incoming, outgoing, recycled: [...bought].filter(playerId => sold.has(playerId)).length };
+  }
+
+  // A manager who joined late has no team for an earlier gameweek; leave them out.
+  async function fetchPicks(entryId, eventId) {
+    try {
+      return await fetchJson(`/entry/${entryId}/event/${eventId}/picks/`);
+    } catch (error) {
+      if (error.code === "NOT_FOUND") return null;
+      throw error;
+    }
+  }
+
   async function readLeague(leagueId) {
     const entries = [];
     let league = null;
@@ -209,7 +243,10 @@
     const onStage = typeof options.onStage === "function" ? options.onStage : () => {};
     onStage(0, "Finding league…");
     const bootstrap = await fetchJson("/bootstrap-static/");
-    const event = findAvailableEvent(bootstrap);
+    const requestedGameweek = Number(options.gameweek) || 0;
+    const event = requestedGameweek
+      ? bootstrap.events.find(item => Number(item.id) === requestedGameweek)
+      : findAvailableEvent(bootstrap);
     if (!event) throw new FplLiveDataError("FPL did not return an available gameweek.", "NO_GAMEWEEK");
     if (new Date(event.deadline_time).getTime() > Date.now()) {
       throw new FplLiveDataError(
@@ -229,10 +266,12 @@
       const pct = Math.round((requestCount / Math.max(1, totalRequests)) * 100);
       onStage(1, `Loading manager data… ${pct}%`);
     };
-    const picksByEntry = await mapLimited(entries, async entry => ({
+    const picksByEntry = (await mapLimited(entries, async entry => ({
       entryId: entry.entry,
-      payload: await fetchJson(`/entry/${entry.entry}/event/${event.id}/picks/`)
-    }), reportRequest);
+      payload: await fetchPicks(entry.entry, event.id)
+    }), reportRequest)).filter(record => record.payload);
+    if (!picksByEntry.length) throw new FplLiveDataError(`No manager has a team for Gameweek ${event.id}.`, "EMPTY_LEAGUE");
+    const participants = picksByEntry.length;
     const transfersByEntry = await mapLimited(entries, async entry => ({
       entryId: entry.entry,
       payload: await fetchJson(`/entry/${entry.entry}/transfers/`)
@@ -246,7 +285,11 @@
     const chipCounts = new Map();
     const topTenOwnership = new Map();
     const formationCounts = new Map();
-    const topTenEntryIds = new Set([...entries].sort((a, b) => Number(a.rank) - Number(b.rank)).slice(0, 10).map(entry => Number(entry.entry)));
+    // Current standings describe the current gameweek; for an older one rank by the total at that time.
+    const topTenEntryIds = new Set((event.is_current
+      ? [...entries].sort((a, b) => Number(a.rank) - Number(b.rank)).map(entry => Number(entry.entry))
+      : [...picksByEntry].sort((a, b) => Number(b.payload.entry_history?.total_points) - Number(a.payload.entry_history?.total_points)).map(record => Number(record.entryId))
+    ).slice(0, 10));
     let hitManagers = 0;
     let totalHitCost = 0;
 
@@ -281,25 +324,24 @@
     const transfersOut = new Map();
     let transferManagers = 0;
     let totalTransfers = 0;
+    const chipByEntry = new Map(picksByEntry.map(record => [record.entryId, record.payload.active_chip]));
     for (const record of transfersByEntry) {
-      let managerTransfers = 0;
-      for (const transfer of record.payload || []) {
-        if (Number(transfer.event) !== Number(event.id)) continue;
-        increment(transfersIn, transfer.element_in);
-        increment(transfersOut, transfer.element_out);
-        managerTransfers += 1;
-      }
+      const counted = countedTransfers(record.payload, event.id, chipByEntry.get(record.entryId));
+      for (const playerId of counted.incoming) increment(transfersIn, playerId);
+      for (const playerId of counted.outgoing) increment(transfersOut, playerId);
+      const managerTransfers = counted.incoming.length;
       if (managerTransfers) {
         transferManagers += 1;
         totalTransfers += managerTransfers;
       }
     }
 
-    const xi = chooseLeagueXi(metadata, ownership, starters, entries.length);
+    const xi = chooseLeagueXi(metadata, ownership, starters, participants);
     const captainRanking = rankedPlayers(captainCounts.keys(), metadata, captainCounts);
-    const captainTop = captainRanking.slice(0, 4).map(item => ({ id: item.id, code: item.meta.code, name: item.meta.web_name, pct: percentage(item.primary, entries.length) }));
-    const captainOther = captainRanking.slice(4).reduce((sum, item) => sum + item.primary, 0);
-    const captains = captainOther ? [...captainTop, { name: "Other", pct: percentage(captainOther, entries.length) }] : captainTop;
+    // Up to five named captains; any further ones are combined into a sixth "Other" row.
+    const captainTop = captainRanking.slice(0, 5).map(item => ({ id: item.id, code: item.meta.code, name: item.meta.web_name, pct: percentage(item.primary, participants) }));
+    const captainOther = captainRanking.slice(5).reduce((sum, item) => sum + item.primary, 0);
+    const captains = captainOther ? [...captainTop, { name: "Other", pct: percentage(captainOther, participants) }] : captainTop;
     const transfersInData = rankedPlayers(transfersIn.keys(), metadata, transfersIn, ownership).slice(0, 3).map(item => ({
       id: item.id, code: item.meta.code, name: item.meta.web_name, moved: item.primary, owners: ownership.get(item.id) || 0
     }));
@@ -307,9 +349,9 @@
       id: item.id, code: item.meta.code, name: item.meta.web_name, moved: item.primary, owners: ownership.get(item.id) || 0
     }));
     const eo = rankedPlayers(effectiveOwnership.keys(), metadata, effectiveOwnership, ownership).slice(0, 5).map(item => ({
-      id: item.id, code: item.meta.code, name: item.meta.web_name, pct: percentage(item.primary, entries.length)
+      id: item.id, code: item.meta.code, name: item.meta.web_name, pct: percentage(item.primary, participants)
     }));
-    const chips = CHIP_LABELS.map(([key, name]) => ({ name, pct: percentage(chipCounts.get(key) || 0, entries.length) }));
+    const chips = CHIP_LABELS.map(([key, name]) => ({ name, pct: percentage(chipCounts.get(key) || 0, participants) }));
 
     const playerInsightRows = [...metadata.values()].map(player => {
       const owners = ownership.get(player.id) || 0;
@@ -321,10 +363,10 @@
         owners,
         started,
         benched: Math.max(0, owners - started),
-        ownPct: percentage(owners, entries.length),
+        ownPct: percentage(owners, participants),
         topTenOwners,
-        topTenPct: percentage(topTenOwners, Math.min(10, entries.length)),
-        eliteGap: Number((percentage(topTenOwners, Math.min(10, entries.length)) - percentage(owners, entries.length)).toFixed(1))
+        topTenPct: percentage(topTenOwners, Math.min(10, participants)),
+        eliteGap: Number((percentage(topTenOwners, Math.min(10, participants)) - percentage(owners, participants)).toFixed(1))
       };
     });
     const differential = playerInsightRows.filter(player => player.owners > 0 && player.ownPct < 10)
@@ -343,7 +385,7 @@
     if (benchRisk) aiInsights.push({ type: "bench-risk", title: "BENCH RISK", subject: benchRisk.name, value: benchRisk.benched, metricLabel: "BENCHED", detail: `${benchRisk.started} started out of ${benchRisk.owners} owners`, color: "#ff9f45" });
     if (eliteBias) aiInsights.push({ type: "elite-bias", title: "ELITE BIAS", subject: eliteBias.name, value: eliteBias.eliteGap, metricLabel: "PP GAP", detail: `${eliteBias.topTenPct}% owned in the top 10 vs ${eliteBias.ownPct}% league-wide`, color: "#9b7cff" });
     aiInsights.push({ type: "template-core", title: "TEMPLATE CORE", subject: "Highly owned players", value: templateCore, metricLabel: "PLAYERS", detail: "Owned by at least half of the league", color: "#48d891" });
-    if (favouriteFormation) aiInsights.push({ type: "formation", title: "FORMATION FAVOURITE", subject: favouriteFormation[0], value: favouriteFormation[1], metricLabel: "MANAGERS", detail: `${percentage(favouriteFormation[1], entries.length)}% of the league started this shape`, color: "#58c7ff" });
+    if (favouriteFormation) aiInsights.push({ type: "formation", title: "FORMATION FAVOURITE", subject: favouriteFormation[0], value: favouriteFormation[1], metricLabel: "MANAGERS", detail: `${percentage(favouriteFormation[1], participants)}% of the league started this shape`, color: "#58c7ff" });
     aiInsights.push({ type: "transfer-activity", title: "TRANSFER ACTIVITY", subject: "Moves before deadline", value: transferManagers, metricLabel: "MANAGERS", detail: `${totalTransfers} total transfers across the league`, color: "#aeb9c9" });
     aiInsights.splice(8);
 
@@ -364,7 +406,7 @@
       gameweekData: {
         league: league?.name || `League ${leagueId}`,
         gameweek: event.id,
-        participants: entries.length,
+        participants,
         formation: xi.formation,
         xi: xi.players,
         captains,
@@ -384,6 +426,8 @@
     proxyUrl: () => String(global.FPL_RUNTIME_CONFIG?.fplProxyUrl || "").trim(),
     request: fetchJson,
     readLeague,
-    mapLimited
+    mapLimited,
+    fetchPicks,
+    countedTransfers
   };
 })(window);

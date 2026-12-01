@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Added a local admin QA panel (`npm run admin`): free file and browser checks, optional read-only Claude agents, a live report and a fix plan.
+- One calculation module in `core/` for the website and the sync scripts, with rule tests that run before every deploy.
+- Gameweek Data lists up to five captains plus a sixth `Other` row; Summary lists up to five captains.
+- Wildcard and Free Hit transfers are no longer counted; a player sold and bought back cancels out.
+- Summary waits for FPL's official final flags and otherwise offers the previous gameweek or saved drafts.
+- Points hits are shown beside gameweek scores.
+- Older gameweeks now show the standings of that time; managers without a team for a gameweek are skipped.
 - Reorganized the repository into `web/`, `public/` and `legacy/`; public URLs are unchanged. Added a dependency-free build, a GitHub Actions deploy and a product overview.
 - Removed the Excel fallback from the V2 flow; league data now comes only from the FPL website (the legacy V1 editor is unchanged).
 - Fixed the Gameweek Data League XI tie-break in large leagues: most starters wins, owners only break exact ties.

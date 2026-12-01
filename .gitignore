@@ -31,3 +31,6 @@ dist/
 node_modules/
 output/
 tmp/
+
+# Local QA reports
+qa/reports/

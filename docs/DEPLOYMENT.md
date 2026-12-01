@@ -29,7 +29,7 @@ Rollback: change the Pages source back to **Deploy from a branch** and select a 
 
 ## Public URLs
 
-`scripts/lib/site-layout.mjs` defines which folders are published and which URLs must exist. The build fails if a required URL is missing. `docs/`, `scripts/`, `worker/`, `dev/` and `legacy/archive/` are not published.
+`scripts/lib/site-layout.mjs` defines which folders are published and which URLs must exist. The build fails if a required URL is missing. `docs/`, `scripts/`, `worker/` and `legacy/archive/` are not published.
 
 ## Cloudflare proxy
 
@@ -37,7 +37,7 @@ Published pages read live data through the Worker set in `public/config/runtime.
 
 ## Before publishing
 
-- `npm run build` succeeds.
+- `npm test` and `npm run build` succeed (the deploy runs both).
 - Open the root URL and confirm it reaches the V2 homepage.
 - Load a league from live FPL data and open both public V2 tools from the tool chooser.
 - Confirm every public Home/Change Tool action returns to the V2 homepage or tool chooser.

@@ -37,9 +37,10 @@ The workflow checks automatically every two hours. It can also be started manual
 - **Owners**: managers whose 15-player squad contains the player.
 - **Started By**: managers who placed the player in positions 1–11.
 - **League XI**: the legal formation with the highest combined starter count. Ties use owner count.
-- **Captain Picks**: captain selections divided by league participants. The top four are displayed and the rest become `Other`.
+- **Captain Picks**: captain selections divided by league participants. Up to five players are listed; if more players were captained, a sixth `Other` row combines them.
 - **Effective Ownership**: sum of pick multipliers divided by league participants. Captain and Triple Captain multipliers are therefore included.
-- **Transfers**: transfers whose `event` matches the selected gameweek. Current and remaining owners come from the post-deadline squads.
+- **Transfers**: transfers whose `event` matches the selected gameweek. Managers with Wildcard or Free Hit active are not counted. For everyone else the net effect counts, so a player sold and bought back cancels out. Current and remaining owners come from the post-deadline squads.
+- **Participants**: managers with a team for the gameweek; late joiners are left out of earlier gameweeks.
 - **Chip Usage**: active chip counts divided by league participants.
 - **Data Stories**: up to eight aggregated candidates covering low-owned starters, hit usage, top-10 ownership, high-owned bench risk, top-10 ownership bias, template size, formation popularity and total transfer activity. The studio accepts three or four selections and prevents a fifth selection.
 

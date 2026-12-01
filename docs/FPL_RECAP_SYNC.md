@@ -17,17 +17,18 @@ Run locally with `node scripts/fpl/sync-gameweek-recap.mjs`. Add `--gameweek 3` 
 
 ## Calculations
 
-- **Top 4:** the first four managers in the overall league standings after the gameweek, showing their cumulative season points.
-- **Top Points and Lowest Points:** the highest and lowest manager scores in this gameweek.
-- **Average Score:** the arithmetic mean of all league-manager scores for the gameweek.
-- **League XI:** the highest-owned legal formation across all 15-player squads in the league. Each card shows the player's final FPL points and league ownership.
-- **Captain Returns:** the three most-selected captains, their selection percentage and their standard doubled captain score.
+The sync script and the website run the same code, `core/fpl-live-recap.js`.
+
+- **Top 4:** the first four managers in the league standings after the gameweek, with cumulative points. For an older gameweek the standings are rebuilt from each manager's total at that time.
+- **Top Points and Lowest Points:** the highest and lowest gameweek scores as FPL reports them. A points hit is shown beside the score, for example `74 (-4)`; it is not subtracted from the score or used for ranking.
+- **Average Score:** the arithmetic mean of those gameweek scores.
+- **League XI:** the highest-owned legal formation across all 15-player squads, with final points and league ownership.
+- **Captain Returns:** up to five most-selected captains, their selection percentage and doubled score. There is no `Other` row.
 - **Top Gameweek Players:** the three highest-scoring FPL players, with ownership inside this league.
+- **Transfers:** Wildcard and Free Hit transfers are ignored; otherwise only the net effect counts.
 - **Spicy Stats:** candidate stories are generated; the user chooses which to show.
 
-The live browser loader (`public/assets/fpl-live-recap.js`) differs from this script: it can show up to five captains, nets repeated transfers, offers a different set of stories and accepts a gameweek whose fixtures are all finished. A shared calculation module is planned.
-
-Player rows in League XI, Captain Returns and Top Gameweek Players contain stable FPL player codes. The Recap studio resolves their local transparent PNG automatically through the shared player manifest. An edited player name is also matched against normalized aliases.
+Player rows contain stable FPL player codes, resolved to local images through the shared player manifest.
 
 ## Privacy
 

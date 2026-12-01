@@ -54,7 +54,7 @@ Cloudflare Workers has a free tier suitable for early testing, subject to Cloudf
 
 ## Local server access
 
-The local server listens on `127.0.0.1` only and serves only the website folders listed in `scripts/lib/site-layout.mjs`, plus `dev/`. To test from a phone on the same trusted network, start it with `HOST=0.0.0.0`; in PowerShell:
+The local server listens on `127.0.0.1` only and serves only the website folders listed in `scripts/lib/site-layout.mjs`. To test from a phone on the same trusted network, start it with `HOST=0.0.0.0`; in PowerShell:
 
 ```powershell
 $env:HOST="0.0.0.0"; node scripts/fpl/dev-live-server.mjs

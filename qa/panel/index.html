@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FPL Studio QA</title>
+  <link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FPL Studio QA</h1>
+      <p id="version">Local admin panel</p>
+    </div>
+    <div class="controls">
+      <label class="check"><input type="checkbox" id="useAgents"> Include Claude agents <small>uses your plan limits</small></label>
+      <label>Model
+        <select id="model"><option value="sonnet">Sonnet</option><option value="opus">Opus</option><option value="haiku">Haiku</option></select>
+      </label>
+      <button id="cancel" hidden>Cancel</button>
+      <button id="scan" class="primary">Run scan</button>
+    </div>
+  </header>
+  <main>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section class="tiles" id="tiles" aria-label="Results summary"></section>
+    <section>
+      <h2>Agents</h2>
+      <div class="lanes" id="lanes"></div>
+    </section>
+    <section>
+      <h2>Fix plan</h2>
+      <p id="leadSummary" class="muted"></p>
+      <ol id="plan" class="cards"></ol>
+    </section>
+    <section>
+      <h2>Findings</h2>
+      <ul id="findings" class="cards"></ul>
+    </section>
+    <section>
+      <h2>QA rules</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Rule</th><th>What is checked</th><th>How</th><th>Result</th></tr></thead>
+        <tbody id="rules"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script src="/panel.js"></script>
+</body>
+</html>

@@ -36,6 +36,9 @@ GitHub Actions --> saved snapshots for league 507749 -->  website on GitHub Page
 | Folder | Contents |
 | --- | --- |
 | `web/` | The active pages |
+| `core/` | All FPL calculations (website and sync scripts) |
+| `test/` | Rule tests, run with `npm test` |
+| `qa/` | Local admin QA panel (`npm run admin`) |
 | `public/` | Files served as they are: images, data snapshots, configuration, shared scripts |
 | `legacy/` | Old V1 editors, old redirects and archive; not maintained |
 | `worker/` | Cloudflare proxy |
@@ -44,6 +47,5 @@ GitHub Actions --> saved snapshots for league 507749 -->  website on GitHub Page
 
 ## Known limits
 
-- No automated tests yet; an admin QA panel and a shared calculation module are planned.
+- Calculation rules are tested before every deploy; layout, drafts and export are checked by the local QA panel (see `QA_PANEL.md`).
 - Each tool is still one large HTML file; a component-based redesign is planned.
-- Gameweek Summary calculations in the browser differ in places from the scheduled sync script (see `FPL_RECAP_SYNC.md`).

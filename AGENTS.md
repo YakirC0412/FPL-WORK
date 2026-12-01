@@ -24,4 +24,6 @@ Read `README.md` and `docs/PROJECT_GUIDE.md` before modifying this repository.
 
 ## Required verification
 
+Run `npm test` after any change in `core/`; the tests encode the owner's calculation rules. Run `npm run qa` before asking to publish.
+
 Serve the repository over HTTP and verify the home page, all navigation, local resources, affected draft saves, affected PNG exports and live league loading when data handling changes. Report any test that could not be completed; never describe untested behavior as verified.

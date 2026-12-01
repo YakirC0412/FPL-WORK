@@ -4,6 +4,7 @@
 export const MOUNTS = [
   { dir: "web", url: "" },                 // active pages
   { dir: "public", url: "" },              // assets, data, config, templates
+  { dir: "core", url: "assets" },          // FPL calculations, published as assets/fpl-live-*.js
   { dir: "legacy/v1", url: "app" },        // old V1 editors keep their app/ URLs
   { dir: "legacy/redirects", url: "" }     // old bookmark redirects at the root
 ];
