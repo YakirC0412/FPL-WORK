@@ -3,10 +3,10 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-11-27T22:45:15.624Z",
+    "syncedAt": "2026-12-01T13:02:53.803Z",
     "gameweekStatus": {
-      "finished": false,
-      "dataChecked": false,
+      "finished": true,
+      "dataChecked": true,
       "deadline": "2026-11-27T18:30:00Z"
     },
     "privacy": "Aggregated data only. Manager IDs, manager names and the raw league roster are not stored."
@@ -283,10 +283,10 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
       {
         "type": "elite-bias",
         "title": "ELITE BIAS",
-        "subject": "Slater",
-        "value": 30,
+        "subject": "Silva",
+        "value": 23.3,
         "metricLabel": "PP GAP",
-        "detail": "40% owned in the top 10 vs 10% league-wide",
+        "detail": "50% owned in the top 10 vs 26.7% league-wide",
         "color": "#9b7cff"
       },
       {
