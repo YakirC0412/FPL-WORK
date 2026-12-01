@@ -22,11 +22,11 @@ node scripts/fpl/sync-gameweek-data.mjs --gameweek 3
 
 The command writes:
 
-- `data/gameweeks/gw-03.json`
-- `data/gameweeks/latest.json`
-- `data/gameweeks/latest.js` for direct `file://` use
-- `data/gameweeks/status.json`
-- `data/gameweeks/status.js` for direct `file://` use
+- `public/data/gameweeks/gw-03.json`
+- `public/data/gameweeks/latest.json`
+- `public/data/gameweeks/latest.js` for direct `file://` use
+- `public/data/gameweeks/status.json`
+- `public/data/gameweeks/status.js` for direct `file://` use
 
 ## Run on GitHub
 
@@ -49,7 +49,7 @@ The top-10 calculations use only aggregate player counts from the ten highest-ra
 
 - Picks remain private until the gameweek deadline.
 - The FPL endpoints are public but undocumented and may change between seasons.
-- Player rows include the stable FPL player code. Gameweek Data resolves photos automatically through `data/players/manifest.js`, with legacy or manually uploaded images retained only as fallbacks.
+- Player rows include the stable FPL player code. Gameweek Data resolves photos automatically through `public/data/players/manifest.js`, with legacy or manually uploaded images retained only as fallbacks.
 - V2 has no Excel import. Values remain editable in the editor for corrections.
 - Live V2 loading supports public classic leagues with up to 1,000 managers. Larger global leagues are rejected before manager picks and transfers are requested.
 

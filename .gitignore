@@ -25,3 +25,9 @@ Thumbs.db
 
 # Cloudflare wrangler local cache (contains account details)
 .wrangler/
+
+# Build output and scratch folders
+dist/
+node_modules/
+output/
+tmp/

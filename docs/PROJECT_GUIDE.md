@@ -2,7 +2,7 @@
 
 ## Product purpose
 
-FPL Champions League Studio creates consistent weekly graphics for a private Fantasy Premier League community. It is a static website with no build step and no backend. Each studio is currently implemented as a self-contained HTML application.
+FPL Champions League Studio creates consistent weekly graphics for a private Fantasy Premier League community. It is a static website; its only backend is the read-only FPL proxy. Each studio is currently implemented as a self-contained HTML application.
 
 ## Official entry point
 
@@ -16,22 +16,22 @@ The three historical `*_Mockup_v1.html` files in the repository root are compati
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | The three active browser applications. |
-| `assets/brand/` | League logo and future brand assets. |
-| `assets/players/` | Legacy/default player and club images used as fallbacks. |
-| `assets/fpl-players/` | Automatically synchronized official FPL player PNG cache. |
-| `data/players/` | Player manifest with stable codes, names, aliases and local image paths. |
-| `assets/examples/` | Visual references only; never runtime dependencies. |
-| `assets/generated/` | Generated asset bundles. Do not hand-edit large data URLs. |
-| `config/` | Public integration settings such as the FPL league ID. |
-| `data/gameweeks/` | Aggregated, publishable FPL Gameweek Data snapshots. Raw manager data is not stored. |
-| `data/recaps/` | Final recap snapshots. Stores only the manager/team display names required by the recap graphic. |
-| `templates/` | Official downloadable input templates. |
-| `imports/gameweek-data/` | Workbooks from the legacy V1 editor. Ignored by Git. |
-| `exports/` | Generated graphics grouped by feature. Ignored by Git. |
-| `docs/` | Human and technical documentation. |
-| `scripts/` | Local launch helpers. |
-| `archive/legacy/` | Historical files retained for reference but not loaded by the live site. |
+| `web/` | Active pages: `index.html` and `app/` (Gameweek Data V2, Summary V2, Top 3). |
+| `public/assets/` | Brand, player images, shared browser scripts, synchronized FPL player cache. |
+| `public/data/` | Aggregated gameweek and recap snapshots and the player manifest. |
+| `public/config/` | FPL league, Firebase and proxy settings. |
+| `public/templates/` | Excel template used by the legacy V1 editor. |
+| `legacy/v1/` | V1 editors, published at their original `app/` URLs. |
+| `legacy/redirects/` | Old bookmark redirects, published at the root. |
+| `legacy/archive/` | Historical files; not published. |
+| `worker/` | Cloudflare read-only FPL proxy. |
+| `scripts/` | `fpl/` syncs and local server, `build/` site build, `lib/` URL layout. |
+| `.github/workflows/` | Scheduled syncs and the website deploy. |
+| `dev/` | Design experiments; not published. |
+| `imports/`, `exports/` | Local user files. Ignored by Git. |
+| `docs/` | Documentation. |
+
+Website paths such as `assets/…`, `data/…` and `config/…` in this guide live under `public/` in the repository. `app/…` pages live under `web/app/` (V1 under `legacy/v1/`).
 
 ## Applications
 
@@ -94,7 +94,7 @@ The site therefore works best with an internet connection. Default player and lo
 
 ## Browser storage
 
-Each studio has its own browser storage keys. Working state and drafts are not repository files. Recap drafts use IndexedDB with a Local Storage backup so larger uploaded images do not exhaust the smaller Local Storage quota. Storage is tied to the browser origin, which means a local file, the local HTTP server, GitHub Pages and a future custom domain are separate storage locations.
+Each studio has its own browser storage keys. Working state and drafts are not repository files. The legacy V1 recap uses IndexedDB with a Local Storage backup; Summary V2 uses Local Storage only and shares its keys with V1. Storage is tied to the browser origin, which means a local file, the local HTTP server, GitHub Pages and a future custom domain are separate storage locations.
 
 Moving the folder or changing the website address does not migrate drafts. A future project backup feature should export and import drafts as JSON.
 
@@ -103,12 +103,12 @@ Moving the folder or changing the website address does not migrate drafts. A fut
 - Runtime links must be relative to the current HTML file.
 - Do not use machine-specific paths such as `C:\Users\...`.
 - Do not use repository-name-specific root URLs such as `/FPL-WORK/...`.
-- Files under `archive/legacy/` must never be referenced by the active applications.
+- Files under `legacy/archive/` must never be referenced by the active applications.
 - Display names may contain spaces and accents; new asset filenames should prefer simple lowercase ASCII names.
 
 ## Change checklist
 
-1. Open the root home page through HTTP.
+1. Run `npm run build`, then open the root home page through HTTP.
 2. Open all three studios from the home page.
 3. Confirm every Home button returns to `index.html`.
 4. Check the browser console for missing files or JavaScript errors.

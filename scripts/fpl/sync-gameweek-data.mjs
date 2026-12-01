@@ -20,10 +20,10 @@ const CHIP_LABELS = [
   ["bboost", "Bench Boost"]
 ];
 
-const config = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "config/fpl.json"), "utf8"));
+const config = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "public/config/fpl.json"), "utf8"));
 const requestedGameweek = Number(process.env.GAMEWEEK || argumentValue("--gameweek") || 0);
 const allowPendingStatus = process.env.ALLOW_PENDING_STATUS === "1";
-const outputDirectory = path.resolve(PROJECT_ROOT, config.outputDirectory || "data/gameweeks");
+const outputDirectory = path.resolve(PROJECT_ROOT, config.outputDirectory || "public/data/gameweeks");
 const statusFile = path.join(outputDirectory, "status.json");
 const statusFallbackFile = path.join(outputDirectory, "status.js");
 

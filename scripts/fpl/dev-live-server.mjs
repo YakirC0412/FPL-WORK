@@ -2,13 +2,14 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MOUNTS } from "../lib/site-layout.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PORT = Number(process.env.PORT || 4174);
 // Only this computer can reach the server. Set HOST=0.0.0.0 to test from a phone on the same network.
 const HOST = process.env.HOST || "127.0.0.1";
-// Only what the website needs is served; .git, imports/, exports/ and the rest stay private.
-const PUBLIC_FOLDERS = new Set(["app", "assets", "config", "data", "templates", "dev"]);
+// Only website folders are served (see scripts/lib/site-layout.mjs); .git, imports/, exports/ and the rest stay private.
+const SERVED = [...MOUNTS, { dir: "dev", url: "dev" }];
 const FPL_API = "https://fantasy.premierleague.com/api";
 const ALLOWED_PATHS = [
   /^\/bootstrap-static\/$/,
@@ -72,23 +73,26 @@ async function serveFile(requestUrl, response) {
     response.writeHead(400).end("Bad request");
     return;
   }
-  const absolute = path.resolve(ROOT, `.${decoded}`);
-  const segments = path.relative(ROOT, absolute).split(path.sep);
-  const isPublic = segments.length === 1 ? segments[0].endsWith(".html") : PUBLIC_FOLDERS.has(segments[0]);
-  if (!absolute.startsWith(`${ROOT}${path.sep}`) || !isPublic || segments.some(segment => segment.startsWith("."))) {
+  const relative = path.posix.normalize(decoded).replace(/^[/]+/, "");
+  if (relative.includes(String.fromCharCode(92)) || relative.split("/").some(segment => segment.startsWith("."))) {
     response.writeHead(403).end("Forbidden");
     return;
   }
-  try {
-    const stat = await fs.stat(absolute);
-    const file = stat.isDirectory() ? path.join(absolute, "index.html") : absolute;
-    const body = await fs.readFile(file);
-    response.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
-    response.end(body);
-  } catch {
-    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Not found");
+  for (const mount of SERVED) {
+    const prefix = mount.url ? `${mount.url}/` : "";
+    if (!relative.startsWith(prefix)) continue;
+    const base = path.resolve(ROOT, mount.dir);
+    const absolute = path.resolve(base, relative.slice(prefix.length));
+    if (!absolute.startsWith(`${base}${path.sep}`)) continue;
+    try {
+      const body = await fs.readFile(absolute);
+      response.writeHead(200, { "Content-Type": MIME[path.extname(absolute).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
+      response.end(body);
+      return;
+    } catch {}
   }
+  response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  response.end("Not found");
 }
 
 const server = http.createServer(async (request, response) => {

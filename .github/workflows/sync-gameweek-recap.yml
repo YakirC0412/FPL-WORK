@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start the website deploy after saving data
 
 jobs:
   sync:
@@ -33,13 +34,18 @@ jobs:
         run: node scripts/fpl/sync-gameweek-recap.mjs
 
       - name: Save the updated recap snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- data/recaps)" ]; then
+          if [ -z "$(git status --porcelain -- public/data/recaps)" ]; then
             echo "No Gameweek Recap changes to save."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/recaps
+          git add public/data/recaps
           git commit -m "Update synced Gameweek Recap"
+          git pull --rebase
           git push
+          # Commits made by this workflow do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy-pages.yml --ref "$GITHUB_REF_NAME"

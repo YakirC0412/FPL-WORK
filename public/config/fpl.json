@@ -1,0 +1,10 @@
+{
+  "leagueId": 507749,
+  "requestConcurrency": 6,
+  "requestDelayMs": 120,
+  "outputDirectory": "public/data/gameweeks",
+  "recapOutputDirectory": "public/data/recaps",
+  "playerImageDirectory": "public/assets/fpl-players",
+  "playerManifestDirectory": "public/data/players",
+  "playerImageConcurrency": 8
+}

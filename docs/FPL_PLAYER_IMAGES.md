@@ -16,10 +16,10 @@ node scripts/fpl/sync-player-images.mjs
 
 Use `--refresh` to conditionally recheck previously downloaded images. The command writes:
 
-- `assets/fpl-players/{code}.png` — same-origin transparent player images.
-- `assets/fpl-players/placeholder.png` — official fallback.
-- `data/players/manifest.json` — machine-readable player metadata.
-- `data/players/manifest.js` — direct `file://` browser fallback.
+- `public/assets/fpl-players/{code}.png` — same-origin transparent player images.
+- `public/assets/fpl-players/placeholder.png` — official fallback.
+- `public/data/players/manifest.json` — machine-readable player metadata.
+- `public/data/players/manifest.js` — direct `file://` browser fallback.
 
 The **Sync FPL Player Images** GitHub Action runs weekly and can also be started manually. It commits only changed player images and manifests.
 

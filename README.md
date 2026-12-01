@@ -26,11 +26,22 @@ Gameweek Data and Gameweek Recap use an automatically synchronized FPL player-im
 
 Open the single official link: [FPL League Graphics Studio Homepage](https://yakirc0412.github.io/FPL-WORK/). It automatically opens the current V2 homepage.
 
-### Windows local mode
+### Local mode
 
-Run `scripts/start-local.bat`. It starts a small local server at `http://127.0.0.1:4173/` and opens the home page.
+Install Node.js 18 or newer, then run `scripts/start-local.bat` (opens `http://127.0.0.1:4173/`) or `npm start` (`http://localhost:4174/`). Opening the HTML files directly with `file://` is not supported.
 
-Python must be installed and available as `py` or `python`. Opening the HTML files directly with `file://` is not recommended because browser security restrictions can break data loading and PNG export.
+`npm run build` assembles the publishable site into `dist/`.
+
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `web/` | Active pages (`index.html`, `app/`) |
+| `public/` | `assets/`, `data/`, `config/`, `templates/`, served at the same URLs |
+| `legacy/` | V1 editors, old redirects and archive |
+| `worker/` | Cloudflare proxy |
+| `scripts/` | Sync, local server and build scripts |
+| `docs/` | Documentation |
 
 ## Important data note
 
@@ -38,6 +49,7 @@ Drafts and uploaded images are stored in the current browser through Local Stora
 
 ## Project documentation
 
+- [`docs/PRODUCT_OVERVIEW.md`](docs/PRODUCT_OVERVIEW.md) — one-page summary for product and development.
 - [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) — architecture, folder map and product behavior.
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — user workflow in Hebrew.
 - [`docs/DATA_IMPORT.md`](docs/DATA_IMPORT.md) — Excel workbook schema for the legacy V1 editor only.

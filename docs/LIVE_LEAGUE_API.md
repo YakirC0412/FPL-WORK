@@ -39,7 +39,7 @@ The production proxy is in `worker/fpl-api-proxy/`. To deploy it:
 2. Open a terminal in `worker/fpl-api-proxy/`.
 3. Run `npx wrangler login`.
 4. Run `npx wrangler deploy`.
-5. Copy the generated HTTPS Worker URL into `config/runtime.js` as `fplProxyUrl`.
+5. Copy the generated HTTPS Worker URL into `public/config/runtime.js` as `fplProxyUrl`.
 6. Commit and push that configuration only after verifying the Worker URL.
 
 Cloudflare Workers has a free tier suitable for early testing, subject to Cloudflare's current limits. Firebase Authentication remains independent: Google sign-in identifies the user, while this proxy only reads public FPL data.
@@ -54,7 +54,7 @@ Cloudflare Workers has a free tier suitable for early testing, subject to Cloudf
 
 ## Local server access
 
-The local server listens on `127.0.0.1` only and serves the website folders (`app/`, `assets/`, `config/`, `data/`, `templates/`, `dev/`) and root HTML files. To test from a phone on the same trusted network, start it with `HOST=0.0.0.0`; in PowerShell:
+The local server listens on `127.0.0.1` only and serves only the website folders listed in `scripts/lib/site-layout.mjs`, plus `dev/`. To test from a phone on the same trusted network, start it with `HOST=0.0.0.0`; in PowerShell:
 
 ```powershell
 $env:HOST="0.0.0.0"; node scripts/fpl/dev-live-server.mjs

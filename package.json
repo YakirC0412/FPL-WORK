@@ -1,0 +1,15 @@
+{
+  "name": "fpl-league-graphics-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/fpl/dev-live-server.mjs",
+    "build": "node scripts/build/build-site.mjs",
+    "sync:data": "node scripts/fpl/sync-gameweek-data.mjs",
+    "sync:recap": "node scripts/fpl/sync-gameweek-recap.mjs",
+    "sync:images": "node scripts/fpl/sync-player-images.mjs"
+  }
+}

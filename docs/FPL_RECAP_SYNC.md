@@ -8,10 +8,10 @@ Recap synchronization only runs for a gameweek where FPL reports both `finished:
 
 ## Generated files
 
-- `data/recaps/gw-XX.json` keeps the snapshot for a specific gameweek.
-- `data/recaps/latest.json` is loaded by the Recap studio.
-- `data/recaps/latest.js` is the same snapshot wrapped for browsers that open the studio directly through `file://` and block local JSON requests.
-- `data/recaps/status.json` and `status.js` tell the Load button whether the current gameweek is final. If it is not ready, the studio shows an alert instead of loading an older recap.
+- `public/data/recaps/gw-XX.json` keeps the snapshot for a specific gameweek.
+- `public/data/recaps/latest.json` is the published snapshot used by the legacy V1 recap. Summary V2 reads FPL live instead.
+- `public/data/recaps/latest.js` is the same snapshot wrapped for browsers that open the studio directly through `file://` and block local JSON requests.
+- `public/data/recaps/status.json` and `status.js` tell the Load button whether the current gameweek is final. If it is not ready, the studio shows an alert instead of loading an older recap.
 
 Run locally with `node scripts/fpl/sync-gameweek-recap.mjs`. Add `--gameweek 3` to request a specific completed gameweek. On GitHub, the **Sync Gameweek Recap** action checks the current gameweek every two hours. Before results are final it updates only the small status file. Once FPL reports both final flags, it creates the recap automatically. The action can also be run manually.
 
@@ -23,7 +23,9 @@ Run locally with `node scripts/fpl/sync-gameweek-recap.mjs`. Add `--gameweek 3` 
 - **League XI:** the highest-owned legal formation across all 15-player squads in the league. Each card shows the player's final FPL points and league ownership.
 - **Captain Returns:** the three most-selected captains, their selection percentage and their standard doubled captain score.
 - **Top Gameweek Players:** the three highest-scoring FPL players, with ownership inside this league.
-- **Spicy Stats:** intentionally not generated. Existing editorial stories and styling are preserved when a snapshot is loaded.
+- **Spicy Stats:** candidate stories are generated; the user chooses which to show.
+
+The live browser loader (`public/assets/fpl-live-recap.js`) differs from this script: it can show up to five captains, nets repeated transfers, offers a different set of stories and accepts a gameweek whose fixtures are all finished. A shared calculation module is planned.
 
 Player rows in League XI, Captain Returns and Top Gameweek Players contain stable FPL player codes. The Recap studio resolves their local transparent PNG automatically through the shared player manifest. An edited player name is also matched against normalized aliases.
 

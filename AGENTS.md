@@ -4,8 +4,9 @@ Read `README.md` and `docs/PROJECT_GUIDE.md` before modifying this repository.
 
 ## Product constraints
 
-- This is a static browser application with no build step and no backend.
-- Active applications live in `app/`; files in `archive/legacy/` are reference-only.
+- This is a static browser application. The only backend is the read-only FPL proxy in `worker/`. `npm run build` assembles `dist/` for publishing.
+- Active pages live in `web/`, published files in `public/`; files in `legacy/` are reference-only and must stay unchanged unless the owner asks.
+- Public URLs must not change. `scripts/lib/site-layout.mjs` maps folders to URLs.
 - Keep interface copy in English unless the feature explicitly supports Hebrew content.
 - Preserve the 1080 × 1350 poster canvas and high-resolution export behavior unless the owner requests another format.
 - Keep all runtime paths relative so the complete directory remains portable.

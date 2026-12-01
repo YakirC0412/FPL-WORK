@@ -1,36 +1,46 @@
 # Deployment
 
-## Local Windows use
+## Local use
 
-1. Keep the complete project folder together.
-2. Install Python if neither `py` nor `python` is available.
-3. Run `scripts/start-local.bat`.
-4. Open `http://127.0.0.1:4173/` if the browser does not open automatically.
+1. Install Node.js 18 or newer.
+2. Run `scripts/start-local.bat` (address `http://127.0.0.1:4173/`), or `npm start` (address `http://localhost:4174/`).
 
-The script calculates the project location dynamically, so the folder can be moved without editing the script.
+The local server serves the source folders directly, so edits appear on refresh without a build. Drafts are stored per address: the two ports keep separate drafts.
 
 ## GitHub Pages
 
-The repository is a static site and does not require a build command.
+The website is assembled into `dist/` by `npm run build` and published by `.github/workflows/deploy-pages.yml`.
 
-1. Push the approved files to the default branch.
-2. Enable Pages from the repository root on that branch.
-3. Wait for deployment to complete.
-4. Open the Pages URL without adding an HTML filename. The root page redirects to the current V2 homepage.
+- A push to `main` deploys the site.
+- The data and image sync workflows start the same deploy after they save new files.
+- The repository setting **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**.
 
-The `.nojekyll` file should remain in the repository root.
+### Switching from branch publishing (one time)
 
-## Other static hosting
+Do this away from a gameweek deadline.
 
-Upload the complete repository while preserving its directory structure. Configure the host to serve `index.html` as the default document. No server-side runtime is required.
+1. Change the Pages source to **GitHub Actions**. The current site stays online.
+2. Merge the new layout into `main` and push.
+3. Wait for **Deploy website** to succeed in the Actions tab.
+4. Check the live site with the list below.
+5. Run one sync workflow by hand and confirm it is followed by a deploy.
+
+Rollback: change the Pages source back to **Deploy from a branch** and select a branch created from the `pre-reorg` tag.
+
+## Public URLs
+
+`scripts/lib/site-layout.mjs` defines which folders are published and which URLs must exist. The build fails if a required URL is missing. `docs/`, `scripts/`, `worker/`, `dev/` and `legacy/archive/` are not published.
+
+## Cloudflare proxy
+
+Published pages read live data through the Worker set in `public/config/runtime.js`. Redeploy it only when `worker/fpl-api-proxy/` changes (see its README).
 
 ## Before publishing
 
+- `npm run build` succeeds.
 - Open the root URL and confirm it reaches the V2 homepage.
-- Load a league and open both public V2 tools from the tool chooser.
+- Load a league from live FPL data and open both public V2 tools from the tool chooser.
 - Confirm every public Home/Change Tool action returns to the V2 homepage or tool chooser.
 - Confirm the V1 admin routes are absent from public navigation.
-- Load a league from live FPL data.
 - Export one PNG from each changed studio.
 - Check the browser console for missing resources.
-- Do not publish the contents of `imports/` or `exports/` unintentionally.

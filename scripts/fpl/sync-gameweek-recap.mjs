@@ -14,11 +14,11 @@ const FORMATIONS = [
 ];
 const POSITION_BY_TYPE = { 1: "GK", 2: "DEF", 3: "MID", 4: "FWD" };
 
-const config = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "config/fpl.json"), "utf8"));
+const config = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "public/config/fpl.json"), "utf8"));
 const requestedGameweek = Number(process.env.GAMEWEEK || argumentValue("--gameweek") || 0);
 const checkCurrentGameweek = process.env.CHECK_CURRENT_GAMEWEEK === "1";
 const allowPendingStatus = process.env.ALLOW_PENDING_STATUS === "1";
-const outputDirectory = path.resolve(PROJECT_ROOT, config.recapOutputDirectory || "data/recaps");
+const outputDirectory = path.resolve(PROJECT_ROOT, config.recapOutputDirectory || "public/data/recaps");
 const statusFile = path.join(outputDirectory, "status.json");
 const statusFallbackFile = path.join(outputDirectory, "status.js");
 

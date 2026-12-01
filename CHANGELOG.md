@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reorganized the repository into `web/`, `public/` and `legacy/`; public URLs are unchanged. Added a dependency-free build, a GitHub Actions deploy and a product overview.
 - Removed the Excel fallback from the V2 flow; league data now comes only from the FPL website (the legacy V1 editor is unchanged).
 - Fixed the Gameweek Data League XI tie-break in large leagues: most starters wins, owners only break exact ties.
 - Added retries and timeouts for temporary FPL and network failures; the proxy no longer caches error responses.

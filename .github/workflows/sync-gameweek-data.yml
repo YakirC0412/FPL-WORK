@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start the website deploy after saving data
 
 jobs:
   sync:
@@ -32,13 +33,18 @@ jobs:
         run: node scripts/fpl/sync-gameweek-data.mjs
 
       - name: Save the updated snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- data/gameweeks)" ]; then
+          if [ -z "$(git status --porcelain -- public/data/gameweeks)" ]; then
             echo "No Gameweek Data changes to save."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gameweeks
+          git add public/data/gameweeks
           git commit -m "Update synced Gameweek Data"
+          git pull --rebase
           git push
+          # Commits made by this workflow do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy-pages.yml --ref "$GITHUB_REF_NAME"
