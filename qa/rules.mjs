@@ -28,6 +28,7 @@ export const RULES = [
   rule("PG-05", "browser", "high", "Gameweek Summary PNG is 3240 x 4050", "docs/PROJECT_GUIDE.md"),
   rule("PG-06", "browser", "medium", "Download is held while a story panel is a placeholder", "docs/PROJECT_GUIDE.md"),
   rule("PG-07", "browser", "medium", "Unfinished gameweek offers previous gameweek and drafts", "docs/FPL_RECAP_SYNC.md"),
+  rule("RB-02", "browser", "high", "Home page (rebuilt): guest sign-in, league check and links to both tools carrying the league id", "docs/PRODUCT_OVERVIEW.md"),
   rule("UI-01", "browser", "high", "No horizontal scrolling at 390, 768, 1366 and 1920 px", "docs/PRODUCT_OVERVIEW.md"),
   rule("UI-02", "browser", "high", "Visible buttons and fields are not covered by other elements", "docs/PRODUCT_OVERVIEW.md"),
   rule("UI-03", "browser", "low", "Interface text is at least 10 px", "docs/PRODUCT_OVERVIEW.md"),

@@ -168,6 +168,24 @@ export async function runBrowserChecks(root, outputDirectory, report, log) {
     });
     problems.push(...page.problems);
 
+    log("Browser: new home page");
+    await step("RB-02", async () => {
+      const home = await browser.newPage();
+      await home.goto(`${site.base}/index.html`);
+      await home.waitFor(`document.querySelector(".hm")`, "the home page");
+      await inspect(home, "start");
+      const type = (label, value) => `const i = [...document.querySelectorAll("input")].find(i => i.labels?.[0]?.textContent.includes("${label}")); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "${value}"); i.dispatchEvent(new Event("input", { bubbles: true }));`;
+      await home.evaluate(type("guest", "QA") + `document.querySelector(".hm__guest").requestSubmit();`);
+      await home.waitFor(`document.querySelector(".hm__who")`, "guest sign-in");
+      await home.evaluate(type("League ID", "https://fantasy.premierleague.com/leagues/1/standings/c") + `document.querySelector(".hm__loader").requestSubmit();`);
+      await home.waitFor(`document.querySelector(".hm__league")`, "the league check");
+      await home.waitFor(`document.querySelectorAll(".fs-toolrow").length === 2`, "the tool cards");
+      const links = await home.evaluate(`return [...document.querySelectorAll(".fs-toolrow")].map(a => a.getAttribute("href"));`);
+      const ok = links.every(link => /[?]league=1$/.test(link)) && links.length === 2;
+      problems.push(...home.problems);
+      set("RB-02", ok ? "pass" : "fail", ok ? [] : ["Tool links do not carry the league id: " + links.join(", ")]);
+    });
+
     set("PG-02", problems.length ? "fail" : "pass", [...new Set(problems)]);
     set("UI-01", overflow.length ? "fail" : "pass", overflow);
     set("UI-02", covered.length ? "fail" : "pass", [...new Set(covered)]);

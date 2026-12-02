@@ -20,7 +20,7 @@ The three historical `*_Mockup_v1.html` files in the repository root are compati
 | `core/` | All FPL calculations; published as `assets/fpl-live-*.js` and used by the sync scripts. |
 | `test/` | Calculation rule tests (`npm test`). |
 | `qa/` | Local admin QA panel and its rules; never published. See `QA_PANEL.md`. |
-| `ui/` | New React and TypeScript interface. Today: the design system (`ui/src/components`, `ui/src/styles`) and its gallery. Pages rebuilt here (`ui/app/<name>.html`, `ui/src/pages/<name>/`) are compiled by `npm run build:ui` into `dist-ui/`, and the site build copies them into `app/`. None is rebuilt yet; the home page and the two Gameweek tools are next. |
+| `ui/` | New React and TypeScript interface. Today: the design system (`ui/src/components`, `ui/src/styles`) and its gallery. Pages rebuilt here (`ui/app/<name>.html`, `ui/src/pages/<name>/`) are compiled by `npm run build:ui` into `dist-ui/`, and the site build copies them into `app/`. The home page is rebuilt (`ui/home.html` is published as `index.html`); the two Gameweek tools are next. |
 | `public/assets/` | Brand, player images, shared browser scripts, synchronized FPL player cache. |
 | `public/data/` | Aggregated gameweek and recap snapshots and the player manifest. |
 | `public/config/` | FPL league, Firebase and proxy settings. |

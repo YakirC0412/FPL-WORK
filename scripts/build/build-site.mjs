@@ -20,18 +20,28 @@ async function copyTree(source, target) {
 }
 for (const mount of MOUNTS) await copyTree(path.join(ROOT, mount.dir), path.join(OUT, mount.url));
 
-// Rebuilt pages: the page plus the scripts and styles it links to (never the gallery).
-const builtPages = path.join(ROOT, REBUILT.dir, REBUILT.pages);
-let pageNames = [];
-try { pageNames = (await fs.readdir(builtPages)).filter(name => name.endsWith(".html")); } catch {}
-for (const name of pageNames) {
-  const html = await fs.readFile(path.join(builtPages, name), "utf8");
-  await fs.mkdir(path.join(OUT, REBUILT.pages), { recursive: true });
-  await fs.copyFile(path.join(builtPages, name), path.join(OUT, REBUILT.pages, name), fs.constants.COPYFILE_EXCL);
-  for (const [, file] of html.matchAll(/(?:src|href)="[.][.][/]assets[/]([^"?#]+)"/g)) {
-    if (!/[.](js|css)$/.test(file)) continue; // pictures the page links to are already published from public/
+// Rebuilt pages: each page plus the scripts and styles it links to (never the gallery).
+// app/*.html keep their addresses; REBUILT.root maps a built file to a root address (home.html -> index.html).
+const pages = [];
+try {
+  for (const name of await fs.readdir(path.join(ROOT, REBUILT.dir, REBUILT.pages))) {
+    if (name.endsWith(".html")) pages.push({ from: path.join(REBUILT.pages, name), to: path.join(REBUILT.pages, name) });
+  }
+} catch {}
+for (const [to, from] of Object.entries(REBUILT.root)) {
+  try { await fs.access(path.join(ROOT, REBUILT.dir, from)); pages.push({ from, to }); } catch {}
+}
+for (const page of pages) {
+  const source = path.join(ROOT, REBUILT.dir, page.from);
+  const html = await fs.readFile(source, "utf8");
+  await fs.mkdir(path.dirname(path.join(OUT, page.to)), { recursive: true });
+  await fs.copyFile(source, path.join(OUT, page.to), fs.constants.COPYFILE_EXCL);
+  for (const [, file] of html.matchAll(/(?:src|href)="[.]{1,2}[/]assets[/]([^"?#]+)"/g)) {
+    if (!/[.](js|css)$/.test(file)) continue; // pictures and the core scripts are already published from public/ and core/
+    const bundle = path.join(ROOT, REBUILT.dir, REBUILT.assets, file);
+    try { await fs.access(bundle); } catch { continue; }
     await fs.mkdir(path.join(OUT, REBUILT.assets), { recursive: true });
-    await fs.copyFile(path.join(ROOT, REBUILT.dir, REBUILT.assets, file), path.join(OUT, REBUILT.assets, file), fs.constants.COPYFILE_EXCL);
+    try { await fs.copyFile(bundle, path.join(OUT, REBUILT.assets, file), fs.constants.COPYFILE_EXCL); } catch (error) { if (error.code !== "EEXIST") throw error; }
   }
 }
 

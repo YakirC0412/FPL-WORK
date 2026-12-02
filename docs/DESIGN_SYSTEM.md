@@ -65,7 +65,7 @@ Pages are rebuilt one at a time in `ui/src/pages/<name>/`, with the entry at `ui
 | Page | Status |
 | --- | --- |
 | Top 3 Differentials | Retired by the owner. Its React build is kept in `legacy/archive/top3-react/`. |
-| Home, sign-in, league loading | Not started |
+| Home, sign-in, league loading | Built (`ui/home.html`, `ui/src/pages/home/`), published as `index.html`. The editors still carry their own sign-in screen for direct links. |
 | Gameweek Data | Not started |
 | Gameweek Summary | Not started |
 

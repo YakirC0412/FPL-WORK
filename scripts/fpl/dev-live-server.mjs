@@ -74,7 +74,8 @@ async function serveFile(requestUrl, response) {
     response.writeHead(400).end("Bad request");
     return;
   }
-  const relative = path.posix.normalize(decoded).replace(/^[/]+/, "");
+  let relative = path.posix.normalize(decoded).replace(/^[/]+/, "");
+  relative = REBUILT.root[relative] ?? relative; // the home page is built as home.html and published as index.html
   if (relative.includes(String.fromCharCode(92)) || relative.split("/").some(segment => segment.startsWith("."))) {
     response.writeHead(403).end("Forbidden");
     return;

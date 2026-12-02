@@ -354,6 +354,17 @@
     if(QA_GAMEWEEK_NOT_READY){document.getElementById("leagueIdHelp").textContent="QA simulation is active: any valid League ID will return the Gameweek-not-ready response.";leagueSetupForm.addEventListener("submit",simulateGameweekNotReady,{capture:true})}
     leagueSetupForm.addEventListener("submit",loadLeagueFromGate);leagueGateCancelButton.addEventListener("click",hideLeagueGate);document.getElementById("homeButton").addEventListener("click",event=>{event.stopImmediatePropagation();showLeagueGate(true)});document.getElementById("previewMiniButton").addEventListener("click",event=>{event.stopImmediatePropagation();setWorkspaceMode(document.body.dataset.workspaceMode==="preview"?"focus":"preview")});setWorkspaceMode((()=>{try{return localStorage.getItem(WORKSPACE_MODE_KEY)||"focus"}catch{return"focus"}})(),false);setMobileView("preview",false);if(new URLSearchParams(location.search).get("tools")==="1"&&state.leagueId)showProductChoice();else showLeagueGate(false);
     document.getElementById("homeButton").addEventListener("click",()=>location.href="../index.html");document.getElementById("previewToggle").addEventListener("click",togglePreview);document.getElementById("previewMiniButton").addEventListener("click",togglePreview);document.getElementById("downloadButton").addEventListener("click",downloadPoster);document.getElementById("logoInput").addEventListener("change",async event=>{if(!event.target.files[0])return;state.logo=await readImage(event.target.files[0],900);renderEditor("setup");renderPoster();scheduleSave()});document.getElementById("resetButton").addEventListener("click",()=>{if(!confirm("Reset all Gameweek Data fields to the demo?"))return;state={...clone(DEFAULT_STATE),leagueId:state.leagueId};save();renderEditor();renderPoster();toast("Demo restored")});window.addEventListener("resize",fitPoster);renderEditor();renderPoster();
+    /* Opened from the home page with ?league=ID: load that league as soon as the person is signed in (guest or Google). */
+    (function loadRequestedLeague(){
+      const id=new URLSearchParams(location.search).get("league");
+      if(!/^[0-9]{1,9}$/.test(id||""))return;
+      leagueIdInput.value=id;
+      let started=false;
+      const start=()=>{if(started)return;started=true;Promise.resolve(loadLeagueFromGate({preventDefault(){}})).then(()=>{if(Number(state.leagueId)===Number(id))document.getElementById("openGameweekData").click()})};
+      let guest="";try{guest=sessionStorage.getItem("fpl-studio-guest-name")||""}catch{}
+      if(guest)start();
+      else window.addEventListener("fpl-auth-change",event=>{if(event.detail&&event.detail.user)start()});
+    })();
   </script>
   <script type="module" src="../assets/firebase-auth.js"></script>
 </body>

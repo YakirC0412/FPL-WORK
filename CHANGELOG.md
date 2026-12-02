@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New home page (React, on the design system) at `index.html`: sign in with Google or as a guest, enter a League ID or paste the standings address, see recent leagues, and open Gameweek Data or Summary with the league already loaded. Status badges show whether each tool is ready. Gameweek Data now loads the league from `?league=ID`. The old redirect page is kept in `legacy/archive/index-redirect.html`. New QA rule RB-02.
 - Retired Top 3 Differentials: the page, its React rebuild and the Summary welcome card are removed from the public site. The old address and the old Top_3_Differentials_Mockup_v1.html bookmark now open the home page. Both versions are kept in legacy/archive/.
 
 - Added the React and TypeScript design system in `ui/`: tokens, 20 accessible components, a responsive editor layout, poster frame with fitting text, and a gallery (`npm run design`). Existing pages are unchanged.

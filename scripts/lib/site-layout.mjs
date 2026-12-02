@@ -12,7 +12,7 @@ export const MOUNTS = [
 // Pages rebuilt in React (ui/app/*.html) are compiled by `npm run build:ui` into dist-ui/.
 // The website build copies each of those pages, and only the files it links to, into app/.
 // The design gallery (dist-ui/index.html) is never published.
-export const REBUILT = { dir: "dist-ui", pages: "app", assets: "assets" };
+export const REBUILT = { dir: "dist-ui", pages: "app", assets: "assets", root: { "index.html": "home.html" } };
 
 // Every one of these URLs must exist in a build, or the build fails.
 export const REQUIRED_URLS = [
