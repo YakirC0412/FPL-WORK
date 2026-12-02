@@ -15,8 +15,8 @@ export default defineConfig({
     outDir: "../dist-ui", emptyOutDir: true, sourcemap: false,
     rollupOptions: {
       input: {
-        gallery: resolve(__dirname, "ui/index.html"),
-        top3: resolve(__dirname, "ui/app/top-3-differentials.html")
+        gallery: resolve(__dirname, "ui/index.html")
+        // Rebuilt pages are added here as ui/app/<name>.html, one per page.
       }
     }
   }

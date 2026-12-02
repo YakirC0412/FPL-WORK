@@ -10,7 +10,6 @@ Any owner of a public FPL classic league (up to 1,000 managers) can turn their l
 | --- | --- | --- | --- |
 | Gameweek Data | After the gameweek deadline | League XI, captains, transfers, chips, effective ownership, Data Stories | `app/gameweek-data-v2.html` |
 | Gameweek Summary | After the gameweek is final | Podium, scores, League XI, captain returns, Spicy Stats | `app/gameweek-recap-v2.html` |
-| Top 3 Differentials | Any time | Three hand-written low-ownership picks | `app/top-3-differentials.html` (not linked from the public flow yet; rebuilt in React) |
 
 ## User flow
 

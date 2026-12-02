@@ -24,10 +24,6 @@ for (const mount of MOUNTS) await copyTree(path.join(ROOT, mount.dir), path.join
 const builtPages = path.join(ROOT, REBUILT.dir, REBUILT.pages);
 let pageNames = [];
 try { pageNames = (await fs.readdir(builtPages)).filter(name => name.endsWith(".html")); } catch {}
-if (!pageNames.length) {
-  console.error("Build failed. No rebuilt pages found in dist-ui/. Run `npm run build:ui` first.");
-  process.exit(1);
-}
 for (const name of pageNames) {
   const html = await fs.readFile(path.join(builtPages, name), "utf8");
   await fs.mkdir(path.join(OUT, REBUILT.pages), { recursive: true });

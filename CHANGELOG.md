@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Retired Top 3 Differentials: the page, its React rebuild and the Summary welcome card are removed from the public site. The old address and the old Top_3_Differentials_Mockup_v1.html bookmark now open the home page. Both versions are kept in legacy/archive/.
+
 - Added the React and TypeScript design system in `ui/`: tokens, 20 accessible components, a responsive editor layout, poster frame with fitting text, and a gallery (`npm run design`). Existing pages are unchanged.
 - Compared poster export libraries; `html-to-image` is closer to the browser's own picture but needs a phone check before it becomes the default (`docs/EXPORT_TRIAL.md`).
 - The QA panel now also checks the design system (rules AG-09, DS-01 to DS-07).

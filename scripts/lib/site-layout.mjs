@@ -19,7 +19,7 @@ export const REQUIRED_URLS = [
   "index.html",
   "app/gameweek-data-v2.html",
   "app/gameweek-recap-v2.html",
-  "app/top-3-differentials.html",
+  "app/top-3-differentials.html", // a redirect to the home page: old bookmarks keep working
   "app/gameweek-data.html",
   "app/gameweek-recap.html",
   "Gameweek_Data_Mockup_v1.html",

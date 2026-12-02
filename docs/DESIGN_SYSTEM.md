@@ -64,7 +64,7 @@ Pages are rebuilt one at a time in `ui/src/pages/<name>/`, with the entry at `ui
 
 | Page | Status |
 | --- | --- |
-| Top 3 Differentials | Live. Reads and writes the same browser storage as the previous page, which is kept in `legacy/archive/`. |
+| Top 3 Differentials | Retired by the owner. Its React build is kept in `legacy/archive/top3-react/`. |
 | Home, sign-in, league loading | Not started |
 | Gameweek Data | Not started |
 | Gameweek Summary | Not started |

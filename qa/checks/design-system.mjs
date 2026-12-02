@@ -11,7 +11,7 @@ import { launchBrowser } from "./chrome.mjs";
 
 const run = promisify(execFile);
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
-const IDS = ["AG-09", "DS-01", "DS-02", "DS-03", "DS-04", "DS-05", "DS-06", "DS-07", "RB-01"];
+const IDS = ["AG-09", "DS-01", "DS-02", "DS-03", "DS-04", "DS-05", "DS-06", "DS-07"];
 
 export async function runDesignSystemChecks(root, report, log) {
   if (!existsSync(path.join(root, "node_modules/vite"))) {
@@ -141,41 +141,6 @@ export async function runDesignSystemChecks(root, report, log) {
     const problems = page.problems.filter(item => !/fonts\.g/.test(item));
     check("DS-01", problems.length === 0, problems.slice(0, 2).join(" | "));
 
-    // The first rebuilt page (Phase 5). It must work on the real build, like the gallery.
-    log("Rebuilt page: Top 3 Differentials");
-    const top3 = await browser.newPage({ width: 1366, height: 900 });
-    await top3.goto(`${base}/app/top-3-differentials.html`);
-    await top3.waitFor(`document.querySelector(".t3 .player-card")`, "the Top 3 poster");
-    await top3.evaluate(`localStorage.clear(); await new Promise(r => { const q = indexedDB.deleteDatabase("fpl-champions-studio-v1"); q.onsuccess = q.onerror = q.onblocked = () => r(); });`);
-    await top3.goto(`${base}/app/top-3-differentials.html`);
-    await top3.waitFor(`document.querySelector(".t3 .player-card")`, "the Top 3 poster");
-    const typeInto = label => `const i = [...document.querySelectorAll("input")].find(i => i.labels?.[0]?.textContent.trim() === "${label}"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "QA League"); i.dispatchEvent(new Event("input", { bubbles: true }));`;
-    await top3.evaluate(typeInto("League name"));
-    await new Promise(resolve => setTimeout(resolve, 400));
-    check("RB-01", (await top3.evaluate(`return document.querySelector(".t3 .kicker").textContent;`)) === "QA League", "editing a field did not change the poster");
-    await top3.goto(`${base}/app/top-3-differentials.html`);
-    await top3.waitFor(`document.querySelector(".t3 .player-card")`, "the reloaded Top 3 poster");
-    check("RB-01", (await top3.evaluate(`return document.querySelector(".t3 .kicker").textContent;`)) === "QA League", "an edit was lost on reload");
-    await top3.evaluate(`[...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Save draft").click();`);
-    await new Promise(resolve => setTimeout(resolve, 900));
-    await top3.goto(`${base}/app/top-3-differentials.html`);
-    await top3.waitFor(`document.querySelector(".t3 .player-card")`, "the Top 3 poster after saving");
-    await top3.evaluate(`[...document.querySelectorAll("button")].find(b => b.textContent.trim() === "Drafts").click();`);
-    await new Promise(resolve => setTimeout(resolve, 600));
-    check("RB-01", await top3.evaluate(`return Boolean(document.querySelector("dialog[open] .t3d__item"));`), "a saved draft was not listed after reload");
-    await top3.press("Escape");
-    await top3.evaluate(`window.__sizes = []; const t = HTMLCanvasElement.prototype.toBlob; HTMLCanvasElement.prototype.toBlob = function (...a) { __sizes.push(this.width + " x " + this.height); return t.apply(this, a); }; HTMLAnchorElement.prototype.click = function () {};`);
-    await top3.evaluate(`[...document.querySelectorAll("button")].find(b => b.textContent.includes("Download PNG")).click();`);
-    await top3.waitFor(`__sizes.length`, "the Top 3 export", 90000);
-    check("RB-01", (await top3.evaluate(`return __sizes[0];`)) === "3240 x 4050", "the Top 3 export is not 3240 x 4050");
-    for (const width of [390, 768, 1000, 1366, 1920]) {
-      await top3.resize(width, 800);
-      await new Promise(resolve => setTimeout(resolve, 500));
-      const overflow = await top3.evaluate(`return document.documentElement.scrollWidth - innerWidth;`);
-      check("RB-01", overflow <= 0, `${width}px scrolls sideways by ${overflow}px`);
-    }
-    const t3problems = top3.problems.filter(item => !/fonts.g|cdnjs/.test(item));
-    check("RB-01", t3problems.length === 0, t3problems.slice(0, 2).join(" | "));
   } catch (error) {
     for (const id of IDS.slice(1)) if (!outcomes.get(id).length) outcomes.get(id).push({ ok: null, detail: error.message });
   } finally {

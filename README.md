@@ -6,7 +6,6 @@ A portable, browser-based studio for creating weekly Fantasy Premier League grap
 
 - **Gameweek Data** — post-deadline League XI, captaincy, transfers, conditional chip usage and effective ownership. Supports guarded current-gameweek loading, and a dedicated selectable Data Stories panel. All data comes from the public FPL website. Non-zero chip usage appears as a compact line beneath Popular Transfers and stays hidden when every chip is unused.
 - **Gameweek Recap** — final-gameweek podium, League XI, captain returns, scorecards and standout stories. Supports synchronized FPL league results while keeping Spicy Stats editorial.
-- **Top 3 Differentials** — three ranked low-owned recommendations, editorial reasoning and last-gameweek statistics.
 
 ## Public studio and admin legacy routes
 

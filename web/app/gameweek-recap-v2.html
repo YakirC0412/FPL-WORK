@@ -59,7 +59,7 @@
     .welcome-eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
     .welcome-title { max-width: 700px; margin: 12px 0 10px; font-size: clamp(38px,6vw,72px); line-height: .98; }
     .welcome-copy { max-width: 620px; margin: 0; color: #9ba6b7; font-size: 15px; line-height: 1.7; }
-    .welcome-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 42px; }
+    .welcome-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 42px; }
     .welcome-option { position: relative; min-height: 230px; padding: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 20px; color: var(--app-text); background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)); text-align: left; transition: .2s ease; }
     .welcome-option:not(:disabled):hover { transform: translateY(-4px); border-color: rgba(202,168,75,.7); box-shadow: 0 22px 70px rgba(0,0,0,.35); }
     .welcome-option:disabled { cursor: not-allowed; opacity: .48; }
@@ -849,7 +849,6 @@
       <div class="welcome-options">
         <button class="welcome-option" id="openGameweekData"><span class="welcome-number">01</span><span class="welcome-badge">Available</span><h2>Gameweek Data</h2><p>Create the pre-deadline ownership, captaincy and league insights graphic.</p></button>
         <button class="welcome-option" id="openRecap"><span class="welcome-number">02</span><span class="welcome-badge">Available</span><h2>Gameweek Recap</h2><p>Create the podium, League XI, captain returns and standout stories after the gameweek.</p></button>
-        <button class="welcome-option" id="openDifferentials"><span class="welcome-number">03</span><span class="welcome-badge">New</span><h2>Top 3 Differentials</h2><p>Recommend three low-owned players with a clear case and their latest gameweek performance.</p></button>
       </div>
     </div>
   </section>
@@ -2179,7 +2178,6 @@
     document.getElementById("previewMiniButton").addEventListener("click", togglePreview);
     document.getElementById("openRecap").addEventListener("click", showEditor);
     document.getElementById("openGameweekData").addEventListener("click", () => { location.href = "gameweek-data-v2.html"; });
-    document.getElementById("openDifferentials").addEventListener("click", () => { location.href = "top-3-differentials.html"; });
     document.getElementById("homeButton").addEventListener("click", () => { location.href = "gameweek-data-v2.html"; });
     document.getElementById("newRecapButton").addEventListener("click", () => newRecap());
     document.getElementById("resetButton").addEventListener("click", () => {

@@ -168,16 +168,6 @@ export async function runBrowserChecks(root, outputDirectory, report, log) {
     });
     problems.push(...page.problems);
 
-    log("Browser: Top 3 Differentials");
-    await step("PG-08", async () => {
-      const top3 = await browser.newPage();
-      await top3.goto(`${site.base}/app/top-3-differentials.html`);
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      await inspect(top3, "top3");
-      problems.push(...top3.problems);
-      set("PG-08", "pass");
-    });
-
     set("PG-02", problems.length ? "fail" : "pass", [...new Set(problems)]);
     set("UI-01", overflow.length ? "fail" : "pass", overflow);
     set("UI-02", covered.length ? "fail" : "pass", [...new Set(covered)]);
