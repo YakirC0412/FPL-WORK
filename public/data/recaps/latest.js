@@ -3,103 +3,105 @@ window.FPL_RECAP_SNAPSHOT = {
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-11-30T21:27:26.300Z",
+    "syncedAt": "2026-12-04T19:02:08.946Z",
     "gameweekStatus": {
       "finished": true,
       "dataChecked": true,
-      "deadline": "2026-11-27T18:30:00Z"
+      "deadline": "2026-12-01T18:30:00Z"
     },
     "privacy": "Only aggregated player data and the manager/team names required by the recap graphic are stored. Entry IDs, raw squads and individual transfer histories are not stored."
   },
   "recapData": {
     "league": "FPL Champions League- IL",
-    "gameweek": 12,
+    "gameweek": 13,
     "participants": 60,
-    "average": 53.4,
+    "average": 52.4,
     "topPoints": {
-      "manager": "Eli Hamo",
-      "team": "Song for Sangare",
-      "points": 74
+      "manager": "Shahar Lugaccy --",
+      "team": "Thunder Road",
+      "points": 77,
+      "hit": 0
     },
     "lowestPoints": {
-      "manager": "Avihay Halak",
-      "team": "Kings Landing",
-      "points": 33
+      "manager": "Yakir Manor",
+      "team": "Ctrl Alt De Ligt",
+      "points": 29,
+      "hit": 0
     },
     "top4": [
       {
         "rank": 1,
         "manager": "Oded Rasiel",
         "team": "Oded's Team",
-        "points": 809
+        "points": 873,
+        "gameweekPoints": 64,
+        "hit": 0
       },
       {
         "rank": 2,
         "manager": "Omry Weiss",
         "team": "Vice Captain",
-        "points": 796
+        "points": 853,
+        "gameweekPoints": 57,
+        "hit": 0
       },
       {
         "rank": 3,
-        "manager": "Bar Shitrit",
-        "team": "Bar FC",
-        "points": 795
+        "manager": "Nir Schachter",
+        "team": "FC TinkerBelle",
+        "points": 844,
+        "gameweekPoints": 60,
+        "hit": 0
       },
       {
         "rank": 4,
         "manager": "Hadar Hason",
         "team": "HPT HASON",
-        "points": 792
+        "points": 843,
+        "gameweekPoints": 51,
+        "hit": 0
       }
     ],
-    "formation": "4-3-3",
+    "formation": "3-4-3",
     "xi": [
       {
-        "id": 1,
-        "code": 154561,
+        "id": 496,
+        "code": 485055,
         "position": "GK",
-        "name": "Raya",
-        "own": 46.7,
-        "points": 2
+        "name": "Kinsky",
+        "own": 50,
+        "points": 3
       },
       {
         "id": 115,
         "code": 465730,
         "position": "DEF",
         "name": "De Cuyper",
-        "own": 83.3,
-        "points": 2
+        "own": 75,
+        "points": 5
+      },
+      {
+        "id": 112,
+        "code": 469142,
+        "position": "DEF",
+        "name": "Van Hecke",
+        "own": 61.7,
+        "points": 0
       },
       {
         "id": 8,
         "code": 466075,
         "position": "DEF",
         "name": "Calafiori",
-        "own": 81.7,
+        "own": 46.7,
         "points": 0
-      },
-      {
-        "id": 334,
-        "code": 522047,
-        "position": "DEF",
-        "name": "Muharemović",
-        "own": 53.3,
-        "points": 8
-      },
-      {
-        "id": 31,
-        "code": 199798,
-        "position": "DEF",
-        "name": "Konsa",
-        "own": 53.3,
-        "points": 1
       },
       {
         "id": 40,
         "code": 244850,
         "position": "MID",
         "name": "Rogers",
-        "own": 80,
+        "own": 78.3,
         "points": 2
       },
       {
@@ -107,7 +109,7 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 244851,
         "position": "MID",
         "name": "Palmer",
-        "own": 68.3,
+        "own": 66.7,
         "points": 2
       },
       {
@@ -115,23 +117,31 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 60307,
         "position": "MID",
         "name": "Groß",
-        "own": 66.7,
-        "points": 2
+        "own": 58.3,
+        "points": 3
+      },
+      {
+        "id": 68,
+        "code": 201658,
+        "position": "MID",
+        "name": "Tavernier",
+        "own": 48.3,
+        "points": 1
       },
       {
         "id": 411,
         "code": 223094,
         "position": "FWD",
         "name": "Haaland",
-        "own": 95,
-        "points": 9
+        "own": 96.7,
+        "points": 8
       },
       {
         "id": 166,
         "code": 517052,
         "position": "FWD",
         "name": "N.Jackson",
-        "own": 85,
+        "own": 83.3,
         "points": 2
       },
       {
@@ -139,118 +149,132 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 177815,
         "position": "FWD",
         "name": "Calvert-Lewin",
-        "own": 55,
-        "points": 7
+        "own": 50,
+        "points": 2
       }
     ],
     "captains": [
       {
-        "id": 346,
-        "code": 177815,
-        "name": "Calvert-Lewin",
-        "points": 14,
-        "captainPct": 36.7
+        "id": 411,
+        "code": 223094,
+        "name": "Haaland",
+        "points": 16,
+        "captainPct": 76.7
       },
       {
-        "id": 115,
-        "code": 465730,
-        "name": "De Cuyper",
+        "id": 154,
+        "code": 244851,
+        "name": "Palmer",
         "points": 4,
         "captainPct": 11.7
       },
       {
-        "id": 166,
-        "code": 517052,
-        "name": "N.Jackson",
+        "id": 366,
+        "code": 494595,
+        "name": "Wirtz",
+        "points": 20,
+        "captainPct": 8.3
+      },
+      {
+        "id": 453,
+        "code": 201666,
+        "name": "Barnes",
+        "points": 30,
+        "captainPct": 1.7
+      },
+      {
+        "id": 379,
+        "code": 219168,
+        "name": "Isak",
         "points": 4,
-        "captainPct": 11.7
+        "captainPct": 1.7
       }
     ],
     "topPlayers": [
       {
-        "id": 339,
-        "code": 180135,
-        "name": "Longstaff",
-        "points": 19,
+        "id": 453,
+        "code": 201666,
+        "name": "Barnes",
+        "points": 15,
+        "own": 21.7
+      },
+      {
+        "id": 194,
+        "code": 230730,
+        "name": "Thomas-Asante",
+        "points": 13,
         "own": 0
       },
       {
-        "id": 515,
-        "code": 172780,
-        "name": "Maddison",
-        "points": 16,
+        "id": 155,
+        "code": 448047,
+        "name": "Enzo",
+        "points": 11,
         "own": 0
-      },
-      {
-        "id": 87,
-        "code": 191866,
-        "name": "Ajer",
-        "points": 14,
-        "own": 15
       }
     ],
     "aiInsights": [
       {
         "type": "comeback",
         "title": "COMEBACK KID",
-        "manager": "Tomer Corinaldi",
-        "points": 16,
+        "manager": "Shahar Lugaccy --",
+        "points": 17,
         "metricLabel": "PLACES UP",
-        "detail": "Corinaldis · climbed from #35 to #19",
+        "detail": "Thunder Road · climbed from #47 to #30",
         "color": "#48d891"
       },
       {
         "type": "rank-crasher",
         "title": "RANK CRASHER",
-        "manager": "lavi mizrahi",
-        "points": 12,
+        "manager": "Dan Bofman",
+        "points": 11,
         "metricLabel": "PLACES DOWN",
-        "detail": "mizrahi 11 · fell from #17 to #29",
+        "detail": "DefConor · fell from #20 to #31",
         "color": "#ff7185"
       },
       {
-        "type": "transfer-tangle",
-        "title": "TRANSFER TANGLE",
-        "manager": "Israel Hamo",
-        "points": 6,
-        "metricLabel": "PTS LOST",
-        "detail": "Morning Flori · worst net impact after transfer returns and hit costs",
-        "color": "#9b7cff"
+        "type": "chip-master",
+        "title": "CHIP MASTER",
+        "manager": "Shahar Lugaccy --",
+        "points": 77,
+        "metricLabel": "PTS",
+        "detail": "Bench Boost · best chip-user score · 11.7% of managers used a chip",
+        "color": "#ff9f45"
       },
       {
         "type": "transfer",
         "title": "TRANSFER MASTERSTROKE",
-        "manager": "Muharemović IN",
-        "points": 8,
+        "manager": "Barnes IN",
+        "points": 12,
         "metricLabel": "PTS GAIN",
-        "detail": "Calafiori out · 3 managers made this move",
+        "detail": "Yeremy out · 1 manager made this move",
         "color": "#48d891"
       },
       {
         "type": "bench",
         "title": "BENCH PAIN",
-        "manager": "nevo hershkovitz",
-        "points": 31,
+        "manager": "Sivan Avitan",
+        "points": 20,
         "metricLabel": "BENCH PTS",
-        "detail": "ZupiAvdija · highest unused bench score in the league",
+        "detail": "Rice Rice Baby · highest unused bench score in the league",
         "color": "#ff7185"
       },
       {
         "type": "hidden-gem",
         "title": "HIDDEN GEM",
-        "manager": "Slater",
-        "points": 13,
+        "manager": "Rudoni",
+        "points": 10,
         "metricLabel": "PTS",
-        "detail": "10% owned · best low-owned return not shown elsewhere in the recap",
+        "detail": "13.3% owned · best low-owned return not shown elsewhere in the recap",
         "color": "#5cc8ff"
       },
       {
         "type": "closest-call",
         "title": "CLOSEST CALL",
-        "manager": "Hadar Hason / דדי הינדי",
+        "manager": "Boaz Rabinovitz / Dima Shleifman",
         "points": 0,
         "metricLabel": "PTS APART",
-        "detail": "League positions #4 and #5",
+        "detail": "League positions #9 and #10",
         "color": "#aeb9c9"
       }
     ]
