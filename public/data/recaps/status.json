@@ -1,8 +1,8 @@
 {
   "leagueId": 507749,
-  "gameweek": 13,
-  "ready": true,
-  "finished": true,
-  "dataChecked": true,
-  "message": "Gameweek 13 final recap is ready."
+  "gameweek": 14,
+  "ready": false,
+  "finished": false,
+  "dataChecked": false,
+  "message": "Gameweek 14 is not final yet. FPL finished=false, data_checked=false."
 }
