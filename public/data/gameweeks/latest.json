@@ -3,118 +3,118 @@
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-12-01T22:48:37.748Z",
+    "syncedAt": "2026-12-05T13:28:25.801Z",
     "gameweekStatus": {
       "finished": false,
       "dataChecked": false,
-      "deadline": "2026-12-01T18:30:00Z"
+      "deadline": "2026-12-05T11:00:00Z"
     },
     "privacy": "Aggregated data only. Manager IDs, manager names and the raw league roster are not stored."
   },
   "gameweekData": {
     "league": "FPL Champions League- IL",
-    "gameweek": 13,
+    "gameweek": 14,
     "participants": 60,
-    "formation": "3-5-2",
+    "formation": "4-3-3",
     "xi": [
       {
-        "id": 496,
-        "code": 485055,
+        "id": 1,
+        "code": 154561,
         "position": "GK",
-        "name": "Kinsky",
-        "own": 50,
-        "started": 21,
-        "owners": 30
+        "name": "Raya",
+        "own": 38.3,
+        "started": 23,
+        "owners": 23
       },
       {
-        "id": 112,
-        "code": 469142,
+        "id": 334,
+        "code": 522047,
         "position": "DEF",
-        "name": "Van Hecke",
-        "own": 61.7,
-        "started": 37,
-        "owners": 37
+        "name": "Muharemović",
+        "own": 73.3,
+        "started": 43,
+        "owners": 44
       },
       {
         "id": 115,
         "code": 465730,
         "position": "DEF",
         "name": "De Cuyper",
-        "own": 75,
-        "started": 31,
-        "owners": 45
+        "own": 68.3,
+        "started": 38,
+        "owners": 41
       },
       {
-        "id": 8,
-        "code": 466075,
+        "id": 566,
+        "code": 483067,
         "position": "DEF",
-        "name": "Calafiori",
-        "own": 46.7,
-        "started": 17,
-        "owners": 28
+        "name": "Silva",
+        "own": 48.3,
+        "started": 28,
+        "owners": 29
       },
       {
-        "id": 40,
-        "code": 244850,
-        "position": "MID",
-        "name": "Rogers",
-        "own": 78.3,
-        "started": 47,
-        "owners": 47
-      },
-      {
-        "id": 154,
-        "code": 244851,
-        "position": "MID",
-        "name": "Palmer",
-        "own": 66.7,
-        "started": 40,
-        "owners": 40
+        "id": 60,
+        "code": 463981,
+        "position": "DEF",
+        "name": "Hill",
+        "own": 33.3,
+        "started": 19,
+        "owners": 20
       },
       {
         "id": 68,
         "code": 201658,
         "position": "MID",
         "name": "Tavernier",
-        "own": 48.3,
-        "started": 29,
-        "owners": 29
+        "own": 71.7,
+        "started": 43,
+        "owners": 43
       },
       {
-        "id": 480,
-        "code": 222531,
+        "id": 366,
+        "code": 494595,
         "position": "MID",
-        "name": "Gibbs-White",
-        "own": 45,
-        "started": 27,
-        "owners": 27
+        "name": "Wirtz",
+        "own": 65,
+        "started": 39,
+        "owners": 39
       },
       {
-        "id": 124,
-        "code": 60307,
+        "id": 453,
+        "code": 201666,
         "position": "MID",
-        "name": "Groß",
-        "own": 58.3,
-        "started": 25,
-        "owners": 35
+        "name": "Barnes",
+        "own": 63.3,
+        "started": 38,
+        "owners": 38
       },
       {
         "id": 411,
         "code": 223094,
         "position": "FWD",
         "name": "Haaland",
-        "own": 96.7,
-        "started": 58,
-        "owners": 58
+        "own": 95,
+        "started": 57,
+        "owners": 57
       },
       {
         "id": 166,
         "code": 517052,
         "position": "FWD",
         "name": "N.Jackson",
-        "own": 83.3,
-        "started": 48,
-        "owners": 50
+        "own": 75,
+        "started": 43,
+        "owners": 45
+      },
+      {
+        "id": 346,
+        "code": 177815,
+        "position": "FWD",
+        "name": "Calvert-Lewin",
+        "own": 66.7,
+        "started": 39,
+        "owners": 40
       }
     ],
     "captains": [
@@ -122,77 +122,81 @@
         "id": 411,
         "code": 223094,
         "name": "Haaland",
-        "pct": 76.7
+        "pct": 33.3
       },
       {
-        "id": 154,
-        "code": 244851,
-        "name": "Palmer",
-        "pct": 11.7
+        "id": 346,
+        "code": 177815,
+        "name": "Calvert-Lewin",
+        "pct": 26.7
       },
       {
-        "id": 366,
-        "code": 494595,
-        "name": "Wirtz",
-        "pct": 8.3
+        "id": 426,
+        "code": 141746,
+        "name": "B.Fernandes",
+        "pct": 23.3
       },
       {
         "id": 453,
         "code": 201666,
         "name": "Barnes",
-        "pct": 1.7
+        "pct": 6.7
       },
       {
-        "id": 379,
-        "code": 219168,
-        "name": "Isak",
-        "pct": 1.7
+        "id": 68,
+        "code": 201658,
+        "name": "Tavernier",
+        "pct": 5
+      },
+      {
+        "name": "Other",
+        "pct": 5
       }
     ],
     "transfersIn": [
       {
-        "id": 362,
-        "code": 606702,
-        "name": "Jacquet",
-        "moved": 14,
-        "owners": 17
+        "id": 453,
+        "code": 201666,
+        "name": "Barnes",
+        "moved": 18,
+        "owners": 38
       },
       {
         "id": 366,
         "code": 494595,
         "name": "Wirtz",
-        "moved": 6,
-        "owners": 26
+        "moved": 14,
+        "owners": 39
       },
       {
-        "id": 480,
-        "code": 222531,
-        "name": "Gibbs-White",
-        "moved": 5,
-        "owners": 27
+        "id": 334,
+        "code": 522047,
+        "name": "Muharemović",
+        "moved": 6,
+        "owners": 44
       }
     ],
     "transfersOut": [
       {
+        "id": 154,
+        "code": 244851,
+        "name": "Palmer",
+        "moved": 24,
+        "owners": 9
+      },
+      {
+        "id": 40,
+        "code": 244850,
+        "name": "Rogers",
+        "moved": 18,
+        "owners": 21
+      },
+      {
         "id": 8,
         "code": 466075,
         "name": "Calafiori",
-        "moved": 18,
-        "owners": 28
-      },
-      {
-        "id": 427,
-        "code": 446008,
-        "name": "Mbeumo",
-        "moved": 6,
-        "owners": 8
-      },
-      {
-        "id": 94,
-        "code": 513418,
-        "name": "Schade",
-        "moved": 4,
-        "owners": 6
+        "moved": 3,
+        "owners": 25
       }
     ],
     "chips": [
@@ -202,7 +206,7 @@
       },
       {
         "name": "Free Hit",
-        "pct": 6.7
+        "pct": 18.3
       },
       {
         "name": "Triple Captain",
@@ -210,7 +214,7 @@
       },
       {
         "name": "Bench Boost",
-        "pct": 3.3
+        "pct": 1.7
       }
     ],
     "eo": [
@@ -218,39 +222,39 @@
         "id": 411,
         "code": 223094,
         "name": "Haaland",
-        "pct": 173.3
+        "pct": 128.3
+      },
+      {
+        "id": 346,
+        "code": 177815,
+        "name": "Calvert-Lewin",
+        "pct": 93.3
+      },
+      {
+        "id": 68,
+        "code": 201658,
+        "name": "Tavernier",
+        "pct": 76.7
+      },
+      {
+        "id": 334,
+        "code": 522047,
+        "name": "Muharemović",
+        "pct": 73.3
       },
       {
         "id": 166,
         "code": 517052,
         "name": "N.Jackson",
-        "pct": 80
-      },
-      {
-        "id": 40,
-        "code": 244850,
-        "name": "Rogers",
-        "pct": 78.3
-      },
-      {
-        "id": 154,
-        "code": 244851,
-        "name": "Palmer",
-        "pct": 78.3
-      },
-      {
-        "id": 112,
-        "code": 469142,
-        "name": "Van Hecke",
-        "pct": 61.7
+        "pct": 71.7
       }
     ],
     "aiInsights": [
       {
         "type": "differential",
         "title": "DIFFERENTIAL RADAR",
-        "subject": "Emegha",
-        "value": 4,
+        "subject": "Szoboszlai",
+        "value": 5,
         "metricLabel": "STARTS",
         "detail": "8.3% owned · 5 managers own him",
         "color": "#5cc8ff"
@@ -259,9 +263,9 @@
         "type": "hits",
         "title": "HIT PARADE",
         "subject": "League transfer cost",
-        "value": 2,
+        "value": 5,
         "metricLabel": "MANAGERS",
-        "detail": "8 points spent on hits before the deadline",
+        "detail": "20 points spent on hits before the deadline",
         "color": "#ff7185"
       },
       {
@@ -270,32 +274,32 @@
         "subject": "Haaland",
         "value": 10,
         "metricLabel": "OF TOP 10",
-        "detail": "96.7% ownership across the full league",
+        "detail": "95% ownership across the full league",
         "color": "#caa84b"
       },
       {
         "type": "bench-risk",
         "title": "BENCH RISK",
-        "subject": "Muharemović",
-        "value": 26,
+        "subject": "Kinsky",
+        "value": 20,
         "metricLabel": "BENCHED",
-        "detail": "0 started out of 26 owners",
+        "detail": "3 started out of 23 owners",
         "color": "#ff9f45"
       },
       {
         "type": "elite-bias",
         "title": "ELITE BIAS",
-        "subject": "Palmer",
-        "value": 23.3,
+        "subject": "B.Fernandes",
+        "value": 21.7,
         "metricLabel": "PP GAP",
-        "detail": "90% owned in the top 10 vs 66.7% league-wide",
+        "detail": "50% owned in the top 10 vs 28.3% league-wide",
         "color": "#9b7cff"
       },
       {
         "type": "template-core",
         "title": "TEMPLATE CORE",
         "subject": "Highly owned players",
-        "value": 9,
+        "value": 8,
         "metricLabel": "PLAYERS",
         "detail": "Owned by at least half of the league",
         "color": "#48d891"
@@ -304,18 +308,18 @@
         "type": "formation",
         "title": "FORMATION FAVOURITE",
         "subject": "3-4-3",
-        "value": 37,
+        "value": 39,
         "metricLabel": "MANAGERS",
-        "detail": "61.7% of the league started this shape",
+        "detail": "65% of the league started this shape",
         "color": "#58c7ff"
       },
       {
         "type": "transfer-activity",
         "title": "TRANSFER ACTIVITY",
         "subject": "Moves before deadline",
-        "value": 34,
+        "value": 40,
         "metricLabel": "MANAGERS",
-        "detail": "47 total transfers across the league",
+        "detail": "72 total transfers across the league",
         "color": "#aeb9c9"
       }
     ]
