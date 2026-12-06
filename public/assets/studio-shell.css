@@ -1,0 +1,414 @@
+/* Studio shell: header, menu drawer, step-by-step editor, preview highlight and guided tour.
+   Built on each page's own colour variables (--accent, --line, --text, --muted). */
+:root { --sh-header: 64px; --sh-panel: #0b1019; --sh-raised: #111925; }
+
+/* ---------- Header ---------- */
+.sh-on .app-header { display: none !important; }
+.sh-header {
+  position: sticky; top: 0; z-index: 90; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  height: var(--sh-header); padding: 0 14px; border-bottom: 1px solid var(--line);
+  background: rgba(7, 10, 16, 0.92); backdrop-filter: blur(14px);
+}
+.sh-header__left, .sh-header__right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sh-header__right { justify-content: flex-end; }
+.sh-brand { display: inline-flex; align-items: center; }
+.sh-brand img { height: 40px; width: auto; display: block; }
+.sh-header__center { text-align: center; min-width: 0; }
+.sh-tool { margin: 0; font-family: "Archivo Black", Inter, sans-serif; font-size: 18px; line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; }
+.sh-league { margin: 2px 0 0; color: var(--muted); font-size: 12px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-icon {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--text); background: rgba(255, 255, 255, 0.04); cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease;
+}
+.sh-icon:hover { border-color: rgba(var(--accent-rgb), 0.7); background: rgba(var(--accent-rgb), 0.08); }
+.workspace { min-height: calc(100vh - var(--sh-header)); }
+.sh-on .editor-inner { top: var(--sh-header); max-height: calc(100vh - var(--sh-header)); }
+
+/* ---------- Buttons and dialogs ---------- */
+.sh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--text); background: rgba(255, 255, 255, 0.05); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.sh-btn:hover:not(:disabled) { border-color: rgba(var(--accent-rgb), 0.75); transform: translateY(-1px); }
+.sh-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.sh-btn--primary { color: #07101d; border-color: transparent; background: linear-gradient(135deg, #f0e7c5, #d9b94f); }
+.sh-btn--ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.sh-btn--ghost:hover:not(:disabled) { color: var(--text); background: rgba(255, 255, 255, 0.06); border-color: transparent; }
+.sh-btn--danger { color: #ff8896; border-color: rgba(255, 100, 120, 0.6); background: rgba(255, 100, 120, 0.08); }
+.sh-muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.sh-warn { padding: 10px 12px; border: 1px solid rgba(255, 180, 84, 0.45); border-radius: 10px; background: rgba(255, 180, 84, 0.08); color: #ffcf8a; font-size: 13px; line-height: 1.5; }
+.sh-error { min-height: 1.2em; color: #ff8896; font-size: 13px; }
+
+.sh-dialog, .sh-drawer { padding: 0; border: 1px solid rgba(var(--accent-rgb), 0.35); color: var(--text); background: linear-gradient(145deg, #111925, #090e16); box-shadow: 0 32px 100px rgba(0, 0, 0, 0.6); }
+.sh-dialog::backdrop, .sh-drawer::backdrop { background: rgba(3, 6, 10, 0.72); backdrop-filter: blur(3px); }
+.sh-dialog { width: min(30rem, calc(100vw - 2rem)); border-radius: 20px; }
+.sh-dialog__panel { display: grid; gap: 14px; padding: 22px; }
+.sh-dialog__panel h2 { margin: 0; font-size: 20px; }
+.sh-dialog__panel label { color: #b6c1d1; font-size: 13px; font-weight: 600; }
+.sh-dialog__panel input { height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: rgba(255, 255, 255, 0.04); font: inherit; font-size: 16px; }
+.sh-dialog__panel input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sh-dialog__foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* ---------- Menu drawer ---------- */
+.sh-drawer { margin: 0; inset: 0 auto 0 0; height: 100dvh; max-height: none; width: min(22rem, 90vw); border-width: 0 1px 0 0; border-radius: 0 20px 20px 0; }
+.sh-drawer[open] { animation: sh-drawer-in 0.28s cubic-bezier(0.22, 0.8, 0.3, 1); }
+@keyframes sh-drawer-in { from { transform: translateX(-2.5rem); opacity: 0; } }
+.sh-drawer__panel { display: flex; flex-direction: column; height: 100%; }
+.sh-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 6px 20px; }
+.sh-drawer__head h2 { margin: 0; font-size: 20px; }
+.sh-me { display: flex; align-items: center; gap: 12px; margin: 8px 14px 6px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
+.sh-me > span:last-child { display: grid; min-width: 0; }
+.sh-me b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.sh-me small { color: var(--muted); font-size: 12px; }
+.sh-me__avatar { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; color: #07101d; background: linear-gradient(135deg, #f0e7c5, #d9b94f); font-weight: 800; }
+.sh-menu { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: 2px; padding: 6px 10px 18px; }
+.sh-group { margin: 14px 10px 4px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.sh-item {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 10px 12px; border: 0; border-radius: 12px; color: var(--text);
+  background: transparent; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background 0.16s ease;
+}
+.sh-item:hover { background: rgba(255, 255, 255, 0.06); }
+.sh-item svg { flex: none; color: var(--accent); }
+.sh-item > span { display: grid; min-width: 0; }
+.sh-item b { font-size: 14px; }
+.sh-item small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-item[aria-current="page"] { background: rgba(var(--accent-rgb), 0.1); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35); }
+.sh-item--danger svg, .sh-item--danger b { color: #ff8896; }
+
+/* ---------- Step-by-step editor ---------- */
+.sh-on .editor-inner { display: flex; flex-direction: column; overflow: hidden; }
+.sh-on .editor-top { padding: 16px 20px 8px; border-bottom: 0; }
+.sh-on .editor-top p, .sh-on .editor-eyebrow { display: none; }
+.sh-on .editor-top h2 { margin: 0; font-size: 20px; }
+.sh-stepper { display: flex; gap: 2px; padding: 6px 12px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.sh-stepper::-webkit-scrollbar { display: none; }
+.sh-step { flex: 0 0 auto; display: grid; justify-items: center; gap: 6px; min-width: 64px; padding: 4px 6px; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.sh-step__dot { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid rgba(var(--accent-rgb), 0.55); border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 700; transition: background 0.2s ease, color 0.2s ease; }
+.sh-step__label { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sh-step[aria-current="step"] { color: var(--text); }
+.sh-step[aria-current="step"] .sh-step__dot { color: #07101d; background: linear-gradient(135deg, #f0e7c5, #d9b94f); border-color: transparent; }
+.sh-step[data-done="1"] .sh-step__dot { background: rgba(var(--accent-rgb), 0.16); }
+.sh-step:hover .sh-step__dot { border-color: var(--accent); }
+.sh-stephead { padding: 14px 20px 4px; }
+.sh-stephead__count { margin: 0; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.sh-stephead h3 { margin: 4px 0 4px; font-size: 20px; }
+.sh-stephead p:last-child { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.sh-on #editorFields { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 12px 12px; }
+.sh-on #editorFields > details, .sh-on #editorFields > .sh-slide { display: none; border: 0; background: transparent; }
+.sh-on #editorFields > details[data-active], .sh-on #editorFields > .sh-slide[data-active] { display: block; animation: sh-in-fwd 0.34s cubic-bezier(0.22, 0.8, 0.3, 1); }
+.sh-on #editorFields[data-direction="back"] > [data-active] { animation-name: sh-in-back; }
+@keyframes sh-in-fwd { from { opacity: 0; transform: translateX(2.2rem); } }
+@keyframes sh-in-back { from { opacity: 0; transform: translateX(-2.2rem); } }
+.sh-on #editorFields > details > summary { display: none; }
+.sh-on #editorFields > details > .fields { padding-top: 6px; }
+
+.sh-nav { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); background: rgba(9, 13, 20, 0.97); }
+.sh-nav .sh-btn { flex: 1; }
+.sh-nav .sh-btn[hidden] { display: none; }
+.sh-nav--last { justify-content: flex-start; }
+.sh-nav--last .sh-btn { flex: 0 0 auto; min-width: 7rem; }
+.sh-on .editor-footer { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--line); background: rgba(9, 13, 20, 0.97); }
+.sh-on .editor-footer .save-status { flex: 1; position: static; padding: 0; border: 0; background: none; text-align: left; }
+.sh-on .editor-footer .button { min-height: 40px; }
+
+.sh-finish__card { display: grid; gap: 10px; margin-bottom: 12px; padding: 16px; border: 1px solid rgba(var(--accent-rgb), 0.3); border-radius: 16px; background: rgba(255, 255, 255, 0.03); }
+.sh-finish__card--quiet { border-color: var(--line); }
+.sh-finish__card h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; }
+.sh-finish__card h4 svg { color: var(--accent); }
+.sh-finish__card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.sh-finish__card .sh-btn { justify-self: start; }
+.sh-saved { color: var(--success, #38d998) !important; }
+
+/* ---------- Preview highlight: dim the rest, outline what you are editing ---------- */
+.preview-shell[data-focus] #poster .poster-header,
+.preview-shell[data-focus] #poster .poster-grid > .panel { transition: opacity 0.3s ease, outline-color 0.3s ease; }
+.preview-shell[data-focus="setup"] #poster .poster-grid > .panel,
+.preview-shell[data-focus="xi"] #poster .poster-header, .preview-shell[data-focus="photos"] #poster .poster-header,
+.preview-shell[data-focus="captains"] #poster .poster-header, .preview-shell[data-focus="eo"] #poster .poster-header,
+.preview-shell[data-focus="transfers"] #poster .poster-header, .preview-shell[data-focus="chips"] #poster .poster-header,
+.preview-shell[data-focus="stories"] #poster .poster-header { opacity: 0.28; }
+.preview-shell[data-focus="xi"] #poster .poster-grid > .panel:not(.xi-panel),
+.preview-shell[data-focus="photos"] #poster .poster-grid > .panel:not(.xi-panel),
+.preview-shell[data-focus="captains"] #poster .poster-grid > .panel:not(.captain-panel),
+.preview-shell[data-focus="eo"] #poster .poster-grid > .panel:not(.eo-panel),
+.preview-shell[data-focus="transfers"] #poster .poster-grid > .panel:not(.transfers-panel),
+.preview-shell[data-focus="chips"] #poster .poster-grid > .panel:not(.transfers-panel),
+.preview-shell[data-focus="stories"] #poster .poster-grid > .panel:not(.chips-panel) { opacity: 0.28; }
+.preview-shell[data-focus="setup"] #poster .poster-header,
+.preview-shell[data-focus="xi"] #poster .xi-panel, .preview-shell[data-focus="photos"] #poster .xi-panel,
+.preview-shell[data-focus="captains"] #poster .captain-panel, .preview-shell[data-focus="eo"] #poster .eo-panel,
+.preview-shell[data-focus="transfers"] #poster .transfers-panel, .preview-shell[data-focus="chips"] #poster .transfers-panel,
+.preview-shell[data-focus="stories"] #poster .chips-panel {
+  outline: 10px solid var(--poster-accent, #d2b354); outline-offset: -6px; animation: sh-glow 1.8s ease-in-out infinite;
+}
+@keyframes sh-glow { 50% { outline-color: rgba(var(--poster-rgb, 210, 179, 84), 0.45); } }
+
+/* ---------- Guided tour ---------- */
+.sh-tour { position: fixed; inset: 0; z-index: 2000; }
+.sh-spot {
+  position: fixed; border-radius: 16px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 9999px rgba(3, 6, 10, 0.76), 0 0 0 2px var(--accent), 0 0 34px rgba(var(--accent-rgb), 0.55);
+  transition: left 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), top 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), width 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), height 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.sh-cursor { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.3s ease; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55)); }
+.sh-cursor svg { display: block; }
+.sh-cursor i { position: absolute; left: -10px; top: -10px; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; }
+.sh-cursor--click i { animation: sh-click 0.9s 0.75s ease-out; }
+@keyframes sh-click { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(2.4); } }
+.sh-card {
+  position: fixed; z-index: 3; display: grid; gap: 8px; padding: 18px; border: 1px solid rgba(var(--accent-rgb), 0.5); border-radius: 18px; color: var(--text);
+  background: linear-gradient(145deg, #131c2a, #0a0f18); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  transition: left 0.5s cubic-bezier(0.22, 0.8, 0.3, 1), top 0.5s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.sh-card h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.sh-card p { margin: 0; color: #c1cbd9; font-size: 14px; line-height: 1.55; }
+.sh-card .sh-card__count { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.sh-card__dots { display: flex; gap: 6px; margin: 4px 0 2px; }
+.sh-card__dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); transition: width 0.25s ease, background 0.25s ease; }
+.sh-card__dots i.on { width: 22px; border-radius: 4px; background: var(--accent); }
+.sh-card__foot { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.sh-card__spacer { flex: 1; }
+.sh-card .sh-btn { min-height: 40px; padding: 0 14px; }
+.sh-touring { overflow: hidden; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  :root { --sh-header: 60px; }
+  .sh-header { padding: 0 10px; gap: 6px; }
+  .sh-brand img { height: 34px; }
+  .sh-tool { font-size: 15px; }
+  .sh-league { max-width: 40vw; }
+  .sh-on .editor-inner { display: block; overflow: visible; max-height: none; position: static; }
+  .sh-on #editorFields { overflow: visible; padding-bottom: 8px; }
+  .sh-stepper { position: sticky; top: var(--sh-header); z-index: 20; background: rgba(9, 13, 20, 0.97); }
+  .sh-nav { position: sticky; bottom: 0; z-index: 20; }
+  .sh-on .editor-footer { position: static; flex-wrap: wrap; }
+  .sh-btn, .sh-icon { min-height: 44px; }
+  .sh-card { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-spot, .sh-card, .sh-cursor, .sh-drawer[open], #editorFields > [data-active] { transition: none !important; animation: none !important; }
+}
+
+/* The fixed parts of the editor never shrink; only the fields scroll. */
+.sh-on .editor-top, .sh-stepper, .sh-stephead, .sh-nav, .sh-on .editor-footer { flex: none; }
+
+/* ===== Round 2: full logo, 3D titles, slider above the preview, chips highlight ===== */
+:root { --sh-header: 72px; }
+.sh-brand img { height: 52px; width: auto; }
+.sh-header__left { gap: 12px; }
+
+/* Titles: raised gold lettering, like the logo's own type. */
+.sh-tool, .sh-3d, .sh-on .editor-top h2 {
+  font-family: "Archivo Black", Inter, sans-serif; text-transform: uppercase; letter-spacing: -0.01em; transform: skewX(-6deg); transform-origin: left center;
+  background: linear-gradient(180deg, #fff8d2 0%, #f1d676 36%, #c99b2a 62%, #ffefa0 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 0 #7d5d12) drop-shadow(0 2px 0 #6b4e0d) drop-shadow(0 3px 0 #5a4009) drop-shadow(0 9px 10px rgba(0, 0, 0, 0.7));
+}
+.sh-tool { font-size: 24px; transform-origin: center; }
+.sh-3d { font-size: 22px; line-height: 1.1; margin: 4px 0 6px; }
+.sh-on .editor-top h2 { font-size: 20px; }
+
+/* The slider takes the place of "Live preview" above the graphic (wide screens). */
+.sh-stepper--editor { display: none; }
+@media (min-width: 901px) {
+  .sh-previewhead { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .sh-previewhead > div:not(.sh-stepper):not(.preview-meta) { display: none; }
+  .sh-previewhead .preview-dimensions { display: none; }
+  .sh-previewhead .preview-meta { flex: none; }
+  .sh-stepper--top { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.03); }
+  .sh-stepper--top .sh-step { flex: 1 1 0; min-width: 0; }
+  .sh-stepper--top .sh-step__label { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+@media (max-width: 900px) {
+  :root { --sh-header: 60px; }
+  .sh-stepper--top { display: none; }
+  .sh-stepper--editor { display: flex; }
+  .sh-brand img { height: 40px; }
+  .sh-tool { font-size: 17px; }
+}
+
+/* Chips: only the small strip under Transfers lights up. */
+.preview-shell[data-focus="chips"] #poster .poster-header,
+.preview-shell[data-focus="chips"] #poster .poster-grid > .panel:not(.transfers-panel),
+.preview-shell[data-focus="chips"] #poster .transfers-panel > :not(.transfer-chip-summary) { opacity: 0.28; }
+.preview-shell[data-focus="chips"] #poster .transfers-panel { outline: none; animation: none; }
+.preview-shell[data-focus="chips"] #poster .transfer-chip-summary { outline: 10px solid var(--poster-accent, #d2b354); outline-offset: -6px; animation: sh-glow 1.8s ease-in-out infinite; }
+/* Transfers: the strip is part of that block, so it stays lit with it. */
+
+/* Data Stories has its own step, so its button does not appear under Chips. */
+#editorFields > details[data-section="chips"] .ai-editor-box { display: none; }
+
+/* Phones: menu, logo and help on one row; the tool name gets its own row so nothing overlaps. */
+@media (max-width: 900px) {
+  :root { --sh-header: 96px; }
+  .sh-header {
+    height: var(--sh-header); grid-template-columns: auto 1fr auto; grid-template-areas: "menu logo help" "title title title";
+    align-items: center; row-gap: 2px; padding: 8px 10px 6px;
+  }
+  .sh-header__left { display: contents; }
+  .sh-header [data-sh-menu] { grid-area: menu; }
+  .sh-brand { grid-area: logo; justify-self: center; }
+  .sh-header__right { grid-area: help; }
+  .sh-header__center { grid-area: title; display: flex; align-items: baseline; justify-content: center; gap: 8px; min-width: 0; }
+  .sh-brand img { height: 42px; }
+  .sh-tool { font-size: 18px; }
+  .sh-league { margin: 0; max-width: 42vw; }
+}
+
+/* Arrows between the step boxes, soft so they guide without competing. */
+.sh-step__arrow { display: grid; place-items: center; flex: 0 0 auto; align-self: flex-start; height: 32px; margin-top: 4px; color: var(--accent); opacity: 0.28; }
+.sh-stepper--top { align-items: flex-start; }
+.sh-step[data-locked="1"] { cursor: not-allowed; }
+.sh-step[data-locked="1"] .sh-step__dot { opacity: 0.55; border-style: dashed; }
+.sh-step[data-locked="1"] .sh-step__label { opacity: 0.6; }
+.sh-required { padding: 10px 12px; border: 1px solid rgba(255, 180, 84, 0.45); border-radius: 10px; background: rgba(255, 180, 84, 0.08); color: #ffcf8a !important; font-size: 13px !important; font-weight: 600; }
+.sh-required[hidden] { display: none; }
+.sh-flash { animation: sh-shake 0.5s ease, sh-flash-ring 1.2s ease; }
+@keyframes sh-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes sh-flash-ring { 0%, 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.sh-btn:disabled[data-sh-next], .sh-nav .sh-btn--primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ===== Round 3 ===== */
+/* Title line: "GAMEWEEK DATA : LEAGUE NAME", the league in cream with the same raised lettering. */
+.sh-title { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 0; min-width: 0; font-size: inherit; }
+.sh-title .sh-tool { flex: none; }
+.sh-sep { flex: none; color: rgba(255, 248, 220, 0.6); font-family: "Archivo Black", Inter, sans-serif; font-size: 22px; transform: skewX(-6deg); }
+.sh-title .sh-league {
+  margin: 0; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "Archivo Black", Inter, sans-serif; font-size: 20px; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.01em; transform: skewX(-6deg);
+  background: linear-gradient(180deg, #ffffff 0%, #fff6dc 40%, #e9ddb8 70%, #fffdf2 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 1px 0 #8a7a52) drop-shadow(0 2px 0 #766743) drop-shadow(0 3px 0 #5f5334) drop-shadow(0 9px 10px rgba(0, 0, 0, 0.7));
+}
+@media (max-width: 900px) {
+  .sh-title { gap: 6px; }
+  .sh-sep { font-size: 16px; }
+  .sh-title .sh-league { font-size: 14px; max-width: 46vw; }
+}
+
+/* The editor panel has no Back/Next and no Save/Export buttons on wide screens: the slider and its last step do that. */
+@media (min-width: 901px) {
+  .sh-nav { display: none; }
+  .sh-on .editor-footer #saveDraftButton { display: none; }
+}
+.sh-btn[hidden] { display: none; }
+
+/* Chips step: the Data Stories button is gone; only "Restore chips" remains, and only while Stories replace the chips. */
+#editorFields > details[data-section="chips"] .ai-editor-box > b,
+#editorFields > details[data-section="chips"] .ai-editor-box > p,
+#editorFields > details[data-section="chips"] [data-generate-ai-stats] { display: none; }
+#editorFields > details[data-section="chips"] .ai-editor-box { display: block; padding: 0; margin: 0 0 12px; border: 0; background: none; }
+#editorFields > details[data-section="chips"] .ai-editor-box:not(:has([data-restore-chips])) { display: none; }
+
+/* "Save & Export" wraps to two lines instead of being cut. */
+@media (min-width: 901px) {
+  .sh-stepper--top .sh-step__label { white-space: normal; text-align: center; line-height: 1.15; overflow: visible; text-overflow: clip; }
+}
+
+/* Chips and Data Stories each have their own block now, so there is no "Restore chips" anywhere. */
+#editorFields > details[data-section="chips"] .ai-editor-box,
+#editorFields > details[data-section="chips"] .ai-editor-box:has([data-restore-chips]) { display: none; }
+
+/* ===== Round 4 ===== */
+/* The slider stays put while the page scrolls. */
+@media (min-width: 901px) {
+  .sh-previewhead {
+    position: sticky; top: var(--sh-header); z-index: 40; margin-inline: -8px; padding: 10px 8px;
+    background: rgba(7, 10, 16, 0.94); backdrop-filter: blur(10px);
+  }
+}
+
+/* A small pop-up on the minimise button says what it does. */
+#previewMiniButton { position: relative; }
+#previewMiniButton::after {
+  content: attr(data-tip); position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: max-content; max-width: 230px; padding: 9px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.55); border-radius: 10px; background: #111925; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.4; text-align: left; white-space: normal; pointer-events: none;
+  opacity: 0; transform: translateY(-4px); transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#previewMiniButton:hover::after, #previewMiniButton:focus-visible::after { opacity: 1; transform: none; }
+
+/* During the tour's preview step nothing is dimmed or outlined: the graphic shows as it will be exported. */
+.preview-shell[data-sh-clear] #poster .poster-header,
+.preview-shell[data-sh-clear] #poster .poster-grid > .panel,
+.preview-shell[data-sh-clear] #poster .transfers-panel > *,
+.preview-shell[data-sh-clear] #poster .transfer-chip-summary { opacity: 1 !important; outline: none !important; animation: none !important; }
+
+/* ===== Round 5: phones get the same slider, all eight steps in one row ===== */
+.sh-phonebar { display: none; }
+@media (max-width: 900px) {
+  .sh-phonebar {
+    display: block; position: sticky; top: var(--sh-header); z-index: 80; padding: 8px 8px 6px;
+    border-bottom: 1px solid var(--line); background: rgba(7, 10, 16, 0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .sh-stepper--editor { display: none !important; }
+  .sh-stepper--bar { display: flex; align-items: flex-start; gap: 0; padding: 0; border: 0; overflow: visible; }
+  .sh-stepper--bar .sh-step { flex: 1 1 0; min-width: 0; padding: 0; }
+  .sh-stepper--bar .sh-step__dot { width: 100%; max-width: 36px; height: 36px; border-radius: 10px; font-size: 14px; }
+  .sh-stepper--bar .sh-step__label { display: none; }
+  .sh-stepper--bar .sh-step__arrow { flex: 0 0 12px; height: 36px; margin: 0; }
+  .sh-stepper--bar .sh-step__arrow svg { width: 12px; height: 12px; }
+  .sh-bar__caption { margin: 6px 0 0; text-align: center; color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  .sh-stepper--bar .sh-step[aria-current="step"] .sh-step__dot { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.28); }
+  /* Everything that used to offset below the header now also clears the bar. */
+  .sh-header { -webkit-backdrop-filter: blur(14px); }
+}
+@media (min-width: 901px) { .sh-phonebar { display: none; } }
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari: keep the sticky bars above the page and the bottom bar clear of the home indicator. */
+  .mobile-workspace-nav { padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (max-width: 900px) { .sh-stepper--bar { position: static; top: auto; background: none; border: 0; } }
+@media (max-width: 900px) {
+  /* The Back/Next bar sits above the phone's bottom bar, not behind it. */
+  .sh-nav { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px; }
+  .sh-nav .sh-btn { min-height: 44px; }
+  .sh-on .editor-footer { padding: 6px 12px; }
+}
+
+/* ===== Round 6: the phone slider is a dock above the bottom tab bar ===== */
+.sh-dock { display: none; }
+@media (max-width: 900px) {
+  .sh-phonebar { display: none !important; }
+  .sh-nav { display: none; }
+  .sh-dock {
+    display: block; position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 85;
+    padding: 8px 10px 8px; border-top: 1px solid rgba(var(--accent-rgb), 0.35); border-radius: 18px 18px 0 0;
+    background: rgba(8, 12, 19, 0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.5);
+  }
+  .sh-keyboard .sh-dock { display: none; }
+  .sh-dock__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; }
+  .sh-dock__cell { display: grid; gap: 4px; min-width: 0; padding: 0 2px; }
+  .sh-dock__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.2; }
+  .sh-dock__cell[data-current="1"] .sh-dock__label { color: var(--accent); }
+  .sh-dock__row { display: flex; align-items: center; min-width: 0; }
+  .sh-dock .sh-step { flex: 1 1 auto; min-width: 0; padding: 0; display: block; }
+  .sh-dock .sh-step__dot { width: 100%; height: 36px; border-radius: 10px; font-size: 15px; }
+  .sh-dock .sh-step__arrow { flex: 0 0 14px; height: auto; margin: 0; align-self: center; }
+  .sh-dock .sh-step[aria-current="step"] .sh-step__dot { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.28); }
+  /* Room at the end of the page for the dock and the tab bar. */
+  .sh-on body { padding-bottom: calc(64px + 140px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 901px) { .sh-dock { display: none; } }
+
+/* Save lives on the last step everywhere, phones included. */
+.sh-on .editor-footer #saveDraftButton { display: none; }
+@media (max-width: 380px) {
+  .sh-dock__label { font-size: 11px; letter-spacing: -0.01em; }
+}
+
+/* ===== Round 7: the old bottom tab bar is gone; the dock is the only thing at the bottom ===== */
+@media (max-width: 900px) {
+  .sh-on .mobile-workspace-nav { display: none !important; }
+  .sh-dock { bottom: 0; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .sh-on body { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+  .sh-dock__views { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 2px 8px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+  .sh-dock__views button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .sh-dock__views button.on { color: #07101d; background: linear-gradient(135deg, #f0e7c5, #d9b94f); }
+}

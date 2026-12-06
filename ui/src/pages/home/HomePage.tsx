@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { Banner, Button, IconButton, Progress, TextField, ToolRow } from "../../index";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Banner, Button, Icon, IconButton, Progress, TextField } from "../../index";
 import { friendlyError, readGuest, signInGoogle, signInGuest, signOut, watchGoogle, type Session } from "./auth";
 import {
   checkLeague, forgetLeague, friendlyLeagueError, parseLeagueId, readCalendar, readRecent, rememberLeague, toolUrl,
@@ -7,30 +7,63 @@ import {
 } from "./studio";
 import "./home.css";
 
-const LOGO = "./assets/brand/fpl-studio-logo.png";
+const HERO = "./assets/brand/studio-hero.webp";
 const GOOGLE = "./assets/brand/google-g.svg";
 
 const formatDeadline = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
+type Status = { tone: "ready" | "waiting"; label: string; note?: string };
+
 /** Data opens once the gameweek's deadline has passed (until then FPL shows no teams). */
-function dataStatus(calendar: Calendar | null) {
+function dataStatus(calendar: Calendar | null): Status {
   const current = calendar?.current;
-  if (!current) return { tone: "waiting" as const, label: "Checking…", note: undefined };
-  const started = new Date(current.deadline).getTime() <= Date.now();
-  return started
-    ? { tone: "ready" as const, label: `GW${current.id} ready`, note: undefined }
-    : { tone: "waiting" as const, label: `Opens GW${current.id}`, note: `Teams appear after the deadline: ${formatDeadline(current.deadline)}` };
+  if (!current) return { tone: "waiting", label: "Checking…" };
+  return new Date(current.deadline).getTime() <= Date.now()
+    ? { tone: "ready", label: `GW${current.id} ready` }
+    : { tone: "waiting", label: `Opens GW${current.id}`, note: `Teams appear after the deadline: ${formatDeadline(current.deadline)}` };
 }
 
 /** Summary needs FPL's own "finished" and "checked" flags; otherwise the editor offers the last final gameweek. */
-function summaryStatus(calendar: Calendar | null) {
-  if (!calendar) return { tone: "waiting" as const, label: "Checking…", note: undefined };
+function summaryStatus(calendar: Calendar | null): Status {
+  if (!calendar) return { tone: "waiting", label: "Checking…" };
   const { current, lastFinal } = calendar;
-  if (current && current.finished && current.dataChecked) return { tone: "ready" as const, label: `GW${current.id} final`, note: undefined };
+  if (current && current.finished && current.dataChecked) return { tone: "ready", label: `GW${current.id} final` };
   return lastFinal
-    ? { tone: "waiting" as const, label: `GW${lastFinal.id} is the latest final`, note: current ? `GW${current.id} is still waiting for FPL to confirm the results. You can build the recap for GW${lastFinal.id}.` : undefined }
-    : { tone: "waiting" as const, label: "Not final yet", note: "FPL has not confirmed any gameweek yet." };
+    ? { tone: "waiting", label: `GW${lastFinal.id} is the latest final`, note: current ? `GW${current.id} is still waiting for FPL to confirm the results. You can build the recap for GW${lastFinal.id}.` : undefined }
+    : { tone: "waiting", label: "Not final yet", note: "FPL has not confirmed any gameweek yet." };
+}
+
+type StepState = "active" | "done" | "locked";
+
+type StepProps = { number: number; title: string; state: StepState; summary?: ReactNode; action?: ReactNode; children: ReactNode };
+
+/** One step of the path. Locked steps are blurred and cannot be reached; the active one slides open; a finished one folds into a summary line. */
+function Step({ number, title, state, summary, action, children }: StepProps) {
+  const item = useRef<HTMLLIElement>(null);
+  const previous = useRef(state);
+  useEffect(() => {
+    if (state === "active" && previous.current === "locked") {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => item.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }), 250);
+    }
+    previous.current = state;
+  }, [state]);
+  return (
+    <li ref={item} className="hm__step" data-state={state} aria-disabled={state === "locked" || undefined}>
+      <div className="hm__head">
+        <span className="hm__num" aria-hidden="true">{state === "done" ? <Icon name="check" size={16} /> : number}</span>
+        <div className="hm__title">
+          <h2>{title}</h2>
+          {state === "done" && summary && <p className="hm__summary">{summary}</p>}
+        </div>
+        {state === "done" && action}
+      </div>
+      <div className="hm__body" aria-hidden={state !== "active"} inert={state !== "active"}>
+        <div className="hm__body-inner">{children}</div>
+      </div>
+    </li>
+  );
 }
 
 export function HomePage() {
@@ -76,7 +109,7 @@ export function HomePage() {
     event.preventDefault();
     try { setSession(signInGuest(guestName)); setSignInError(""); } catch (error) { setSignInError((error as Error).message); }
   };
-  const onSignOut = async () => { await signOut(); setSession(null); setLeague(null); setCalendar(null); };
+  const onSignOut = async () => { await signOut(); setSession(null); setLeague(null); setCalendar(null); setGuestName(""); };
 
   const load = useCallback(async (raw: string) => {
     const id = parseLeagueId(raw);
@@ -94,105 +127,88 @@ export function HomePage() {
 
   const data = dataStatus(calendar);
   const summary = summaryStatus(calendar);
+  const state1: StepState = session ? "done" : "active";
+  const state2: StepState = !session ? "locked" : league ? "done" : "active";
+  const state3: StepState = league ? "active" : "locked";
+
+  const tools = league ? [
+    { key: "data", mark: "XI", title: "Gameweek Data", status: data, href: toolUrl("data", league.id), cta: "Open editor",
+      text: data.note ?? "League XI, captain picks, transfers, chips and ownership, with Data Stories you can choose." },
+    { key: "summary", mark: "GW", title: "Gameweek Summary", status: summary, href: toolUrl("summary", league.id), cta: "Open recap",
+      text: summary.note ?? "The final podium, score recap, League XI and standout stories once FPL confirms the gameweek." }
+  ] : [];
 
   return (
-    <div className="hm">
-      <header className="hm__bar">
-        <div className="hm__brand"><img src={LOGO} alt="" width={36} height={36} /><strong>FPL League Graphics Studio</strong></div>
-        {session && (
-          <div className="hm__who">
-            <span><span className="visually-hidden">Signed in as </span>{session.name}<small>{session.mode === "google" ? "Google" : "Guest"}</small></span>
-            <Button size="compact" variant="ghost" onClick={() => void onSignOut()}>Sign out</Button>
-          </div>
-        )}
+    <main className="hm">
+      <header className="hm__hero">
+        <img className="hm__logo" src={HERO} alt="FPL League Graphic Studio" width={1536} height={1024} />
+        <p className="hm__tagline">Turn your FPL league <strong>data</strong> into polished graphics you can <strong>share</strong>.</p>
+        <span className="hm__rule" aria-hidden="true" />
       </header>
 
-      <main className="hm__main">
-        <section className="hm__hero">
-          <p className="hm__eyebrow">Weekly FPL graphics for your league</p>
-          <h1>Turn your league into share-ready posters</h1>
-          <p>Connect a league with its FPL League ID, check the numbers, and export a picture for the group chat in a few minutes.</p>
-        </section>
+      <ol className="hm__steps">
+        <Step number={1} title="Sign in" state={state1}
+          summary={session ? `${session.name} · ${session.mode === "google" ? "Google account" : "Guest"}` : undefined}
+          action={<Button size="compact" variant="ghost" onClick={() => void onSignOut()}>Sign out</Button>}>
+          {googleAvailable && (
+            <>
+              <Button className="hm__wide" loading={signingIn} onClick={() => void onGoogle()}>
+                <img src={GOOGLE} alt="" width={18} height={18} />Continue with Google
+              </Button>
+              <p className="hm__or"><span>or</span></p>
+            </>
+          )}
+          <form className="hm__row" onSubmit={onGuest}>
+            <TextField label="Your name" placeholder="Your name, to continue as a guest" maxLength={40} autoComplete="name" value={guestName}
+              onChange={event => setGuestName(event.target.value)} />
+            <Button type="submit" variant={googleAvailable ? "secondary" : "primary"}>Continue as guest</Button>
+          </form>
+          <p className="hm__note">Guests keep drafts in this browser only. Google keeps you signed in across visits.</p>
+          {signInError && <Banner tone="danger">{signInError}</Banner>}
+        </Step>
 
-        <ol className="hm__steps">
-          {/* Step 1 */}
-          <li className="hm__step" data-state={session ? "done" : "active"}>
-            <h2><span className="hm__num" aria-hidden="true">1</span>Sign in</h2>
-            {session ? (
-              <p className="hm__done">
-                {session.mode === "google" ? "Signed in with Google." : "Continuing as a guest."} {session.mode === "guest" && "Drafts stay in this browser, so download a backup before switching devices."}
-              </p>
-            ) : (
-              <>
-                <p className="hm__hint">Use Google to keep the same account across devices, or continue with just a name.</p>
-                {googleAvailable && (
-                  <Button className="hm__google" loading={signingIn} onClick={() => void onGoogle()}>
-                    <img src={GOOGLE} alt="" width={18} height={18} />Continue with Google
-                  </Button>
-                )}
-                <form className="hm__guest" onSubmit={onGuest}>
-                  <TextField label="Or continue as a guest" placeholder="Your name" maxLength={40} autoComplete="name" value={guestName}
-                    onChange={event => setGuestName(event.target.value)} hint="Guests keep drafts in this browser only." />
-                  <Button type="submit" variant={googleAvailable ? "secondary" : "primary"}>Continue as guest</Button>
-                </form>
-                {signInError && <Banner tone="danger">{signInError}</Banner>}
-              </>
-            )}
-          </li>
+        <Step number={2} title="Your league" state={state2}
+          summary={league ? `${league.name} · ${league.managers.toLocaleString("en-GB")} managers` : undefined}
+          action={<Button size="compact" variant="ghost" onClick={() => { setLeague(null); window.setTimeout(() => leagueField.current?.focus(), 450); }}>Change</Button>}>
+          <p className="hm__note">Enter the League ID from your FPL standings address, or paste the whole address.</p>
+          <form className="hm__row" onSubmit={onLeague}>
+            <TextField ref={leagueField} label="FPL League ID" inputMode="numeric" autoComplete="off" placeholder="For example 507749" value={leagueInput}
+              onChange={event => setLeagueInput(event.target.value)} error={leagueError || undefined} />
+            <Button type="submit" variant="primary" loading={checking}>Load league</Button>
+          </form>
+          {checking && <Progress label="Finding your league" />}
+          {recent.length > 0 && (
+            <div className="hm__recent">
+              <h3>Recent leagues</h3>
+              <ul>
+                {recent.map(item => (
+                  <li key={item.id}>
+                    <button type="button" onClick={() => { setLeagueInput(String(item.id)); void load(String(item.id)); }}><strong>{item.name}</strong><span>League {item.id}</span></button>
+                    <IconButton icon="close" label={`Remove ${item.name} from recent leagues`} size="compact" onClick={() => setRecent(forgetLeague(item.id))} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Step>
 
-          {/* Step 2 */}
-          <li className="hm__step" data-state={!session ? "locked" : league ? "done" : "active"} aria-disabled={!session || undefined}>
-            <h2><span className="hm__num" aria-hidden="true">2</span>Your league</h2>
-            {!session ? <p className="hm__hint">Sign in first.</p> : league ? (
-              <div className="hm__league">
-                <div><strong>{league.name}</strong><span>League {league.id} · {league.managers.toLocaleString("en-GB")} managers</span></div>
-                <Button size="compact" onClick={() => { setLeague(null); window.setTimeout(() => leagueField.current?.focus(), 0); }}>Change</Button>
-              </div>
-            ) : (
-              <>
-                <form className="hm__loader" onSubmit={onLeague}>
-                  <TextField ref={leagueField} label="FPL League ID" inputMode="numeric" autoComplete="off" placeholder="For example 507749" value={leagueInput}
-                    onChange={event => setLeagueInput(event.target.value)} error={leagueError || undefined}
-                    hint="Found in the address of your league's standings page. You can paste the whole address." />
-                  <Button type="submit" variant="primary" loading={checking}>Load league</Button>
-                </form>
-                {checking && <Progress label="Finding your league" />}
-                {recent.length > 0 && (
-                  <div className="hm__recent">
-                    <h3>Recent leagues</h3>
-                    <ul>
-                      {recent.map(item => (
-                        <li key={item.id}>
-                          <button type="button" onClick={() => { setLeagueInput(String(item.id)); void load(String(item.id)); }}><strong>{item.name}</strong><span>League {item.id}</span></button>
-                          <IconButton icon="close" label={`Remove ${item.name} from recent leagues`} size="compact" onClick={() => setRecent(forgetLeague(item.id))} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </>
-            )}
-          </li>
-
-          {/* Step 3 */}
-          <li className="hm__step" data-state={league ? "active" : "locked"} aria-disabled={!league || undefined}>
-            <h2><span className="hm__num" aria-hidden="true">3</span>Choose a graphic</h2>
-            {!league ? <p className="hm__hint">Load a league to see what is ready.</p> : (
-              <>
-                {calendarError && <Banner tone="warning">FPL's calendar could not be read, so the status badges are missing. Both editors still check it for you.</Banner>}
-                <div className="hm__tools">
-                  <ToolRow icon="pitch" title="Gameweek Data" href={toolUrl("data", league.id)}
-                    description={data.note ?? "League XI, captains, transfers, chips and ownership, with stories you can choose."}
-                    status={calendarError ? undefined : data} />
-                  <ToolRow icon="trophy" title="Gameweek Summary" href={toolUrl("summary", league.id)}
-                    description={summary.note ?? "The podium, scores, League XI, captain returns and standout stories once FPL confirms the gameweek."}
-                    status={calendarError ? undefined : summary} />
-                </div>
-              </>
-            )}
-          </li>
-        </ol>
-      </main>
-    </div>
+        <Step number={3} title="Choose your graphic" state={state3}>
+          {calendarError && <Banner tone="warning">FPL's calendar could not be read, so the status badges are missing. Both editors still check it for you.</Banner>}
+          <div className="hm__tools">
+            {tools.map(tool => (
+              <a key={tool.key} className="hm__tool" href={tool.href}>
+                <span className="hm__mark" aria-hidden="true">{tool.mark}</span>
+                <span className="hm__tool-text">
+                  <strong>{tool.title}</strong>
+                  <span>{tool.text}</span>
+                  {!calendarError && <span className={`fs-badge fs-badge--${tool.status.tone}`}>{tool.status.label}</span>}
+                </span>
+                <span className="hm__cta">{tool.cta}<Icon name="chevronRight" size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </Step>
+      </ol>
+    </main>
   );
 }

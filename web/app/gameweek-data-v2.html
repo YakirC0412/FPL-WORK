@@ -76,6 +76,14 @@
   </style>
   <style>
     .league-gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0%,rgba(var(--accent-rgb),.16),transparent 36rem),rgba(5,8,13,.96);backdrop-filter:blur(18px)}
+    .entering #leagueGate{visibility:hidden}
+    .entering-screen{position:fixed;inset:0;z-index:310;display:none;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle at 50% 0%,rgba(var(--accent-rgb),.16),transparent 36rem),url("../assets/brand/studio-bg-landscape.svg") center/cover no-repeat,#070a10;color:var(--muted);font-size:13px;text-align:center}
+    @media (orientation:portrait){.entering-screen{background:radial-gradient(circle at 50% 0%,rgba(var(--accent-rgb),.16),transparent 36rem),url("../assets/brand/studio-bg-portrait.svg") center/cover no-repeat,#070a10}}
+    .entering .entering-screen{display:grid}
+    .entering-screen img{width:min(360px,76vw);height:auto;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 58%,transparent 100%)}
+    .entering-bar{width:min(240px,60vw);height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+    .entering-bar::after{content:"";display:block;width:40%;height:100%;border-radius:inherit;background:var(--accent);animation:entering-slide 1.2s ease-in-out infinite}
+    @keyframes entering-slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
     .league-gate[hidden]{display:none}.league-gate-card{width:min(940px,100%);max-height:calc(100vh - 48px);overflow:auto;padding:30px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:22px;background:linear-gradient(145deg,#111925,#090e16);box-shadow:0 32px 100px rgba(0,0,0,.62)}
     .league-gate-hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:center;gap:34px}.league-gate-mark{width:54px;height:54px;display:grid;place-items:center;margin-bottom:22px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:16px;color:var(--accent);background:rgba(var(--accent-rgb),.08);font-size:18px;font-weight:900}.league-gate-eyebrow{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.league-gate h1{max-width:520px;margin:8px 0 10px;font-size:38px;line-height:1.05}.league-gate-intro{max-width:550px;margin:0;color:var(--muted);font-size:14px;line-height:1.65}.league-benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.league-benefit{padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:#c6cfdb;background:rgba(255,255,255,.025);font-size:10px;font-weight:700}
     .workflow-demo{position:relative;min-height:230px;overflow:hidden;padding:16px;border:1px solid rgba(var(--accent-rgb),.24);border-radius:18px;background:radial-gradient(circle at 70% 10%,rgba(var(--accent-rgb),.13),transparent 55%),#080d15}.workflow-demo-label{color:#778398;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.workflow-demo-stage{position:relative;height:166px;margin-top:7px}.demo-frame{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:7px;opacity:0;transform:translateY(8px);animation:demoScene 10s ease-in-out infinite}.demo-frame:nth-child(2){animation-delay:2s}.demo-frame:nth-child(3){animation-delay:4s}.demo-frame:nth-child(4){animation-delay:6s}.demo-frame:nth-child(5){animation-delay:8s}.demo-frame-head{display:flex;align-items:center;gap:7px;color:#d8dee8;font-size:9px;font-weight:800}.demo-frame-number{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;color:#07101d;background:var(--accent);font-size:8px;font-weight:900}.demo-screen{min-height:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(17,25,37,.92);box-shadow:0 12px 24px rgba(0,0,0,.22)}.demo-load-row{display:grid;grid-template-columns:1fr 76px;gap:7px;margin-top:16px}.demo-input{height:32px;display:flex;align-items:center;padding:0 9px;border:1px solid rgba(var(--accent-rgb),.45);border-radius:7px;color:#fff;background:#0b111b;font-size:9px}.demo-button{height:32px;display:grid;place-items:center;border-radius:7px;color:#07101d;background:linear-gradient(135deg,var(--accent2),var(--accent));font-size:8px;font-weight:900;box-shadow:0 0 0 0 rgba(var(--accent-rgb),.35);animation:demoClick 2s ease-in-out infinite}.demo-hint{margin-top:9px;color:var(--muted);font-size:7px}.demo-pitch{height:100%;display:grid;grid-template-rows:repeat(4,1fr);padding:7px 14px;border:1px solid rgba(86,218,137,.35);border-radius:8px;background:repeating-linear-gradient(0deg,rgba(4,75,41,.9) 0 24px,rgba(5,83,46,.9) 24px 25px)}.demo-xi-line{display:flex;align-items:center;justify-content:space-around}.demo-player{width:19px;height:19px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:linear-gradient(#718099 45%,#dc3545 46%);box-shadow:0 2px 5px rgba(0,0,0,.35)}.demo-editor-grid{height:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:9px}.demo-field-stack{display:grid;align-content:center;gap:7px}.demo-field{padding:7px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:7px}.demo-field b{float:right;color:var(--accent);font-size:9px}.demo-captain-mini{display:grid;align-content:center;gap:9px;padding-left:9px;border-left:1px solid var(--line)}.demo-bar{display:grid;grid-template-columns:48px 1fr 24px;align-items:center;gap:5px;color:#d7dde7;font-size:7px}.demo-bar i{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--demo-width),rgba(255,255,255,.07) var(--demo-width))}.demo-bar b{color:var(--accent);font-size:8px;text-align:right}.demo-story-list{display:grid;align-content:center;gap:7px;height:100%}.demo-story{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:7px;padding:7px;border:1px solid rgba(var(--accent-rgb),.26);border-radius:7px;color:#dce2ea;font-size:7px}.demo-story::before{content:"✓";width:16px;height:16px;display:grid;place-items:center;border-radius:5px;color:#07101d;background:var(--success);font-size:8px;font-weight:900}.demo-story b{color:var(--accent);font-size:8px}.demo-export-screen{height:100%;display:grid;grid-template-columns:84px 1fr;align-items:center;gap:14px}.demo-final-poster{aspect-ratio:4/5;padding:6px;border:1px solid rgba(var(--accent-rgb),.55);border-radius:7px;background:linear-gradient(145deg,#07162d,#070b12);box-shadow:0 10px 24px rgba(0,0,0,.36)}.demo-final-head{height:24%;display:grid;place-items:center;color:var(--accent);border-bottom:1px solid rgba(var(--accent-rgb),.2);font-size:5px;font-weight:900}.demo-final-panels{height:70%;display:grid;grid-template-columns:1.15fr .85fr;gap:4px;padding-top:5px}.demo-final-panels i{border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(255,255,255,.035)}.demo-final-panels i:first-child{background:rgba(4,75,41,.85)}.demo-export-copy strong,.demo-export-copy span{display:block}.demo-export-copy strong{color:var(--success);font-size:11px}.demo-export-copy span{margin:5px 0 10px;color:var(--muted);font-size:7px}.demo-export-copy b{display:inline-block;padding:7px 10px;border-radius:7px;color:#07101d;background:var(--accent);font-size:7px}.demo-timeline{display:flex;justify-content:center;gap:6px;margin-top:1px}.demo-timeline span{width:5px;height:5px;border-radius:50%;background:#334052;animation:demoDot 10s ease-in-out infinite}.demo-timeline span:nth-child(2){animation-delay:2s}.demo-timeline span:nth-child(3){animation-delay:4s}.demo-timeline span:nth-child(4){animation-delay:6s}.demo-timeline span:nth-child(5){animation-delay:8s}
@@ -143,8 +151,11 @@
     #posterExport .transfer-chip-summary{background:rgba(var(--poster-rgb),.1)}
     .poster.captain-style-horizontal .captain-list.six-captains{grid-template-rows:repeat(6,minmax(0,1fr));gap:3px}.poster.captain-style-horizontal .captain-list.six-captains .captain-row{padding-top:1px;padding-bottom:1px}.poster.captain-style-horizontal .captain-list.six-captains .small-avatar{width:28px;height:28px}
   </style>
+  <link rel="stylesheet" href="../assets/studio-upgrade.css">
+  <link rel="stylesheet" href="../assets/studio-shell.css">
 </head>
 <body>
+  <div class="entering-screen" role="status" aria-live="polite"><img src="../assets/brand/studio-hero.webp" alt=""><div class="entering-bar" aria-hidden="true"></div><span>Opening your studio…</span></div>
   <section class="league-gate" id="leagueGate" role="dialog" aria-modal="true" aria-labelledby="leagueStudioTitle">
     <div class="league-gate-shell" id="leagueStudioHome">
       <div class="league-gate-heading"><div class="league-title-badge">Weekly FPL creative tools</div><h1 id="leagueStudioTitle"><span>FPL League</span><strong>Graphics Studio</strong></h1><p>Load your private league once, turn its live FPL data into polished weekly graphics, and export a share-ready result in minutes.</p></div>
@@ -159,6 +170,7 @@
   </section>
   <header class="app-header">
     <div class="brand"><img id="studioHeaderLogo" src="../assets/brand/fpl-studio-logo.png" alt="FPL Studio logo"><div><div class="brand-title" id="studioHeaderTool">Gameweek Data</div><div class="brand-sub" id="studioHeaderLeague">League</div></div></div>
+    <nav class="tool-switch" aria-label="Tools"><a href="gameweek-data-v2.html" aria-current="page">Data</a><a href="gameweek-recap-v2.html" id="switchToSummary">Summary</a></nav>
     <div class="toolbar"><button class="guest-mode-pill" id="accountButton" type="button" data-account-button aria-haspopup="dialog" aria-label="Open account options"><i>G</i><span class="account-label">Guest mode</span></button><div class="workspace-mode-switch" role="group" aria-label="Desktop workspace mode"><button type="button" data-workspace-mode="focus">Focus</button><button type="button" data-workspace-mode="preview">Preview only</button></div><button class="button secondary desktop-drafts-button" id="openGuestDraftsButton" type="button" aria-controls="draftDrawer" aria-expanded="false">Drafts</button><button class="button secondary" id="homeButton">← HOMEPAGE</button><button class="button secondary hidden" id="previewToggle">Hide preview</button><button class="button secondary" id="resetButton">Reset demo</button><button class="button primary" id="downloadButton">Download HQ PNG</button></div>
   </header>
   <main class="workspace">
@@ -292,7 +304,7 @@
         const incoming=validateFplSnapshot(payload.gameweekData||payload);
         await loadingPause(180);
         setLeagueProgress(3,"Matching player images…");
-        const appearance={logo:state.logo,palette:state.palette,titleStyle:state.titleStyle,sidePriority:state.sidePriority};
+        const appearance={logo:state.logo,palette:"champions",titleStyle:state.titleStyle,sidePriority:state.sidePriority};
         const sameGraphic=Number(state.leagueId)===requestedId&&Number(state.gameweek)===Number(incoming.gameweek);
         let keepEdits=false;
         if(state.unsavedEdits&&sameGraphic)keepEdits=!confirm("You have unsaved changes for this gameweek. OK loads fresh FPL data and replaces them. Cancel keeps your changes.");
@@ -352,20 +364,68 @@
     document.querySelectorAll("[data-workspace-mode]").forEach(button=>button.addEventListener("click",()=>setWorkspaceMode(button.dataset.workspaceMode)));document.querySelectorAll("[data-mobile-view]").forEach(button=>button.addEventListener("click",()=>setMobileView(button.dataset.mobileView)));document.getElementById("mobileLeagueButton").addEventListener("click",()=>showLeagueGate(true));document.getElementById("mobileEditGraphicButton").addEventListener("click",()=>openMobileEditor("setup"));document.getElementById("poster").addEventListener("click",event=>{if(!window.matchMedia("(max-width: 820px)").matches)return;const panel=event.target.closest(".panel");if(!panel)return;const section=panel.classList.contains("xi-panel")?"xi":panel.classList.contains("captain-panel")?"captains":panel.classList.contains("eo-panel")?"eo":panel.classList.contains("transfers-panel")?"transfers":panel.classList.contains("chips-panel")?"chips":"setup";openMobileEditor(section)});document.getElementById("draftLibrary").addEventListener("click",event=>{if(!event.target.closest("[data-load-draft]"))return;setTimeout(()=>{setDraftDrawer(false);if(window.matchMedia("(max-width: 820px)").matches)setMobileView("preview")},0)});
     async function simulateGameweekNotReady(event){event.preventDefault();event.stopImmediatePropagation();const requestedId=Number(String(leagueIdInput.value).trim());if(!Number.isInteger(requestedId)||requestedId<1){leagueGateError.textContent="Enter a valid numeric FPL League ID.";leagueIdInput.focus();return}const unavailableGameweek=(Number(window.FPL_GAMEWEEK_STATUS?.gameweek)||Number(state.gameweek)||0)+1,message=`Gameweek ${unavailableGameweek} has not started yet, league data is not available.`;leagueGateError.textContent="";leagueSetupForm.hidden=true;leagueProgress.hidden=false;leagueGateSuccess.textContent="";leagueGateLoadButton.disabled=true;setLeagueProgress(0,"Finding league…");await loadingPause(320);setLeagueProgress(1,"Checking gameweek availability…");await loadingPause(420);setLeagueProgress(2,"Waiting for the FPL deadline…");await loadingPause(420);leagueProgress.hidden=true;leagueSetupForm.hidden=false;leagueGateLoadButton.disabled=false;leagueGateError.textContent=message;showLoadMessage("error",`Gameweek ${unavailableGameweek} is not ready`,message);toast("QA test · Gameweek data unavailable");leagueIdInput.focus()}
     if(QA_GAMEWEEK_NOT_READY){document.getElementById("leagueIdHelp").textContent="QA simulation is active: any valid League ID will return the Gameweek-not-ready response.";leagueSetupForm.addEventListener("submit",simulateGameweekNotReady,{capture:true})}
-    leagueSetupForm.addEventListener("submit",loadLeagueFromGate);leagueGateCancelButton.addEventListener("click",hideLeagueGate);document.getElementById("homeButton").addEventListener("click",event=>{event.stopImmediatePropagation();showLeagueGate(true)});document.getElementById("previewMiniButton").addEventListener("click",event=>{event.stopImmediatePropagation();setWorkspaceMode(document.body.dataset.workspaceMode==="preview"?"focus":"preview")});setWorkspaceMode((()=>{try{return localStorage.getItem(WORKSPACE_MODE_KEY)||"focus"}catch{return"focus"}})(),false);setMobileView("preview",false);if(new URLSearchParams(location.search).get("tools")==="1"&&state.leagueId)showProductChoice();else showLeagueGate(false);
+    leagueSetupForm.addEventListener("submit",loadLeagueFromGate);leagueGateCancelButton.addEventListener("click",hideLeagueGate);document.getElementById("previewMiniButton").addEventListener("click",event=>{event.stopImmediatePropagation();setWorkspaceMode(document.body.dataset.workspaceMode==="preview"?"focus":"preview")});setWorkspaceMode((()=>{try{return localStorage.getItem(WORKSPACE_MODE_KEY)||"focus"}catch{return"focus"}})(),false);setMobileView("preview",false);if(new URLSearchParams(location.search).get("tools")==="1"&&state.leagueId)showProductChoice();else showLeagueGate(false);
     document.getElementById("homeButton").addEventListener("click",()=>location.href="../index.html");document.getElementById("previewToggle").addEventListener("click",togglePreview);document.getElementById("previewMiniButton").addEventListener("click",togglePreview);document.getElementById("downloadButton").addEventListener("click",downloadPoster);document.getElementById("logoInput").addEventListener("change",async event=>{if(!event.target.files[0])return;state.logo=await readImage(event.target.files[0],900);renderEditor("setup");renderPoster();scheduleSave()});document.getElementById("resetButton").addEventListener("click",()=>{if(!confirm("Reset all Gameweek Data fields to the demo?"))return;state={...clone(DEFAULT_STATE),leagueId:state.leagueId};save();renderEditor();renderPoster();toast("Demo restored")});window.addEventListener("resize",fitPoster);renderEditor();renderPoster();
+    document.getElementById("switchToSummary").addEventListener("click",event=>{if(state.leagueId){event.preventDefault();location.href="gameweek-recap-v2.html?league="+state.leagueId}});
     /* Opened from the home page with ?league=ID: load that league as soon as the person is signed in (guest or Google). */
     (function loadRequestedLeague(){
       const id=new URLSearchParams(location.search).get("league");
       if(!/^[0-9]{1,9}$/.test(id||""))return;
       leagueIdInput.value=id;
       let started=false;
-      const start=()=>{if(started)return;started=true;Promise.resolve(loadLeagueFromGate({preventDefault(){}})).then(()=>{if(Number(state.leagueId)===Number(id))document.getElementById("openGameweekData").click()})};
-      let guest="";try{guest=sessionStorage.getItem("fpl-studio-guest-name")||""}catch{}
+      // While the league loads, show a short "opening" screen instead of the sign-in and league form the person already completed on the home page.
+      const root=document.documentElement,leave=()=>root.classList.remove("entering");
+      const start=()=>{if(started)return;started=true;root.classList.add("entering");
+        new MutationObserver(()=>{if(leagueGateError.textContent)leave()}).observe(leagueGateError,{childList:true,characterData:true,subtree:true});
+        Promise.resolve(loadLeagueFromGate({preventDefault(){}})).then(()=>{if(Number(state.leagueId)===Number(id))document.getElementById("openGameweekData").click()}).finally(()=>setTimeout(leave,400))};
+      let guest="",google=false;try{guest=sessionStorage.getItem("fpl-studio-guest-name")||"";google=Object.keys(localStorage).some(key=>key.indexOf("firebase:authUser:")===0)}catch{}
+      if(guest||google)root.classList.add("entering");
+      setTimeout(()=>{if(!started)leave()},12000);
       if(guest)start();
-      else window.addEventListener("fpl-auth-change",event=>{if(event.detail&&event.detail.user)start()});
+      else window.addEventListener("fpl-auth-change",event=>{if(event.detail&&event.detail.user)start();else leave()});
     })();
   </script>
+  <script>
+    /* Settings for the shared studio shell (header, menu, steps and tour). */
+    window.STUDIO_SHELL={
+      tool:"data",toolName:"Gameweek Data",tourKey:"fpl-studio-tour-data-v1",
+      tools:[{id:"data",label:"Gameweek Data",href:"gameweek-data-v2.html",note:"League XI, captains, transfers"},{id:"summary",label:"Gameweek Summary",href:"gameweek-recap-v2.html",note:"Final podium and recap"}],
+      leagueName:()=>state.league,leagueId:()=>state.leagueId||"",hasUnsaved:()=>!!state.unsavedEdits,
+      saveDraft:()=>document.getElementById("saveDraftButton").click(),
+      exportPng:()=>document.getElementById("downloadButton").click(),
+      openStories:()=>openAiStatsSelector(),
+      storiesState:()=>state.aiStatsActive?((state.selectedAiStats||[]).length+" stories chosen."):"No stories chosen yet.",
+      clearWorking:()=>{try{localStorage.removeItem(STORAGE_KEY)}catch{}},
+      reset:()=>{
+        if(state.leagueId){try{localStorage.removeItem(STORAGE_KEY)}catch{}location.href=location.pathname+"?league="+state.leagueId;return}
+        state={...clone(DEFAULT_STATE),leagueId:state.leagueId};save();renderEditor();renderPoster();toast("Everything was reset")
+      },
+      gate:{step:"finish",via:"stories",message:"Choose your Data Stories first. They are needed before you can export.",requires:()=>(state.aiInsights||[]).length<3||(!!state.aiStatsActive&&(state.selectedAiStats||[]).length>=3)},
+      steps:[
+        {id:"setup",label:"Brand",title:"Brand & setup",hint:"League name, gameweek, logo and colours."},
+        {id:"xi",label:"League XI",title:"League XI",hint:"The eleven most-owned players. Fix a name, position or number if needed."},
+        {id:"captains",label:"Captains",title:"Captain picks",hint:"How the league handed out the armband."},
+        {id:"eo",label:"Ownership",title:"Effective ownership",hint:"The players whose points matter most for rank."},
+        {id:"transfers",label:"Transfers",title:"Popular transfers",hint:"The most bought and sold players this week."},
+        {id:"chips",label:"Chips",title:"Chip usage",hint:"Which chips were played this week."},
+        {id:"stories",label:"Stories",title:"Data Stories",hint:"Choose the short insights for the last block."},
+        {id:"finish",label:"Save & Export",title:"Save and export",hint:"Save a draft, then download your graphic.",focus:"finish"}
+      ],
+      tour:(function(){
+        const phone=()=>matchMedia("(max-width: 900px)").matches,view=v=>()=>{if(phone())setMobileView(v)};
+        return [
+          {title:"Welcome to Gameweek Data",text:"Your league's data is loaded in full from the official FPL site, so the graphic is ready from the start. Edit mode is there to change those numbers when you want to. Here is a quick look around."},
+          {target:"#stage",title:"Your graphic, live",text:"This is the picture you will export. It updates as you edit, in the exact size and look of the download.",before:()=>{view("preview")();window.scrollTo(0,0);window.StudioShell.fitForTour(true)},leave:()=>window.StudioShell.fitForTour(false),delay:520},
+          {target:()=>phone()?".sh-dock":".sh-stepper--top",title:"Work step by step",text:"Go through the steps in order: brand, League XI, captains and more. Tap a step to jump, or use Next.",before:view("edit")},
+          {target:"#editorFields > [data-active] .field-grid",title:"Edit the numbers",text:"Everything is filled in from FPL, and every value can be changed. The part you are editing glows in the preview.",before:view("edit")},
+          {target:"[data-sh-menu]",title:"Your menu",text:"Open it for your drafts, to switch to Gameweek Summary, change league or sign out."},
+          {target:".editor-footer",title:"Save and reset",text:"Save a draft whenever you like. Reset brings everything back to the league's original numbers.",before:view("edit")},
+          {target:()=>window.StudioShell.locked()?"[data-sh-slide='stories']":"[data-sh-slide='finish']",title:"Export when you are ready",text:"On the last step you save your draft and download the PNG. Export unlocks once you have chosen your Data Stories.",before:()=>{view("edit")();const s=window.StudioShell;s.go(s.locked()?s.steps().findIndex(x=>x.id==="stories"):s.steps().length-1)},delay:420}
+        ];
+      })()
+    };
+  </script>
+  <script src="../assets/studio-shell.js"></script>
   <script type="module" src="../assets/firebase-auth.js"></script>
 </body>
 </html>

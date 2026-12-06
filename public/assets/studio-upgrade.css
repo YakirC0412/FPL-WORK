@@ -1,0 +1,49 @@
+/* Studio upgrade layer: readable editor text and a tool switcher. Loaded after each page's own styles.
+   It only touches the editor, drawers, header and dialogs. The poster artwork is left exactly as it is. */
+
+/* ---------- Readable text (nothing in the interface below 12 px) ---------- */
+.brand-sub, .preview-dimensions, .editor-eyebrow, .mini-label, .upload-button, .palette, .save-status,
+.player-suggestion-copy small, .player-suggestion-team, .photo-name, .title-style-choice, .title-style-choice small,
+.draft-library-head span, .draft-library-empty, .draft-gw, .draft-name, .draft-time, .draft-open, .draft-league,
+.guest-storage-note b, .guest-storage-note span, .guest-storage-icon, .draft-backup-actions .button,
+.app-header .button, .app-header [role="tab"], .view-switch button, .account-chip, .editor .button { font-size: 12px; }
+
+.editor-top p, .toast { font-size: 13px; line-height: 1.55; }
+.player-suggestion-copy b { font-size: 13px; }
+.draft-library-head h3 { font-size: 13px; }
+
+/* Field labels were 9 px, in muted grey. */
+.editor .field label, .draft-drawer label, .modal-card label {
+  color: #b6c1d1; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: none;
+}
+.editor input, .editor select, .editor textarea, .draft-drawer input, .draft-drawer select {
+  font-size: 14px; min-height: 40px;
+}
+.editor option { font-size: 14px; }
+.upload-button { min-height: 38px; }
+
+/* ---------- Phones: 16 px fields so the browser does not zoom in, and 44 px touch targets ---------- */
+@media (max-width: 900px) {
+  .editor input, .editor select, .editor textarea, .draft-drawer input, .draft-drawer select { font-size: 16px; min-height: 44px; }
+  .upload-button, .editor .button, .draft-backup-actions .button, .app-header .button { min-height: 44px; }
+}
+
+/* ---------- Tool switcher in the header ---------- */
+.tool-switch { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+.tool-switch a {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 9px; color: var(--muted);
+  font-size: 12px; font-weight: 700; text-decoration: none; transition: background 0.16s ease, color 0.16s ease;
+}
+.tool-switch a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.tool-switch a[aria-current="page"] { color: #07101d; background: linear-gradient(135deg, #f0e7c5, #d9b94f); }
+@media (max-width: 900px) { .tool-switch a { min-height: 40px; } }
+
+/* The last few small ones inside the editor. */
+.editor summary, .editor small, .account-label, .logo-choice-note, .priority-choice, .status-detail, .editor .field span { font-size: 12px; }
+
+/* On phones the switcher gets its own row under the title instead of squeezing the header. */
+@media (max-width: 900px) {
+  .app-header { flex-wrap: wrap; height: auto; row-gap: 8px; padding-block: 10px; }
+  .tool-switch { order: 9; flex: 1 1 100%; display: flex; }
+  .tool-switch a { flex: 1; justify-content: center; }
+}

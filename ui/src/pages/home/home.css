@@ -1,50 +1,110 @@
-/* Home page: layout only. Colours, sizes and controls come from the design system. */
-.hm { min-height: 100dvh; }
-.hm__bar {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
-  min-height: var(--header-height); padding: var(--space-2) var(--space-4);
-  background: var(--color-chrome); border-bottom: 1px solid var(--color-line);
+/* Home page. Keeps the studio's original look (black, gold glow, framed card, lion watermark);
+   colours, sizes and controls come from the design system tokens. */
+body { background: #070a10; }
+/* The logo's own background (gold slabs on black) continues behind the whole page. A fixed layer keeps it
+   steady on phones, where background-attachment: fixed is unreliable. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% -6%, rgb(210 179 84 / 0.16), transparent 38rem),
+    url("/assets/brand/studio-bg-landscape.svg") center / cover no-repeat;
 }
-.hm__brand { display: flex; align-items: center; gap: var(--space-3); }
-.hm__brand img { border-radius: var(--radius-sm); }
-.hm__who { display: flex; align-items: center; gap: var(--space-2); }
-.hm__who > span { display: grid; text-align: end; line-height: 1.25; }
-.hm__who small { color: var(--color-text-subtle); font-size: var(--text-xs); }
+@media (orientation: portrait) {
+  body::before {
+    background:
+      radial-gradient(circle at 50% -6%, rgb(210 179 84 / 0.16), transparent 38rem),
+      url("/assets/brand/studio-bg-portrait.svg") center / cover no-repeat;
+  }
+}
 
-.hm__main { width: min(100% - 2 * var(--space-4), 40rem); margin: 0 auto; padding: var(--space-6) 0 var(--space-7); display: grid; gap: var(--space-6); }
-.hm__hero { display: grid; gap: var(--space-3); }
-.hm__eyebrow { color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
-.hm__hero h1 { font-size: var(--text-2xl); }
-.hm__hero p:last-child { color: var(--color-text-muted); font-size: var(--text-md); max-width: 36rem; }
+.hm { width: min(100% - 2 * var(--space-4), 44rem); margin: 0 auto; padding: var(--space-4) 0 var(--space-7); display: grid; gap: var(--space-4); }
 
-.hm__steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-.hm__step { display: grid; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
+/* Logo and one line about the site. The logo has a transparent background, so the page's gold slabs show behind it. */
+.hm__hero { display: grid; justify-items: center; gap: 0; text-align: center; }
+.hm__logo { width: min(100%, 36rem); height: auto; aspect-ratio: 3 / 2; filter: drop-shadow(0 12px 40px rgb(0 0 0 / 0.55)); }
+.hm__tagline {
+  margin-top: calc(-1 * var(--space-4)); max-width: 28rem; color: #e4e9f1; font-size: var(--text-xl); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance;
+  text-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+}
+.hm__tagline strong {
+  font-weight: 700;
+  background: linear-gradient(115deg, #fff0a6 0%, var(--color-accent) 45%, #a8822c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hm__rule { display: block; width: min(11rem, 50%); height: 1px; margin-top: var(--space-4); background: linear-gradient(90deg, transparent, var(--color-accent), transparent); box-shadow: 0 0 14px rgb(210 179 84 / 0.45); }
+
+/* The three steps, inside one framed card. */
+.hm__steps {
+  position: relative; display: grid; gap: var(--space-3); margin: 0; padding: var(--space-4); list-style: none; overflow: hidden;
+  border: 1px solid rgb(210 179 84 / 0.35); border-radius: 22px;
+  background: linear-gradient(145deg, #111925, #090e16); box-shadow: 0 32px 100px rgb(0 0 0 / 0.55);
+}
+.hm__steps::before {
+  content: ""; position: absolute; right: -3.5rem; top: -4rem; width: 20rem; height: 22rem; opacity: 0.07; pointer-events: none;
+  background: url("/assets/brand/lion-watermark.svg") center / contain no-repeat;
+}
+
+.hm__step {
+  position: relative; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: rgb(6 10 16 / 0.6);
+  transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out), border-color 0.3s var(--ease-out);
+}
 .hm__step[data-state="active"] { border-color: var(--color-accent-line); }
-.hm__step[data-state="locked"] { opacity: 0.6; }
-.hm__step h2 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lg); }
-.hm__num { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-surface-raised); color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
-.hm__step[data-state="active"] .hm__num { background: var(--color-accent); color: var(--color-text-on-accent); }
-.hm__step[data-state="done"] .hm__num { background: var(--color-accent-soft); color: var(--color-accent); }
-.hm__hint, .hm__done { color: var(--color-text-muted); font-size: var(--text-sm); }
+/* Locked: visible, a little blurred, and out of reach until the step before it is done. */
+.hm__step[data-state="locked"] { filter: blur(2.5px); opacity: 0.5; pointer-events: none; user-select: none; }
 
-.hm__google { justify-self: stretch; }
-.hm__guest, .hm__loader { display: grid; gap: var(--space-3); align-items: end; }
-@media (min-width: 560px) {
-  .hm__guest, .hm__loader { grid-template-columns: minmax(0, 1fr) auto; }
-  .hm__google { justify-self: start; }
+.hm__head { display: flex; align-items: center; gap: var(--space-3); min-height: 4rem; padding: var(--space-3) var(--space-4); }
+.hm__num {
+  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--color-surface-raised); color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600;
+  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
+.hm__step[data-state="active"] .hm__num { background: var(--color-accent); color: var(--color-text-on-accent); }
+.hm__step[data-state="done"] .hm__num { background: var(--color-accent-soft); color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent-line); }
+.hm__title { flex: 1; min-width: 0; display: grid; }
+.hm__title h2 { font-size: var(--text-lg); }
+.hm__summary { color: var(--color-text-muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
 
-.hm__league { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface-raised); }
-.hm__league div { display: grid; min-width: 0; }
-.hm__league strong { overflow-wrap: anywhere; }
-.hm__league span { color: var(--color-text-muted); font-size: var(--text-sm); }
+/* Sliding panel: the body opens to its natural height. */
+.hm__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out), opacity 0.35s var(--ease-out); opacity: 0; }
+.hm__step[data-state="active"] .hm__body { grid-template-rows: 1fr; opacity: 1; }
+.hm__body-inner { overflow: hidden; min-height: 0; display: grid; gap: var(--space-3); padding: 0 var(--space-4); }
+.hm__step[data-state="active"] .hm__body-inner { padding-bottom: var(--space-4); }
+
+.hm__note { color: var(--color-text-muted); font-size: var(--text-sm); }
+.hm__wide { width: 100%; }
+.hm__wide img { margin-inline-end: var(--space-2); vertical-align: middle; }
+.hm__or { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-subtle); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.14em; }
+.hm__or::before, .hm__or::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+
+/* Field and button share a row and line up at the top of the field. The label stays for screen readers. */
+.hm__row { display: grid; gap: var(--space-3); align-items: start; }
+.hm__row .fs-field__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hm__row .fs-button { width: 100%; }
+@media (min-width: 560px) {
+  .hm__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .hm__row .fs-button { width: auto; min-width: 11rem; }
+}
 
 .hm__recent { display: grid; gap: var(--space-2); }
-.hm__recent h3 { font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 600; }
+.hm__recent h3 { color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; }
 .hm__recent ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .hm__recent li { display: flex; align-items: center; border: 1px solid var(--color-line); border-radius: var(--radius-md); }
 .hm__recent li button:first-child { flex: 1; display: grid; justify-items: start; min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 0; background: transparent; text-align: start; border-radius: var(--radius-md); }
 .hm__recent li button:first-child:hover { background: var(--color-surface-raised); }
 .hm__recent li span { color: var(--color-text-subtle); font-size: var(--text-xs); }
 
+/* The graphic choices. */
 .hm__tools { display: grid; gap: var(--space-3); }
+@media (min-width: 640px) { .hm__tools { grid-template-columns: 1fr 1fr; } }
+.hm__tool {
+  display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4); border: 1px solid var(--color-line-strong); border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01)); color: var(--color-text); text-decoration: none;
+  transition: transform 0.16s var(--ease-out), border-color 0.16s var(--ease-out), background 0.16s var(--ease-out);
+}
+.hm__tool:hover { transform: translateY(-3px); border-color: var(--color-accent); color: var(--color-text); }
+.hm__mark { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--color-accent-line); border-radius: var(--radius-md); background: var(--color-accent-soft); color: var(--color-accent); font-weight: 700; }
+.hm__tool-text { display: grid; gap: var(--space-2); justify-items: start; }
+.hm__tool-text strong { font-size: var(--text-lg); }
+.hm__tool-text > span:not(.fs-badge) { color: var(--color-text-muted); font-size: var(--text-sm); }
+.hm__cta { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .hm__body, .hm__step { transition: none; } }

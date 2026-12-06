@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c86e"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient>
+  <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a94a"/><stop offset="1" stop-color="#5e4813"/></linearGradient>
+  <radialGradient id="shade" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#070a10" stop-opacity=".92"/><stop offset=".62" stop-color="#070a10" stop-opacity=".55"/><stop offset="1" stop-color="#070a10" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="#070a10"/>
+<g transform="translate(800,250) scale(3.2)" opacity=".07"><path d="M-150,120 L-120,-40 L-60,40 L0,-110 L60,40 L120,-40 L150,120 Z" fill="#d2b354"/></g>
+<polygon points="231,-146 389,-23 166,106 270,187 -81,269 115,132 20,58" fill="url(#g1)" opacity="0.55"/>
+<polygon points="-126,423 18,333 54,544 149,484 109,783 59,591 -27,645" fill="url(#g2)" opacity="0.38"/>
+<polygon points="387,680 517,789 342,871 428,943 149,976 302,887 224,821" fill="url(#g1)" opacity="0.2"/>
+<polygon points="1248,-17 1422,-134 1472,120 1587,43 1547,408 1480,178 1376,248" fill="url(#g2)" opacity="0.5"/>
+<polygon points="1395,317 1541,423 1344,547 1440,617 1126,703 1299,572 1211,509" fill="url(#g1)" opacity="0.34"/>
+<polygon points="1310,795 1444,690 1493,885 1581,816 1563,1105 1501,929 1421,992" fill="url(#g2)" opacity="0.42"/>
+<polygon points="829,813 955,911 810,973 893,1038 651,1054 776,984 701,925" fill="url(#g1)" opacity="0.1"/>
+<rect width="1600" height="1000" fill="url(#shade)"/>
+</svg>

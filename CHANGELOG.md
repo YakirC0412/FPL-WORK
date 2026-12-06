@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Gameweek Data redesigned in place: a slim header with the studio logo and the tool name, a menu drawer (profile, drafts, switch graphic, change league, tour, back up, home, sign out), a step-by-step editor (Brand, League XI, Captains, Ownership, Transfers, Chips, Stories, Export) with the preview dimming everything except the block being edited, a visible Reset that restores the league's original data, Save and Export on the last step, and a first-visit guided tour with a moving pointer. Shared code lives in public/assets/studio-shell.js and studio-shell.css.
+
 - New home page (React, on the design system) at `index.html`: sign in with Google or as a guest, enter a League ID or paste the standings address, see recent leagues, and open Gameweek Data or Summary with the league already loaded. Status badges show whether each tool is ready. Gameweek Data now loads the league from `?league=ID`. The old redirect page is kept in `legacy/archive/index-redirect.html`. New QA rule RB-02.
 - Retired Top 3 Differentials: the page, its React rebuild and the Summary welcome card are removed from the public site. The old address and the old Top_3_Differentials_Mockup_v1.html bookmark now open the home page. Both versions are kept in legacy/archive/.
 
