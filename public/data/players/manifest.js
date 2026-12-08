@@ -1,12 +1,12 @@
 window.FPL_PLAYER_MEDIA = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T23:04:23.828Z",
+  "generatedAt": "2026-12-08T15:51:55.567Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 675,
+  "count": 679,
   "players": [
     {
       "id": 350,
@@ -2600,6 +2600,28 @@ window.FPL_PLAYER_MEDIA = {
       "etag": "\"008e443a8345ed98323ddde82c8b3f6b\""
     },
     {
+      "id": 678,
+      "code": 462491,
+      "firstName": "Luke",
+      "secondName": "Chambers",
+      "fullName": "Luke Chambers",
+      "webName": "Chambers",
+      "aliases": [
+        "Chambers",
+        "Luke Chambers",
+        "Luke",
+        "L Chambers",
+        "L.Chambers"
+      ],
+      "teamId": 14,
+      "teamName": "Liverpool",
+      "teamShortName": "LIV",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
+    },
+    {
       "id": 580,
       "code": 463210,
       "firstName": "Shea",
@@ -4810,6 +4832,29 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/593174.png",
       "imageAvailable": true,
       "etag": "\"5a2d38efb90c1bde29645a81311f361d\""
+    },
+    {
+      "id": 676,
+      "code": 565410,
+      "firstName": "George",
+      "secondName": "Pickford",
+      "fullName": "George Pickford",
+      "webName": "G. Pickford",
+      "aliases": [
+        "G. Pickford",
+        "George Pickford",
+        "George",
+        "Pickford",
+        "G Pickford",
+        "G.Pickford"
+      ],
+      "teamId": 9,
+      "teamName": "Everton",
+      "teamShortName": "EVE",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 27,
@@ -7114,6 +7159,28 @@ window.FPL_PLAYER_MEDIA = {
       "etag": "\"5362ec3532594343581e44c3b949ff92\""
     },
     {
+      "id": 677,
+      "code": 232356,
+      "firstName": "Jenson",
+      "secondName": "Jones",
+      "fullName": "Jenson Jones",
+      "webName": "Jones",
+      "aliases": [
+        "Jones",
+        "Jenson Jones",
+        "Jenson",
+        "J Jones",
+        "J.Jones"
+      ],
+      "teamId": 20,
+      "teamName": "Sunderland",
+      "teamShortName": "SUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
+    },
+    {
       "id": 141,
       "code": 508479,
       "firstName": "Filip",
@@ -9081,6 +9148,28 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/491501.png",
       "imageAvailable": true,
       "etag": "\"22c1f116f0b7f742e35b42c978b28b01\""
+    },
+    {
+      "id": 679,
+      "code": 595085,
+      "firstName": "Grady",
+      "secondName": "McDonnell",
+      "fullName": "Grady McDonnell",
+      "webName": "McDonnell",
+      "aliases": [
+        "McDonnell",
+        "Grady McDonnell",
+        "Grady",
+        "G McDonnell",
+        "G.McDonnell"
+      ],
+      "teamId": 18,
+      "teamName": "Nott'm Forest",
+      "teamShortName": "NFO",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 45,
