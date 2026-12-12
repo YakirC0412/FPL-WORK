@@ -108,3 +108,5 @@ body::before {
 .hm__cta { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { .hm__body, .hm__step { transition: none; } }
+
+.hm__notice { display: grid; }

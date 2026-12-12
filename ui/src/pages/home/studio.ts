@@ -3,6 +3,7 @@
 
 type Core = {
   request: (path: string) => Promise<any>;
+  checkAvailability?: () => Promise<{ updating: boolean | null }>;
   readLeague: (leagueId: number) => Promise<{ league: { id: number; name: string }; entries: unknown[] }>;
   FplLiveDataError: new (...args: any[]) => Error & { code?: string };
 };
@@ -54,7 +55,7 @@ export function friendlyLeagueError(error: unknown): string {
   if (code === "LEAGUE_NOT_FOUND") return "FPL could not find that league. Check the number, and that the league is not private to its members only.";
   if (code === "LEAGUE_TOO_LARGE") return "That league is too large for this studio. Use a private league of up to a few thousand managers.";
   if (code === "EMPTY_LEAGUE") return "That league has no managers yet.";
-  if (code === "GAME_UPDATING") return "FPL is updating the game right now, which is normal after a gameweek ends. Try again in a few minutes.";
+  if (code === "GAME_UPDATING") return "FPL is updating the game right now. This usually takes 30 to 60 minutes after a gameweek starts. Try again later.";
   if (code === "PROXY_UNAVAILABLE" || code === "PROXY_NOT_CONFIGURED") return "The FPL data service is not reachable right now. Try again in a minute.";
   return (error as Error)?.message || "The league could not be loaded. Please try again.";
 }
@@ -85,3 +86,10 @@ export function forgetLeague(id: number): LeagueSummary[] {
 /** Where each tool opens. Both editors read the league number from the address. */
 export const toolUrl = (tool: "data" | "summary", leagueId: number) =>
   `./app/${tool === "data" ? "gameweek-data-v2" : "gameweek-recap-v2"}.html?league=${leagueId}`;
+
+/** Is FPL in its update window (league data unavailable)? true, false, or null when it could not be told. */
+export async function checkFplUpdating(): Promise<boolean | null> {
+  const core = window.FPLLiveData;
+  if (!core?.checkAvailability) return null;
+  return (await core.checkAvailability()).updating;
+}

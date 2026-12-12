@@ -83,7 +83,7 @@
     if (temporary && canRetry) return retry();
     if (updating) {
       throw new FplLiveDataError(
-        "FPL is updating the game right now, which is normal after a gameweek ends. Please try again in a few minutes.",
+        "FPL is updating the game right now. This usually takes 30 to 60 minutes after a gameweek starts. Please try again later.",
         "GAME_UPDATING",
         503
       );
@@ -95,6 +95,28 @@
       response.status === 404 ? "NOT_FOUND" : "FPL_REQUEST_FAILED",
       response.status
     );
+  }
+
+  /**
+   * One quick look, with no retries, at whether FPL is serving league data right now.
+   * After a gameweek starts FPL recalculates the game for 30 to 60 minutes and answers 503
+   * "The game is being updated." to league requests. Returns { updating: true | false | null }
+   * (null: could not tell, for example the connection failed).
+   */
+  async function checkAvailability() {
+    // ?qa=fpl-updating pretends FPL is in its update window, for testing the notice.
+    if (global.location && /(^|[?&])qa=fpl-updating(&|$)/.test(global.location.search)) return { updating: true };
+    try {
+      const response = await fetch(proxyUrl("/leagues-classic/314/standings/?page_standings=1"), {
+        headers: { Accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout?.(12000)
+      });
+      if (response.ok) return { updating: false };
+      let body = "";
+      try { const parsed = await response.json(); body = typeof parsed === "string" ? parsed : String(parsed?.error || ""); } catch {}
+      return { updating: response.status === 503 && /being updated/i.test(body) ? true : null };
+    } catch {
+      return { updating: null };
+    }
   }
 
   async function mapLimited(items, mapper, onProgress) {
@@ -433,6 +455,7 @@
     maxLeagueManagers: MAX_LEAGUE_MANAGERS,
     proxyUrl: () => String(global.FPL_RUNTIME_CONFIG?.fplProxyUrl || "").trim(),
     request: fetchJson,
+    checkAvailability,
     readLeague,
     mapLimited,
     fetchPicks,

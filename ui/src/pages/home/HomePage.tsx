@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { Banner, Button, Icon, IconButton, Progress, TextField } from "../../index";
 import { friendlyError, readGuest, signInGoogle, signInGuest, signOut, watchGoogle, type Session } from "./auth";
 import {
-  checkLeague, forgetLeague, friendlyLeagueError, parseLeagueId, readCalendar, readRecent, rememberLeague, toolUrl,
+  checkFplUpdating, checkLeague, forgetLeague, friendlyLeagueError, parseLeagueId, readCalendar, readRecent, rememberLeague, toolUrl,
   type Calendar, type LeagueSummary
 } from "./studio";
 import "./home.css";
@@ -82,6 +82,36 @@ export function HomePage() {
   const [calendarError, setCalendarError] = useState(false);
   const leagueField = useRef<HTMLInputElement>(null);
 
+  // FPL pauses league data for 30 to 60 minutes after a gameweek starts. Tell people before they hit an error,
+  // keep checking, and say when it is back.
+  const [fplUpdating, setFplUpdating] = useState(false);
+  const [fplBack, setFplBack] = useState(false);
+  const [checkedAt, setCheckedAt] = useState<number | null>(null);
+  const [recheck, setRecheck] = useState(false);
+  const everUpdating = useRef(false);
+  const probe = useCallback(async () => {
+    setRecheck(true);
+    const updating = await checkFplUpdating();
+    setRecheck(false);
+    setCheckedAt(Date.now());
+    if (updating === true) { everUpdating.current = true; setFplUpdating(true); setFplBack(false); }
+    else if (updating === false) { if (everUpdating.current) setFplBack(true); setFplUpdating(false); }
+  }, []);
+  useEffect(() => {
+    let stopped = false;
+    const start = window.setInterval(() => {
+      if (!window.FPLLiveData) return;
+      window.clearInterval(start);
+      if (!stopped) void probe();
+    }, 100);
+    return () => { stopped = true; window.clearInterval(start); };
+  }, [probe]);
+  useEffect(() => {
+    if (!fplUpdating) return;
+    const timer = window.setInterval(() => { void probe(); }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [fplUpdating, probe]);
+
   // Google sessions are restored by Firebase; guests come from this browser session.
   useEffect(() => {
     let cancelled = false;
@@ -120,7 +150,11 @@ export function HomePage() {
       setLeague(found);
       setLeagueInput(String(found.id));
       setRecent(rememberLeague(found));
-    } catch (error) { setLeagueError(friendlyLeagueError(error)); leagueField.current?.focus(); } finally { setChecking(false); }
+    } catch (error) {
+      if ((error as { code?: string })?.code === "GAME_UPDATING") { everUpdating.current = true; setFplUpdating(true); setFplBack(false); setLeagueError(""); }
+      else setLeagueError(friendlyLeagueError(error));
+      leagueField.current?.focus();
+    } finally { setChecking(false); }
   }, []);
 
   const onLeague = (event: FormEvent) => { event.preventDefault(); void load(leagueInput); };
@@ -145,6 +179,21 @@ export function HomePage() {
         <p className="hm__tagline">Turn your FPL league <strong>data</strong> into polished graphics you can <strong>share</strong>.</p>
         <span className="hm__rule" aria-hidden="true" />
       </header>
+
+      {fplUpdating && (
+        <div className="hm__notice">
+          <Banner tone="warning" title="FPL is updating the game"
+            action={<Button size="compact" loading={recheck} onClick={() => void probe()}>Check now</Button>}>
+            This happens after every gameweek starts and usually takes 30 to 60 minutes. League data cannot be loaded until it finishes.
+            We check again every minute and will tell you here when it is back.{checkedAt ? ` Last checked ${new Date(checkedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}.` : ""}
+          </Banner>
+        </div>
+      )}
+      {!fplUpdating && fplBack && (
+        <div className="hm__notice">
+          <Banner tone="success" title="FPL is back">League data is available again. You can load your league now.</Banner>
+        </div>
+      )}
 
       <ol className="hm__steps">
         <Step number={1} title="Sign in" state={state1}

@@ -186,6 +186,16 @@ export async function runBrowserChecks(root, outputDirectory, report, log) {
       set("RB-02", ok ? "pass" : "fail", ok ? [] : ["Tool links do not carry the league id: " + links.join(", ")]);
     });
 
+    log("Browser: FPL update notice");
+    await step("RB-03", async () => {
+      const notice = await browser.newPage();
+      await notice.goto(`${site.base}/index.html?qa=fpl-updating`);
+      await notice.waitFor(`document.querySelector(".hm__notice")`, "the FPL update notice");
+      const text = await notice.evaluate(`return document.querySelector(".hm__notice").innerText;`);
+      const ok = /updating the game/i.test(text) && /30 to 60 minutes/.test(text);
+      set("RB-03", ok ? "pass" : "fail", ok ? [] : ["Notice text: " + text.slice(0, 120)]);
+    });
+
     set("PG-02", problems.length ? "fail" : "pass", [...new Set(problems)]);
     set("UI-01", overflow.length ? "fail" : "pass", overflow);
     set("UI-02", covered.length ? "fail" : "pass", [...new Set(covered)]);
