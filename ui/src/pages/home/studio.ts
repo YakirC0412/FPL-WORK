@@ -54,6 +54,7 @@ export function friendlyLeagueError(error: unknown): string {
   if (code === "LEAGUE_NOT_FOUND") return "FPL could not find that league. Check the number, and that the league is not private to its members only.";
   if (code === "LEAGUE_TOO_LARGE") return "That league is too large for this studio. Use a private league of up to a few thousand managers.";
   if (code === "EMPTY_LEAGUE") return "That league has no managers yet.";
+  if (code === "GAME_UPDATING") return "FPL is updating the game right now, which is normal after a gameweek ends. Try again in a few minutes.";
   if (code === "PROXY_UNAVAILABLE" || code === "PROXY_NOT_CONFIGURED") return "The FPL data service is not reachable right now. Try again in a minute.";
   return (error as Error)?.message || "The league could not be loaded. Please try again.";
 }

@@ -76,12 +76,20 @@
       }
     }
     const temporary = response.status === 429 || response.status >= 500;
+    // FPL answers with a plain message such as "The game is being updated." while it recalculates after a gameweek.
+    let body = "";
+    if (isJson) { try { const parsed = await response.json(); body = typeof parsed === "string" ? parsed : String(parsed?.error || ""); } catch {} }
+    const updating = response.status === 503 && /being updated/i.test(body);
     if (temporary && canRetry) return retry();
+    if (updating) {
+      throw new FplLiveDataError(
+        "FPL is updating the game right now, which is normal after a gameweek ends. Please try again in a few minutes.",
+        "GAME_UPDATING",
+        503
+      );
+    }
     if (!isJson) throw temporary ? unavailable() : notConfigured(response.status);
-    let detail = "";
-    try {
-      detail = String((await response.json())?.error || "");
-    } catch {}
+    let detail = body;
     throw new FplLiveDataError(
       detail || `FPL returned HTTP ${response.status}.`,
       response.status === 404 ? "NOT_FOUND" : "FPL_REQUEST_FAILED",
