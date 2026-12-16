@@ -1,12 +1,12 @@
 window.FPL_PLAYER_MEDIA = {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T15:51:55.567Z",
+  "generatedAt": "2026-12-16T00:41:48.341Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 679,
+  "count": 683,
   "players": [
     {
       "id": 350,
@@ -226,7 +226,7 @@ window.FPL_PLAYER_MEDIA = {
       "temporaryCode": false,
       "image": "assets/fpl-players/489888.png",
       "imageAvailable": true,
-      "etag": "\"b6aa98f5ba38c08fac9855a681905868\""
+      "etag": "\"5a09d66e550415c40bcd0bf4af1d224f\""
     },
     {
       "id": 650,
@@ -870,6 +870,28 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/445087.png",
       "imageAvailable": true,
       "etag": "\"3c1ab279e8a5404145cccfe97001eaca\""
+    },
+    {
+      "id": 683,
+      "code": 576622,
+      "firstName": "Daniel",
+      "secondName": "Armer",
+      "fullName": "Daniel Armer",
+      "webName": "Armer",
+      "aliases": [
+        "Armer",
+        "Daniel Armer",
+        "Daniel",
+        "D Armer",
+        "D.Armer"
+      ],
+      "teamId": 16,
+      "teamName": "Man Utd",
+      "teamShortName": "MUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 244,
@@ -1624,6 +1646,28 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/570526.png",
       "imageAvailable": true,
       "etag": "\"80efed1ccbba65a9f9d6e060e50946ed\""
+    },
+    {
+      "id": 681,
+      "code": 749271,
+      "firstName": "Afner",
+      "secondName": "Bernardinho Cá",
+      "fullName": "Afner Bernardinho Cá",
+      "webName": "Bernardinho Cá",
+      "aliases": [
+        "Bernardinho Cá",
+        "Afner Bernardinho Cá",
+        "Afner",
+        "A Bernardinho Cá",
+        "A.Bernardinho Cá"
+      ],
+      "teamId": 17,
+      "teamName": "Newcastle",
+      "teamShortName": "NEW",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 248,
@@ -2509,6 +2553,28 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/244858.png",
       "imageAvailable": true,
       "etag": "\"64eb998239f4d08fdf15003084497e2e\""
+    },
+    {
+      "id": 680,
+      "code": 628799,
+      "firstName": "Dan",
+      "secondName": "Casey",
+      "fullName": "Dan Casey",
+      "webName": "Casey",
+      "aliases": [
+        "Casey",
+        "Dan Casey",
+        "Dan",
+        "D Casey",
+        "D.Casey"
+      ],
+      "teamId": 10,
+      "teamName": "Fulham",
+      "teamShortName": "FUL",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 32,
@@ -5030,9 +5096,9 @@ window.FPL_PLAYER_MEDIA = {
       "teamName": "Coventry City",
       "teamShortName": "COV",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/242893.png",
+      "imageAvailable": true,
+      "etag": "\"bd0a4c07de434f29c31b2f431abf1860\""
     },
     {
       "id": 340,
@@ -8947,9 +9013,9 @@ window.FPL_PLAYER_MEDIA = {
       "teamName": "Ipswich Town",
       "teamShortName": "IPS",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/241117.png",
+      "imageAvailable": true,
+      "etag": "\"420570a3c226fe1a6725fd95b7028085\""
     },
     {
       "id": 422,
@@ -10098,9 +10164,9 @@ window.FPL_PLAYER_MEDIA = {
       "teamName": "Newcastle",
       "teamShortName": "NEW",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/465694.png",
+      "imageAvailable": true,
+      "etag": "\"86523a5f7ecd899c640c85f12f8c50c9\""
     },
     {
       "id": 166,
@@ -10145,6 +10211,28 @@ window.FPL_PLAYER_MEDIA = {
       "image": "assets/fpl-players/215136.png",
       "imageAvailable": true,
       "etag": "\"ccb7491c9ef9b3c9c2035794186b8b6b\""
+    },
+    {
+      "id": 682,
+      "code": 718875,
+      "firstName": "Talla",
+      "secondName": "Ndiaye",
+      "fullName": "Talla Ndiaye",
+      "webName": "Ndiaye",
+      "aliases": [
+        "Ndiaye",
+        "Talla Ndiaye",
+        "Talla",
+        "T Ndiaye",
+        "T.Ndiaye"
+      ],
+      "teamId": 14,
+      "teamName": "Liverpool",
+      "teamShortName": "LIV",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 237,
@@ -13814,7 +13902,7 @@ window.FPL_PLAYER_MEDIA = {
       "temporaryCode": false,
       "image": "assets/fpl-players/214285.png",
       "imageAvailable": true,
-      "etag": "\"536bc87667a1f790dd416f28ba264346\""
+      "etag": "\"31b2ef527234d7203c5f00c5d9fd8104\""
     },
     {
       "id": 668,
@@ -13946,7 +14034,7 @@ window.FPL_PLAYER_MEDIA = {
       "temporaryCode": false,
       "image": "assets/fpl-players/487053.png",
       "imageAvailable": true,
-      "etag": "\"bd99583ccd1f111e9825a0bed4748647\""
+      "etag": "\"504afc085626c752071557bd1fb94bcb\""
     },
     {
       "id": 433,
@@ -14677,9 +14765,9 @@ window.FPL_PLAYER_MEDIA = {
       "teamName": "Coventry City",
       "teamShortName": "COV",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/220583.png",
+      "imageAvailable": true,
+      "etag": "\"e12cdbb18e2e2d389e60dc59d30241bf\""
     },
     {
       "id": 667,
@@ -14721,9 +14809,9 @@ window.FPL_PLAYER_MEDIA = {
       "teamName": "Coventry City",
       "teamShortName": "COV",
       "temporaryCode": false,
-      "image": "assets/fpl-players/placeholder.png",
-      "imageAvailable": false,
-      "etag": ""
+      "image": "assets/fpl-players/176412.png",
+      "imageAvailable": true,
+      "etag": "\"0bd319a9993e73fe18d2d99dae9f622e\""
     },
     {
       "id": 513,
