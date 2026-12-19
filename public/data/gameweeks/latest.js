@@ -3,17 +3,17 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-12-12T14:54:40.902Z",
+    "syncedAt": "2026-12-19T14:19:06.154Z",
     "gameweekStatus": {
       "finished": false,
       "dataChecked": false,
-      "deadline": "2026-12-12T13:30:00Z"
+      "deadline": "2026-12-19T11:00:00Z"
     },
     "privacy": "Aggregated data only. Manager IDs, manager names and the raw league roster are not stored."
   },
   "gameweekData": {
     "league": "FPL Champions League- IL",
-    "gameweek": 15,
+    "gameweek": 16,
     "participants": 60,
     "formation": "3-4-3",
     "xi": [
@@ -31,63 +31,63 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "code": 465730,
         "position": "DEF",
         "name": "De Cuyper",
-        "own": 86.7,
-        "started": 51,
-        "owners": 52
+        "own": 88.3,
+        "started": 53,
+        "owners": 53
       },
       {
-        "id": 8,
-        "code": 466075,
+        "id": 334,
+        "code": 522047,
         "position": "DEF",
-        "name": "Calafiori",
-        "own": 46.7,
-        "started": 27,
-        "owners": 28
+        "name": "Muharemović",
+        "own": 71.7,
+        "started": 42,
+        "owners": 43
       },
       {
-        "id": 112,
-        "code": 469142,
+        "id": 566,
+        "code": 483067,
         "position": "DEF",
-        "name": "Van Hecke",
-        "own": 43.3,
-        "started": 25,
-        "owners": 26
+        "name": "Silva",
+        "own": 48.3,
+        "started": 28,
+        "owners": 29
       },
       {
         "id": 366,
         "code": 494595,
         "position": "MID",
         "name": "Wirtz",
-        "own": 71.7,
-        "started": 43,
-        "owners": 43
+        "own": 80,
+        "started": 47,
+        "owners": 48
       },
       {
         "id": 124,
         "code": 60307,
         "position": "MID",
         "name": "Groß",
-        "own": 61.7,
-        "started": 37,
-        "owners": 37
+        "own": 68.3,
+        "started": 41,
+        "owners": 41
+      },
+      {
+        "id": 68,
+        "code": 201658,
+        "position": "MID",
+        "name": "Tavernier",
+        "own": 68.3,
+        "started": 41,
+        "owners": 41
       },
       {
         "id": 480,
         "code": 222531,
         "position": "MID",
         "name": "Gibbs-White",
-        "own": 51.7,
-        "started": 30,
-        "owners": 31
-      },
-      {
-        "id": 453,
-        "code": 201666,
-        "position": "MID",
-        "name": "Barnes",
-        "own": 50,
-        "started": 30,
-        "owners": 30
+        "own": 46.7,
+        "started": 27,
+        "owners": 28
       },
       {
         "id": 411,
@@ -99,22 +99,22 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "owners": 59
       },
       {
-        "id": 166,
-        "code": 517052,
-        "position": "FWD",
-        "name": "N.Jackson",
-        "own": 75,
-        "started": 44,
-        "owners": 45
-      },
-      {
         "id": 346,
         "code": 177815,
         "position": "FWD",
         "name": "Calvert-Lewin",
-        "own": 53.3,
-        "started": 28,
-        "owners": 32
+        "own": 58.3,
+        "started": 34,
+        "owners": 35
+      },
+      {
+        "id": 166,
+        "code": 517052,
+        "position": "FWD",
+        "name": "N.Jackson",
+        "own": 66.7,
+        "started": 25,
+        "owners": 40
       }
     ],
     "captains": [
@@ -122,54 +122,54 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "id": 411,
         "code": 223094,
         "name": "Haaland",
-        "pct": 91.7
-      },
-      {
-        "id": 426,
-        "code": 141746,
-        "name": "B.Fernandes",
-        "pct": 3.3
-      },
-      {
-        "id": 453,
-        "code": 201666,
-        "name": "Barnes",
-        "pct": 1.7
+        "pct": 90
       },
       {
         "id": 115,
         "code": 465730,
         "name": "De Cuyper",
+        "pct": 3.3
+      },
+      {
+        "id": 79,
+        "code": 444102,
+        "name": "Evanilson",
+        "pct": 3.3
+      },
+      {
+        "id": 4,
+        "code": 226597,
+        "name": "Gabriel",
         "pct": 1.7
       },
       {
-        "id": 379,
-        "code": 219168,
-        "name": "Isak",
+        "id": 124,
+        "code": 60307,
+        "name": "Groß",
         "pct": 1.7
       }
     ],
     "transfersIn": [
       {
-        "id": 504,
-        "code": 610799,
-        "name": "Vuskovic",
+        "id": 68,
+        "code": 201658,
+        "name": "Tavernier",
         "moved": 4,
-        "owners": 17
+        "owners": 41
       },
       {
-        "id": 366,
-        "code": 494595,
-        "name": "Wirtz",
-        "moved": 3,
-        "owners": 43
+        "id": 566,
+        "code": 483067,
+        "name": "Silva",
+        "moved": 4,
+        "owners": 29
       },
       {
-        "id": 480,
-        "code": 222531,
-        "name": "Gibbs-White",
-        "moved": 3,
-        "owners": 31
+        "id": 60,
+        "code": 463981,
+        "name": "Hill",
+        "moved": 4,
+        "owners": 13
       }
     ],
     "transfersOut": [
@@ -177,40 +177,40 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "id": 31,
         "code": 199798,
         "name": "Konsa",
-        "moved": 8,
-        "owners": 21
-      },
-      {
-        "id": 40,
-        "code": 244850,
-        "name": "Rogers",
-        "moved": 3,
-        "owners": 22
-      },
-      {
-        "id": 154,
-        "code": 244851,
-        "name": "Palmer",
-        "moved": 3,
+        "moved": 7,
         "owners": 12
+      },
+      {
+        "id": 166,
+        "code": 517052,
+        "name": "N.Jackson",
+        "moved": 6,
+        "owners": 40
+      },
+      {
+        "id": 112,
+        "code": 469142,
+        "name": "Van Hecke",
+        "moved": 5,
+        "owners": 21
       }
     ],
     "chips": [
       {
         "name": "Wildcard",
-        "pct": 1.7
+        "pct": 3.3
       },
       {
         "name": "Free Hit",
-        "pct": 5
+        "pct": 1.7
       },
       {
         "name": "Triple Captain",
-        "pct": 0
+        "pct": 1.7
       },
       {
         "name": "Bench Boost",
-        "pct": 0
+        "pct": 5
       }
     ],
     "eo": [
@@ -224,32 +224,32 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "id": 115,
         "code": 465730,
         "name": "De Cuyper",
-        "pct": 86.7
-      },
-      {
-        "id": 166,
-        "code": 517052,
-        "name": "N.Jackson",
-        "pct": 73.3
+        "pct": 91.7
       },
       {
         "id": 366,
         "code": 494595,
         "name": "Wirtz",
-        "pct": 71.7
+        "pct": 78.3
+      },
+      {
+        "id": 334,
+        "code": 522047,
+        "name": "Muharemović",
+        "pct": 70
       },
       {
         "id": 124,
         "code": 60307,
         "name": "Groß",
-        "pct": 61.7
+        "pct": 70
       }
     ],
     "aiInsights": [
       {
         "type": "differential",
         "title": "DIFFERENTIAL RADAR",
-        "subject": "Hall",
+        "subject": "Gomez",
         "value": 5,
         "metricLabel": "STARTS",
         "detail": "8.3% owned · 5 managers own him",
@@ -259,9 +259,9 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "type": "hits",
         "title": "HIT PARADE",
         "subject": "League transfer cost",
-        "value": 1,
+        "value": 0,
         "metricLabel": "MANAGERS",
-        "detail": "4 points spent on hits before the deadline",
+        "detail": "0 points spent on hits before the deadline",
         "color": "#ff7185"
       },
       {
@@ -276,26 +276,26 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
       {
         "type": "bench-risk",
         "title": "BENCH RISK",
-        "subject": "Muharemović",
-        "value": 31,
+        "subject": "Kinsky",
+        "value": 21,
         "metricLabel": "BENCHED",
-        "detail": "4 started out of 35 owners",
+        "detail": "3 started out of 24 owners",
         "color": "#ff9f45"
       },
       {
         "type": "elite-bias",
         "title": "ELITE BIAS",
-        "subject": "B.Fernandes",
-        "value": 33.3,
+        "subject": "Calvert-Lewin",
+        "value": 31.7,
         "metricLabel": "PP GAP",
-        "detail": "50% owned in the top 10 vs 16.7% league-wide",
+        "detail": "90% owned in the top 10 vs 58.3% league-wide",
         "color": "#9b7cff"
       },
       {
         "type": "template-core",
         "title": "TEMPLATE CORE",
         "subject": "Highly owned players",
-        "value": 10,
+        "value": 8,
         "metricLabel": "PLAYERS",
         "detail": "Owned by at least half of the league",
         "color": "#48d891"
@@ -304,18 +304,18 @@ window.FPL_GAMEWEEK_SNAPSHOT = {
         "type": "formation",
         "title": "FORMATION FAVOURITE",
         "subject": "3-4-3",
-        "value": 40,
+        "value": 26,
         "metricLabel": "MANAGERS",
-        "detail": "66.7% of the league started this shape",
+        "detail": "43.3% of the league started this shape",
         "color": "#58c7ff"
       },
       {
         "type": "transfer-activity",
         "title": "TRANSFER ACTIVITY",
         "subject": "Moves before deadline",
-        "value": 24,
+        "value": 30,
         "metricLabel": "MANAGERS",
-        "detail": "31 total transfers across the league",
+        "detail": "43 total transfers across the league",
         "color": "#aeb9c9"
       }
     ]
