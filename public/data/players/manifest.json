@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T00:41:48.341Z",
+  "generatedAt": "2026-12-22T12:01:14.593Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 683,
+  "count": 686,
   "players": [
     {
       "id": 350,
@@ -1531,6 +1531,28 @@
       "teamId": 16,
       "teamName": "Man Utd",
       "teamShortName": "MUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
+    },
+    {
+      "id": 686,
+      "code": 697694,
+      "firstName": "Lucca",
+      "secondName": "Benetton",
+      "fullName": "Lucca Benetton",
+      "webName": "Benetton",
+      "aliases": [
+        "Benetton",
+        "Lucca Benetton",
+        "Lucca",
+        "L Benetton",
+        "L.Benetton"
+      ],
+      "teamId": 8,
+      "teamName": "Crystal Palace",
+      "teamShortName": "CRY",
       "temporaryCode": false,
       "image": "assets/fpl-players/placeholder.png",
       "imageAvailable": false,
@@ -10080,6 +10102,28 @@
       "etag": "\"e3db61e6606d9a5af9a1a91516692189\""
     },
     {
+      "id": 684,
+      "code": 606713,
+      "firstName": "Reece",
+      "secondName": "Munro",
+      "fullName": "Reece Munro",
+      "webName": "Munro",
+      "aliases": [
+        "Munro",
+        "Reece Munro",
+        "Reece",
+        "R Munro",
+        "R.Munro"
+      ],
+      "teamId": 16,
+      "teamName": "Man Utd",
+      "teamShortName": "MUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
+    },
+    {
       "id": 472,
       "code": 575476,
       "firstName": "Murillo",
@@ -14503,6 +14547,28 @@
       "temporaryCode": false,
       "image": "assets/fpl-players/198869.png",
       "imageAvailable": true,
+      "etag": ""
+    },
+    {
+      "id": 685,
+      "code": 570929,
+      "firstName": "Jack",
+      "secondName": "Whittaker",
+      "fullName": "Jack Whittaker",
+      "webName": "Whittaker",
+      "aliases": [
+        "Whittaker",
+        "Jack Whittaker",
+        "Jack",
+        "J Whittaker",
+        "J.Whittaker"
+      ],
+      "teamId": 20,
+      "teamName": "Sunderland",
+      "teamShortName": "SUN",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
       "etag": ""
     },
     {
