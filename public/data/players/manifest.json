@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:01:14.593Z",
+  "generatedAt": "2026-12-29T13:00:00.748Z",
   "source": {
     "provider": "Fantasy Premier League public API and official player image CDN",
     "apiUrl": "https://fantasy.premierleague.com/api/bootstrap-static/",
     "imageBaseUrl": "https://resources.premierleague.com/premierleague25/photos/players/110x140"
   },
-  "count": 686,
+  "count": 691,
   "players": [
     {
       "id": 350,
@@ -1491,6 +1491,28 @@
       "image": "assets/fpl-players/540324.png",
       "imageAvailable": true,
       "etag": "\"211ce4d3f597bdc893db802a3b0ca413\""
+    },
+    {
+      "id": 691,
+      "code": 643426,
+      "firstName": "Dean",
+      "secondName": "Benamar",
+      "fullName": "Dean Benamar",
+      "webName": "Benamar",
+      "aliases": [
+        "Benamar",
+        "Dean Benamar",
+        "Dean",
+        "D Benamar",
+        "D.Benamar"
+      ],
+      "teamId": 8,
+      "teamName": "Crystal Palace",
+      "teamShortName": "CRY",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/643426.png",
+      "imageAvailable": true,
+      "etag": "\"5fa2ef07cbd5c2db6dc0b1cd697154ca\""
     },
     {
       "id": 590,
@@ -7732,6 +7754,28 @@
       "etag": "\"fccdfa2dcd4c2eddcd244b0fc8cea245\""
     },
     {
+      "id": 689,
+      "code": 496177,
+      "firstName": "Jacob",
+      "secondName": "Knightbridge",
+      "fullName": "Jacob Knightbridge",
+      "webName": "Knightbridge",
+      "aliases": [
+        "Knightbridge",
+        "Jacob Knightbridge",
+        "Jacob",
+        "J Knightbridge",
+        "J.Knightbridge"
+      ],
+      "teamId": 19,
+      "teamName": "Spurs",
+      "teamShortName": "TOT",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
+    },
+    {
       "id": 31,
       "code": 199798,
       "firstName": "Ezri",
@@ -9612,6 +9656,28 @@
       "image": "assets/fpl-players/232905.png",
       "imageAvailable": true,
       "etag": "\"68a81e9bf7b5b60e44f7625e7d7831d0\""
+    },
+    {
+      "id": 687,
+      "code": 632460,
+      "firstName": "Callum",
+      "secondName": "Mills",
+      "fullName": "Callum Mills",
+      "webName": "Mills",
+      "aliases": [
+        "Mills",
+        "Callum Mills",
+        "Callum",
+        "C Mills",
+        "C.Mills"
+      ],
+      "teamId": 13,
+      "teamName": "Leeds",
+      "teamShortName": "LEE",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/632460.png",
+      "imageAvailable": true,
+      "etag": "\"d09db265ae3a2ab2ad18d4fd788b069f\""
     },
     {
       "id": 665,
@@ -14484,6 +14550,28 @@
       "etag": "\"568822ae3ec2906e049321b234dc29e1\""
     },
     {
+      "id": 690,
+      "code": 666276,
+      "firstName": "Reggie",
+      "secondName": "Watson",
+      "fullName": "Reggie Watson",
+      "webName": "Watson",
+      "aliases": [
+        "Watson",
+        "Reggie Watson",
+        "Reggie",
+        "R Watson",
+        "R.Watson"
+      ],
+      "teamId": 6,
+      "teamName": "Chelsea",
+      "teamShortName": "CHE",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/666276.png",
+      "imageAvailable": true,
+      "etag": "\"0770527a52443d2ad10af46f960c911a\""
+    },
+    {
       "id": 136,
       "code": 50175,
       "firstName": "Danny",
@@ -14878,6 +14966,28 @@
       "image": "assets/fpl-players/176412.png",
       "imageAvailable": true,
       "etag": "\"0bd319a9993e73fe18d2d99dae9f622e\""
+    },
+    {
+      "id": 688,
+      "code": 677945,
+      "firstName": "Will",
+      "secondName": "Wright",
+      "fullName": "Will Wright",
+      "webName": "Wright",
+      "aliases": [
+        "Wright",
+        "Will Wright",
+        "Will",
+        "W Wright",
+        "W.Wright"
+      ],
+      "teamId": 14,
+      "teamName": "Liverpool",
+      "teamShortName": "LIV",
+      "temporaryCode": false,
+      "image": "assets/fpl-players/placeholder.png",
+      "imageAvailable": false,
+      "etag": ""
     },
     {
       "id": 513,
