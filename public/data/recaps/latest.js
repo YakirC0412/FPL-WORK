@@ -3,73 +3,73 @@ window.FPL_RECAP_SNAPSHOT = {
   "source": {
     "provider": "Fantasy Premier League public API",
     "leagueId": 507749,
-    "syncedAt": "2026-12-28T18:59:02.738Z",
+    "syncedAt": "2026-12-31T17:52:57.313Z",
     "gameweekStatus": {
       "finished": true,
       "dataChecked": true,
-      "deadline": "2026-12-26T11:00:00Z"
+      "deadline": "2026-12-29T18:00:00Z"
     },
     "privacy": "Only aggregated player data and the manager/team names required by the recap graphic are stored. Entry IDs, raw squads and individual transfer histories are not stored."
   },
   "recapData": {
     "league": "FPL Champions League- IL",
-    "gameweek": 17,
+    "gameweek": 18,
     "participants": 60,
-    "average": 69.1,
+    "average": 71.4,
     "topPoints": {
-      "manager": "H F",
-      "team": "Spartak Carmel",
-      "points": 95,
+      "manager": "Tomer Corinaldi",
+      "team": "Corinaldis",
+      "points": 94,
       "hit": 0
     },
     "lowestPoints": {
-      "manager": "nevo hershkovitz",
-      "team": "ZupiAvdija",
-      "points": 38,
+      "manager": "GUY Bar-avi",
+      "team": "Romek F.C",
+      "points": 33,
       "hit": 0
     },
     "top4": [
       {
         "rank": 1,
-        "manager": "Oded Rasiel",
-        "team": "Oded's Team",
-        "points": 1180,
-        "gameweekPoints": 74,
+        "manager": "Nir Schachter",
+        "team": "FC TinkerBelle",
+        "points": 1250,
+        "gameweekPoints": 84,
         "hit": 0
       },
       {
         "rank": 2,
-        "manager": "Nir Schachter",
-        "team": "FC TinkerBelle",
-        "points": 1166,
-        "gameweekPoints": 73,
+        "manager": "Omry Weiss",
+        "team": "Vice Captain",
+        "points": 1241,
+        "gameweekPoints": 85,
         "hit": 0
       },
       {
         "rank": 3,
-        "manager": "Omry Weiss",
-        "team": "Vice Captain",
-        "points": 1156,
-        "gameweekPoints": 67,
+        "manager": "Oded Rasiel",
+        "team": "Oded's Team",
+        "points": 1239,
+        "gameweekPoints": 59,
         "hit": 0
       },
       {
         "rank": 4,
-        "manager": "Gilad MANY",
-        "team": "Shaun of the DefCon",
-        "points": 1134,
-        "gameweekPoints": 84,
+        "manager": "דדי הינדי",
+        "team": "DeDoN",
+        "points": 1216,
+        "gameweekPoints": 86,
         "hit": 0
       }
     ],
-    "formation": "3-5-2",
+    "formation": "3-4-3",
     "xi": [
       {
         "id": 1,
         "code": 154561,
         "position": "GK",
         "name": "Raya",
-        "own": 48.3,
+        "own": 50,
         "points": 2
       },
       {
@@ -77,64 +77,56 @@ window.FPL_RECAP_SNAPSHOT = {
         "code": 465730,
         "position": "DEF",
         "name": "De Cuyper",
-        "own": 91.7,
-        "points": 10
+        "own": 85,
+        "points": 2
       },
       {
         "id": 334,
         "code": 522047,
         "position": "DEF",
         "name": "Muharemović",
-        "own": 68.3,
-        "points": 1
+        "own": 63.3,
+        "points": 6
       },
       {
         "id": 566,
         "code": 483067,
         "position": "DEF",
         "name": "Silva",
-        "own": 48.3,
-        "points": 2
+        "own": 40,
+        "points": 9
       },
       {
         "id": 366,
         "code": 494595,
         "position": "MID",
         "name": "Wirtz",
-        "own": 81.7,
-        "points": 1
+        "own": 70,
+        "points": 16
       },
       {
         "id": 124,
         "code": 60307,
         "position": "MID",
         "name": "Groß",
-        "own": 70,
-        "points": 3
+        "own": 63.3,
+        "points": 5
       },
       {
         "id": 40,
         "code": 244850,
         "position": "MID",
         "name": "Rogers",
-        "own": 58.3,
-        "points": 5
+        "own": 60,
+        "points": 16
       },
       {
         "id": 453,
         "code": 201666,
         "position": "MID",
         "name": "Barnes",
-        "own": 41.7,
-        "points": 2
-      },
-      {
-        "id": 480,
-        "code": 222531,
-        "position": "MID",
-        "name": "Gibbs-White",
-        "own": 40,
-        "points": 2
+        "own": 50,
+        "points": 15
       },
       {
         "id": 411,
@@ -142,7 +134,7 @@ window.FPL_RECAP_SNAPSHOT = {
         "position": "FWD",
         "name": "Haaland",
         "own": 95,
-        "points": 12
+        "points": 2
       },
       {
         "id": 346,
@@ -150,7 +142,15 @@ window.FPL_RECAP_SNAPSHOT = {
         "position": "FWD",
         "name": "Calvert-Lewin",
         "own": 56.7,
-        "points": 2
+        "points": 6
+      },
+      {
+        "id": 165,
+        "code": 475168,
+        "position": "FWD",
+        "name": "João Pedro",
+        "own": 46.7,
+        "points": 5
       }
     ],
     "captains": [
@@ -158,123 +158,123 @@ window.FPL_RECAP_SNAPSHOT = {
         "id": 411,
         "code": 223094,
         "name": "Haaland",
-        "points": 24,
-        "captainPct": 71.7
+        "points": 4,
+        "captainPct": 83.3
       },
       {
-        "id": 106,
-        "code": 502500,
-        "name": "Thiago",
-        "points": 4,
+        "id": 426,
+        "code": 141746,
+        "name": "B.Fernandes",
+        "points": 16,
         "captainPct": 8.3
       },
       {
         "id": 165,
         "code": 475168,
         "name": "João Pedro",
-        "points": 34,
-        "captainPct": 6.7
+        "points": 10,
+        "captainPct": 3.3
       },
       {
-        "id": 426,
-        "code": 141746,
-        "name": "B.Fernandes",
-        "points": 12,
-        "captainPct": 6.7
+        "id": 40,
+        "code": 244850,
+        "name": "Rogers",
+        "points": 32,
+        "captainPct": 1.7
       },
       {
-        "id": 166,
-        "code": 517052,
-        "name": "N.Jackson",
-        "points": 18,
+        "id": 106,
+        "code": 502500,
+        "name": "Thiago",
+        "points": 30,
         "captainPct": 1.7
       }
     ],
     "topPlayers": [
       {
-        "id": 165,
-        "code": 475168,
-        "name": "João Pedro",
-        "points": 17,
-        "own": 35
-      },
-      {
-        "id": 123,
-        "code": 532529,
-        "name": "Hinshelwood",
+        "id": 366,
+        "code": 494595,
+        "name": "Wirtz",
         "points": 16,
-        "own": 0
+        "own": 70
       },
       {
-        "id": 411,
-        "code": 223094,
-        "name": "Haaland",
-        "points": 12,
-        "own": 95
+        "id": 40,
+        "code": 244850,
+        "name": "Rogers",
+        "points": 16,
+        "own": 60
+      },
+      {
+        "id": 453,
+        "code": 201666,
+        "name": "Barnes",
+        "points": 15,
+        "own": 50
       }
     ],
     "aiInsights": [
       {
         "type": "comeback",
         "title": "COMEBACK KID",
-        "manager": "H F",
-        "points": 11,
+        "manager": "Dan Bofman",
+        "points": 12,
         "metricLabel": "PLACES UP",
-        "detail": "Spartak Carmel · climbed from #23 to #12",
+        "detail": "DefConor · climbed from #47 to #35",
         "color": "#48d891"
       },
       {
         "type": "rank-crasher",
         "title": "RANK CRASHER",
-        "manager": "Eli Dahan",
-        "points": 11,
+        "manager": "GUY Bar-avi",
+        "points": 16,
         "metricLabel": "PLACES DOWN",
-        "detail": "Zakynthos FC · fell from #32 to #43",
+        "detail": "Romek F.C · fell from #33 to #49",
         "color": "#ff7185"
       },
       {
         "type": "chip-master",
         "title": "CHIP MASTER",
-        "manager": "H F",
-        "points": 95,
+        "manager": "Tomer Corinaldi",
+        "points": 94,
         "metricLabel": "PTS",
-        "detail": "Bench Boost · best chip-user score · 15% of managers used a chip",
+        "detail": "Free Hit · best chip-user score · 16.7% of managers used a chip",
         "color": "#ff9f45"
       },
       {
         "type": "transfer",
         "title": "TRANSFER MASTERSTROKE",
-        "manager": "João Pedro IN",
-        "points": 16,
+        "manager": "Rashford IN",
+        "points": 13,
         "metricLabel": "PTS GAIN",
-        "detail": "Evanilson out · 2 managers made this move",
+        "detail": "Tavernier out · 1 manager made this move",
         "color": "#48d891"
       },
       {
         "type": "bench",
         "title": "BENCH PAIN",
-        "manager": "Hadar Hason",
-        "points": 30,
+        "manager": "Lion Zocowitzky",
+        "points": 22,
         "metricLabel": "BENCH PTS",
-        "detail": "HPT HASON · highest unused bench score in the league",
+        "detail": "Lion's Team · highest unused bench score in the league",
         "color": "#ff7185"
       },
       {
         "type": "hidden-gem",
         "title": "HIDDEN GEM",
-        "manager": "Kostoulas",
+        "manager": "Szoboszlai",
         "points": 11,
         "metricLabel": "PTS",
-        "detail": "1.7% owned · best low-owned return not shown elsewhere in the recap",
+        "detail": "10% owned · best low-owned return not shown elsewhere in the recap",
         "color": "#5cc8ff"
       },
       {
         "type": "closest-call",
         "title": "CLOSEST CALL",
-        "manager": "EYAL Karchmer / Lion Zocowitzky",
+        "manager": "EYAL Karchmer / Lidor Sofer",
         "points": 0,
         "metricLabel": "PTS APART",
-        "detail": "League positions #6 and #6",
+        "detail": "League positions #8 and #9",
         "color": "#aeb9c9"
       }
     ]
